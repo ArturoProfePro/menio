@@ -64,7 +64,7 @@
         </div>
         <p class="exit">pytest изоляции зелёный, mock-pos отвечает, CI зелёный</p>
         
-        <article class="card" data-id="A-01" data-search="a-01 монорепо и локальный стенд make up — postgres, redis, minio подняты и healthy make check — lint + typecheck + unit зелёные get /healthz возвращает 200 и версии сервисов">
+        <article class="card" data-id="A-01" data-done="1" data-search="a-01 монорепо и локальный стенд make up — postgres, redis, minio подняты и healthy make check — lint + typecheck + unit зелёные get /healthz возвращает 200 и версии сервисов">
           <header><span class="id">A-01</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -73,7 +73,7 @@
           <details><summary>приёмка · 3</summary><ul><li>make up — postgres, redis, minio подняты и healthy</li><li>make check — lint + typecheck + unit зелёные</li><li>GET /healthz возвращает 200 и версии сервисов</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/**</code><code>web/**</code><code>infra/**</code><code>Makefile</code><code>.github/**</code></div></details>
         </article>
-        <article class="card" data-id="A-02" data-search="a-02 ci: lint, typecheck, unit, e2e smoke pr без тестов падает pytest + ruff + mypy на backend зелёные eslint + tsc + vitest на web зелёные">
+        <article class="card" data-id="A-02" data-done="1" data-search="a-02 ci: lint, typecheck, unit, e2e smoke pr без тестов падает pytest + ruff + mypy на backend зелёные eslint + tsc + vitest на web зелёные">
           <header><span class="id">A-02</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -82,7 +82,7 @@
           <details><summary>приёмка · 3</summary><ul><li>PR без тестов падает</li><li>pytest + ruff + mypy на backend зелёные</li><li>eslint + tsc + vitest на web зелёные</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>.github/workflows/**</code><code>backend/pyproject.toml</code><code>web/package.json</code></div></details>
         </article>
-        <article class="card" data-id="A-03" data-search="a-03 схема бд и миграции alembic upgrade head на пустой базе проходит alembic downgrade base проходит все таблицы из data_model.md присутствуют у каждой доменной таблицы есть tenant_id not null">
+        <article class="card" data-id="A-03" data-done="1" data-search="a-03 схема бд и миграции alembic upgrade head на пустой базе проходит alembic downgrade base проходит все таблицы из data_model.md присутствуют у каждой доменной таблицы есть tenant_id not null">
           <header><span class="id">A-03</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -91,7 +91,7 @@
           <details><summary>приёмка · 4</summary><ul><li>alembic upgrade head на пустой базе проходит</li><li>alembic downgrade base проходит</li><li>все таблицы из DATA_MODEL.md присутствуют</li><li>у каждой доменной таблицы есть tenant_id NOT NULL</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/domain/**</code><code>backend/migrations/**</code></div></details>
         </article>
-        <article class="card" data-id="A-04" data-search="a-04 rls: force + политики + роль приложения без set_config(&#x27;app.tenant_id&#x27;) любой select возвращает 0 строк insert с чужим tenant_id отклоняется таблица-владелец тоже под rls (force) pytest tests/test_rls_without_context.py зелёный">
+        <article class="card" data-id="A-04" data-done="1" data-search="a-04 rls: force + политики + роль приложения без set_config(&#x27;app.tenant_id&#x27;) любой select возвращает 0 строк insert с чужим tenant_id отклоняется таблица-владелец тоже под rls (force) pytest tests/test_rls_without_context.py зелёный">
           <header><span class="id">A-04</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -100,7 +100,7 @@
           <details><summary>приёмка · 4</summary><ul><li>без set_config(&#x27;app.tenant_id&#x27;) любой select возвращает 0 строк</li><li>insert с чужим tenant_id отклоняется</li><li>таблица-владелец тоже под RLS (FORCE)</li><li>pytest tests/test_rls_without_context.py зелёный</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/migrations/**</code><code>backend/tests/test_rls*</code></div></details>
         </article>
-        <article class="card" data-id="A-05" data-search="a-05 tenant-контекст на транзакцию set_config вызывается с is_local=true тест: два последовательных запроса разных тенантов в одном пуле не протекают без токена эндпоинт возвращает 401 до любого sql">
+        <article class="card" data-id="A-05" data-done="0" data-search="a-05 tenant-контекст на транзакцию set_config вызывается с is_local=true тест: два последовательных запроса разных тенантов в одном пуле не протекают без токена эндпоинт возвращает 401 до любого sql">
           <header><span class="id">A-05</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -109,7 +109,7 @@
           <details><summary>приёмка · 3</summary><ul><li>set_config вызывается с is_local=true</li><li>тест: два последовательных запроса разных тенантов в одном пуле не протекают</li><li>без токена эндпоинт возвращает 401 до любого SQL</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/core/tenancy/**</code><code>backend/tests/test_tenant_context*</code></div></details>
         </article>
-        <article class="card" data-id="A-06" data-search="a-06 auth стаффа и роли login/logout/refresh работают owner видит свои точки, manager — только назначенные пароли только argon2id">
+        <article class="card" data-id="A-06" data-done="0" data-search="a-06 auth стаффа и роли login/logout/refresh работают owner видит свои точки, manager — только назначенные пароли только argon2id">
           <header><span class="id">A-06</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -118,7 +118,7 @@
           <details><summary>приёмка · 3</summary><ul><li>login/logout/refresh работают</li><li>owner видит свои точки, manager — только назначенные</li><li>пароли только argon2id</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/tenancy/**</code><code>backend/tests/test_auth*</code></div></details>
         </article>
-        <article class="card" data-id="A-07" data-search="a-07 тест изоляции на каждый роут параметризованный тест обходит все роуты из openapi чужой объект даёт 404, не 403 новый роут без записи в тесте ломает ci">
+        <article class="card" data-id="A-07" data-done="0" data-search="a-07 тест изоляции на каждый роут параметризованный тест обходит все роуты из openapi чужой объект даёт 404, не 403 новый роут без записи в тесте ломает ci">
           <header><span class="id">A-07</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -127,7 +127,7 @@
           <details><summary>приёмка · 3</summary><ul><li>параметризованный тест обходит все роуты из OpenAPI</li><li>чужой объект даёт 404, не 403</li><li>новый роут без записи в тесте ломает CI</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/tests/test_tenant_isolation*</code><code>backend/tests/conftest.py</code></div></details>
         </article>
-        <article class="card" data-id="A-08" data-search="a-08 seed демо-тенанта make seed создаёт тенанта, точку, 20 столов, 40 блюд, темы повторный запуск идемпотентен">
+        <article class="card" data-id="A-08" data-done="0" data-search="a-08 seed демо-тенанта make seed создаёт тенанта, точку, 20 столов, 40 блюд, темы повторный запуск идемпотентен">
           <header><span class="id">A-08</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -136,7 +136,7 @@
           <details><summary>приёмка · 2</summary><ul><li>make seed создаёт тенанта, точку, 20 столов, 40 блюд, темы</li><li>повторный запуск идемпотентен</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/scripts/seed*</code><code>backend/tests/test_seed*</code></div></details>
         </article>
-        <article class="card" data-id="A-09" data-search="a-09 аудит-лог запись создаётся на каждое изменение меню/заказа/темы update/delete по audit_log запрещены на уровне бд">
+        <article class="card" data-id="A-09" data-done="0" data-search="a-09 аудит-лог запись создаётся на каждое изменение меню/заказа/темы update/delete по audit_log запрещены на уровне бд">
           <header><span class="id">A-09</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -145,7 +145,7 @@
           <details><summary>приёмка · 2</summary><ul><li>запись создаётся на каждое изменение меню/заказа/темы</li><li>UPDATE/DELETE по audit_log запрещены на уровне БД</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/core/audit/**</code><code>backend/migrations/**</code></div></details>
         </article>
-        <article class="card" data-id="B-01" data-search="b-01 порт адаптера pos интерфейс: pull_menu, push_order, get_order_status, on_stop_list capability flags: ordering, stop_list, modifiers, fiscal юнит-тесты на маппинг dto">
+        <article class="card" data-id="B-01" data-done="0" data-search="b-01 порт адаптера pos интерфейс: pull_menu, push_order, get_order_status, on_stop_list capability flags: ordering, stop_list, modifiers, fiscal юнит-тесты на маппинг dto">
           <header><span class="id">B-01</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -154,7 +154,7 @@
           <details><summary>приёмка · 3</summary><ul><li>интерфейс: pull_menu, push_order, get_order_status, on_stop_list</li><li>capability flags: ordering, stop_list, modifiers, fiscal</li><li>юнит-тесты на маппинг DTO</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/pos/**</code><code>backend/tests/test_pos_dto*</code></div></details>
         </article>
-        <article class="card" data-id="B-02" data-search="b-02 mock-pos с фикстурами и сбоями эндпоинты poster и iiko отвечают по фикстурам сценарии: 500, таймаут, стоп-лист, дубль заказа, пустое меню запускается в docker-compose">
+        <article class="card" data-id="B-02" data-done="0" data-search="b-02 mock-pos с фикстурами и сбоями эндпоинты poster и iiko отвечают по фикстурам сценарии: 500, таймаут, стоп-лист, дубль заказа, пустое меню запускается в docker-compose">
           <header><span class="id">B-02</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -163,7 +163,7 @@
           <details><summary>приёмка · 3</summary><ul><li>эндпоинты Poster и iiko отвечают по фикстурам</li><li>сценарии: 500, таймаут, стоп-лист, дубль заказа, пустое меню</li><li>запускается в docker-compose</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>mocks/**</code><code>infra/docker-compose.yml</code></div></details>
         </article>
-        <article class="card" data-id="B-03" data-search="b-03 контрактный suite для адаптеров один набор тестов прогоняет любой адаптер против mock новый адаптер без прохождения suite не мержится">
+        <article class="card" data-id="B-03" data-done="0" data-search="b-03 контрактный suite для адаптеров один набор тестов прогоняет любой адаптер против mock новый адаптер без прохождения suite не мержится">
           <header><span class="id">B-03</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -180,7 +180,7 @@
         </div>
         <p class="exit">заказ из гостевого UI доходит до mock-pos, статус возвращается</p>
         
-        <article class="card" data-id="B-04" data-search="b-04 адаптер poster категории и товары импортируются заказ уходит и получает внешний id ошибка pos не теряет заказ, а помечает pos_unavailable">
+        <article class="card" data-id="B-04" data-done="0" data-search="b-04 адаптер poster категории и товары импортируются заказ уходит и получает внешний id ошибка pos не теряет заказ, а помечает pos_unavailable">
           <header><span class="id">B-04</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -189,7 +189,7 @@
           <details><summary>приёмка · 3</summary><ul><li>категории и товары импортируются</li><li>заказ уходит и получает внешний id</li><li>ошибка POS не теряет заказ, а помечает pos_unavailable</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/pos/poster/**</code><code>backend/tests/unit/test_poster*</code></div></details>
         </article>
-        <article class="card" data-id="B-05" data-search="b-05 синк меню и стоп-листов повторный синк не создаёт дублей изменение цены видно гостю &lt; 5 с позиция из стоп-листа недоступна к заказу фото и нтин сохраняются, отсутствие нтин не ломает импорт">
+        <article class="card" data-id="B-05" data-done="0" data-search="b-05 синк меню и стоп-листов повторный синк не создаёт дублей изменение цены видно гостю &lt; 5 с позиция из стоп-листа недоступна к заказу фото и нтин сохраняются, отсутствие нтин не ломает импорт">
           <header><span class="id">B-05</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -198,7 +198,7 @@
           <details><summary>приёмка · 4</summary><ul><li>повторный синк не создаёт дублей</li><li>изменение цены видно гостю &lt; 5 с</li><li>позиция из стоп-листа недоступна к заказу</li><li>фото и НТИН сохраняются, отсутствие НТИН не ломает импорт</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/menu/**</code><code>backend/tests/test_menu_sync*</code></div></details>
         </article>
-        <article class="card" data-id="C-01" data-search="c-01 каркас гостевого приложения и резолв тенанта host/slug -&gt; tenant, неизвестный -&gt; 404 ssr отдаёт меню без клиентского js">
+        <article class="card" data-id="C-01" data-done="0" data-search="c-01 каркас гостевого приложения и резолв тенанта host/slug -&gt; tenant, неизвестный -&gt; 404 ssr отдаёт меню без клиентского js">
           <header><span class="id">C-01</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -207,7 +207,7 @@
           <details><summary>приёмка · 2</summary><ul><li>host/slug -&gt; tenant, неизвестный -&gt; 404</li><li>SSR отдаёт меню без клиентского JS</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/guest/**</code></div></details>
         </article>
-        <article class="card" data-id="C-02" data-search="c-02 theme provider: токены -&gt; css-переменные тема применяется атрибутом data-theme, без js нет fouc (проверка скриншотом первого кадра) токены валидируются схемой, неизвестные игнорируются с логом">
+        <article class="card" data-id="C-02" data-done="0" data-search="c-02 theme provider: токены -&gt; css-переменные тема применяется атрибутом data-theme, без js нет fouc (проверка скриншотом первого кадра) токены валидируются схемой, неизвестные игнорируются с логом">
           <header><span class="id">C-02</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -216,7 +216,7 @@
           <details><summary>приёмка · 3</summary><ul><li>тема применяется атрибутом data-theme, без JS</li><li>нет FOUC (проверка скриншотом первого кадра)</li><li>токены валидируются схемой, неизвестные игнорируются с логом</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/guest/theme/**</code><code>web/packages/ui/tokens/**</code></div></details>
         </article>
-        <article class="card" data-id="C-03" data-search="c-03 реестр блоков + zod + рендерер блоки: hero, category-strip, dish-grid, featured, contacts неизвестный блок -&gt; ошибка валидации, не пустой экран порядок блоков задаётся конфигом">
+        <article class="card" data-id="C-03" data-done="0" data-search="c-03 реестр блоков + zod + рендерер блоки: hero, category-strip, dish-grid, featured, contacts неизвестный блок -&gt; ошибка валидации, не пустой экран порядок блоков задаётся конфигом">
           <header><span class="id">C-03</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -225,7 +225,7 @@
           <details><summary>приёмка · 3</summary><ul><li>блоки: hero, category-strip, dish-grid, featured, contacts</li><li>неизвестный блок -&gt; ошибка валидации, не пустой экран</li><li>порядок блоков задаётся конфигом</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/packages/ui/blocks/**</code><code>web/packages/ui/schema/**</code></div></details>
         </article>
-        <article class="card" data-id="C-04" data-search="c-04 блоки меню: категории, карточка, модификаторы модификаторы и опции считают цену стоп-лист визуально отличим и не кликается клавиатурная навигация и aria-роли">
+        <article class="card" data-id="C-04" data-done="0" data-search="c-04 блоки меню: категории, карточка, модификаторы модификаторы и опции считают цену стоп-лист визуально отличим и не кликается клавиатурная навигация и aria-роли">
           <header><span class="id">C-04</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -234,7 +234,7 @@
           <details><summary>приёмка · 3</summary><ul><li>модификаторы и опции считают цену</li><li>стоп-лист визуально отличим и не кликается</li><li>клавиатурная навигация и aria-роли</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/packages/ui/blocks/menu/**</code></div></details>
         </article>
-        <article class="card" data-id="C-05" data-search="c-05 корзина с персистом и серверной валидацией корзина переживает reload цена и доступность перепроверяются на сервере при checkout подмена цены на клиенте не влияет на заказ">
+        <article class="card" data-id="C-05" data-done="0" data-search="c-05 корзина с персистом и серверной валидацией корзина переживает reload цена и доступность перепроверяются на сервере при checkout подмена цены на клиенте не влияет на заказ">
           <header><span class="id">C-05</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -243,7 +243,7 @@
           <details><summary>приёмка · 3</summary><ul><li>корзина переживает reload</li><li>цена и доступность перепроверяются на сервере при checkout</li><li>подмена цены на клиенте не влияет на заказ</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/guest/cart/**</code><code>backend/app/ordering/cart*</code></div></details>
         </article>
-        <article class="card" data-id="C-06" data-search="c-06 чекаут и создание заказа client_order_id делает двойной тап одним заказом заказ уходит в pos, при сбое — в очередь на повтор гость видит номер заказа и статус">
+        <article class="card" data-id="C-06" data-done="0" data-search="c-06 чекаут и создание заказа client_order_id делает двойной тап одним заказом заказ уходит в pos, при сбое — в очередь на повтор гость видит номер заказа и статус">
           <header><span class="id">C-06</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -252,7 +252,7 @@
           <details><summary>приёмка · 3</summary><ul><li>client_order_id делает двойной тап одним заказом</li><li>заказ уходит в POS, при сбое — в очередь на повтор</li><li>гость видит номер заказа и статус</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/guest/checkout/**</code><code>backend/app/ordering/**</code></div></details>
         </article>
-        <article class="card" data-id="C-07" data-search="c-07 состояния заказа для гостя экраны: успех, ошибка, стоп-лист, pos недоступен у каждого экрана есть действие (повторить/позвать официанта)">
+        <article class="card" data-id="C-07" data-done="0" data-search="c-07 состояния заказа для гостя экраны: успех, ошибка, стоп-лист, pos недоступен у каждого экрана есть действие (повторить/позвать официанта)">
           <header><span class="id">C-07</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -261,7 +261,7 @@
           <details><summary>приёмка · 2</summary><ul><li>экраны: успех, ошибка, стоп-лист, POS недоступен</li><li>у каждого экрана есть действие (повторить/позвать официанта)</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/guest/order-status/**</code></div></details>
         </article>
-        <article class="card" data-id="C-08" data-search="c-08 qr-роутинг и генерация кодов /v/{venue}/{table} открывает нужный стол png и pdf на 20 столов генерируются одной командой подмена table в url валидируется">
+        <article class="card" data-id="C-08" data-done="0" data-search="c-08 qr-роутинг и генерация кодов /v/{venue}/{table} открывает нужный стол png и pdf на 20 столов генерируются одной командой подмена table в url валидируется">
           <header><span class="id">C-08</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -270,7 +270,7 @@
           <details><summary>приёмка · 3</summary><ul><li>/v/{venue}/{table} открывает нужный стол</li><li>PNG и PDF на 20 столов генерируются одной командой</li><li>подмена table в URL валидируется</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/guest/qr/**</code><code>backend/app/qr/**</code></div></details>
         </article>
-        <article class="card" data-id="C-09" data-search="c-09 бюджет производительности lcp &lt; 2 c на throttled 3g fast js &lt; 300 кб gzip на первом экране lighthouse mobile &gt;= 90, проверка в ci">
+        <article class="card" data-id="C-09" data-done="0" data-search="c-09 бюджет производительности lcp &lt; 2 c на throttled 3g fast js &lt; 300 кб gzip на первом экране lighthouse mobile &gt;= 90, проверка в ci">
           <header><span class="id">C-09</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -287,7 +287,7 @@
         </div>
         <p class="exit">владелец подключает POS, кухня видит заказы, тема публикуется и откатывается</p>
         
-        <article class="card" data-id="D-01" data-search="d-01 каркас кабинета вход, список точек, переключение тенанта все страницы под auth-guard">
+        <article class="card" data-id="D-01" data-done="0" data-search="d-01 каркас кабинета вход, список точек, переключение тенанта все страницы под auth-guard">
           <header><span class="id">D-01</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -296,7 +296,7 @@
           <details><summary>приёмка · 2</summary><ul><li>вход, список точек, переключение тенанта</li><li>все страницы под auth-guard</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/admin/**</code></div></details>
         </article>
-        <article class="card" data-id="D-02" data-search="d-02 онбординг: подключение pos ввод ключа -&gt; проверка -&gt; импорт меню -&gt; готово ключ хранится зашифрованным, в логи не попадает ошибка ключа объяснена человеческим текстом">
+        <article class="card" data-id="D-02" data-done="0" data-search="d-02 онбординг: подключение pos ввод ключа -&gt; проверка -&gt; импорт меню -&gt; готово ключ хранится зашифрованным, в логи не попадает ошибка ключа объяснена человеческим текстом">
           <header><span class="id">D-02</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -305,7 +305,7 @@
           <details><summary>приёмка · 3</summary><ul><li>ввод ключа -&gt; проверка -&gt; импорт меню -&gt; готово</li><li>ключ хранится зашифрованным, в логи не попадает</li><li>ошибка ключа объяснена человеческим текстом</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/admin/onboarding/**</code><code>backend/app/tenancy/onboarding*</code></div></details>
         </article>
-        <article class="card" data-id="D-03" data-search="d-03 доска кухни realtime заказ появляется &lt; 1 с (sse) принять/отклонить меняет статус и уведомляет гостя разрыв соединения восстанавливается сам">
+        <article class="card" data-id="D-03" data-done="0" data-search="d-03 доска кухни realtime заказ появляется &lt; 1 с (sse) принять/отклонить меняет статус и уведомляет гостя разрыв соединения восстанавливается сам">
           <header><span class="id">D-03</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -314,7 +314,7 @@
           <details><summary>приёмка · 3</summary><ul><li>заказ появляется &lt; 1 с (SSE)</li><li>принять/отклонить меняет статус и уведомляет гостя</li><li>разрыв соединения восстанавливается сам</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/admin/kitchen/**</code><code>backend/app/ordering/events*</code></div></details>
         </article>
-        <article class="card" data-id="D-04" data-search="d-04 управление меню стоп-лист, скрытие, цена — из кабинета изменение видно гостю &lt; 5 с">
+        <article class="card" data-id="D-04" data-done="0" data-search="d-04 управление меню стоп-лист, скрытие, цена — из кабинета изменение видно гостю &lt; 5 с">
           <header><span class="id">D-04</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -323,7 +323,7 @@
           <details><summary>приёмка · 2</summary><ul><li>стоп-лист, скрытие, цена — из кабинета</li><li>изменение видно гостю &lt; 5 с</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/admin/menu/**</code><code>backend/app/menu/admin*</code></div></details>
         </article>
-        <article class="card" data-id="D-05" data-search="d-05 уведомления: telegram + резерв заказ приходит в telegram &lt; 3 с если pos лёг, заказ всё равно виден персоналу повторная доставка уведомления не дублирует заказ">
+        <article class="card" data-id="D-05" data-done="0" data-search="d-05 уведомления: telegram + резерв заказ приходит в telegram &lt; 3 с если pos лёг, заказ всё равно виден персоналу повторная доставка уведомления не дублирует заказ">
           <header><span class="id">D-05</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -332,7 +332,7 @@
           <details><summary>приёмка · 3</summary><ul><li>заказ приходит в Telegram &lt; 3 с</li><li>если POS лёг, заказ всё равно виден персоналу</li><li>повторная доставка уведомления не дублирует заказ</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/notifications/**</code></div></details>
         </article>
-        <article class="card" data-id="D-06" data-search="d-06 история заказов и экспорт фильтры по дате, столу, статусу csv за месяц открывается в excel без ошибок">
+        <article class="card" data-id="D-06" data-done="0" data-search="d-06 история заказов и экспорт фильтры по дате, столу, статусу csv за месяц открывается в excel без ошибок">
           <header><span class="id">D-06</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -341,7 +341,7 @@
           <details><summary>приёмка · 2</summary><ul><li>фильтры по дате, столу, статусу</li><li>CSV за месяц открывается в Excel без ошибок</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/admin/orders/**</code><code>backend/app/ordering/export*</code></div></details>
         </article>
-        <article class="card" data-id="D-07" data-search="d-07 аналитика заказы, средний чек, топ-10 позиций цифры сходятся с историей до копейки">
+        <article class="card" data-id="D-07" data-done="0" data-search="d-07 аналитика заказы, средний чек, топ-10 позиций цифры сходятся с историей до копейки">
           <header><span class="id">D-07</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -350,7 +350,7 @@
           <details><summary>приёмка · 2</summary><ul><li>заказы, средний чек, топ-10 позиций</li><li>цифры сходятся с историей до копейки</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/admin/analytics/**</code><code>backend/app/analytics/**</code></div></details>
         </article>
-        <article class="card" data-id="D-08" data-search="d-08 редактор темы: черновик, preview, publish, откат preview по подписанной ссылке, срок жизни 24 ч publish создаёт снапшот откат на предыдущий снапшот за 1 минуту">
+        <article class="card" data-id="D-08" data-done="0" data-search="d-08 редактор темы: черновик, preview, publish, откат preview по подписанной ссылке, срок жизни 24 ч publish создаёт снапшот откат на предыдущий снапшот за 1 минуту">
           <header><span class="id">D-08</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -359,7 +359,7 @@
           <details><summary>приёмка · 3</summary><ul><li>preview по подписанной ссылке, срок жизни 24 ч</li><li>publish создаёт снапшот</li><li>откат на предыдущий снапшот за 1 минуту</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/admin/theme/**</code><code>backend/app/tenancy/theme*</code></div></details>
         </article>
-        <article class="card" data-id="D-09" data-search="d-09 санитайзер custom css url(), @import, position:fixed, expression отклоняются лимит 4 кб применяется внутри @layer tenant">
+        <article class="card" data-id="D-09" data-done="0" data-search="d-09 санитайзер custom css url(), @import, position:fixed, expression отклоняются лимит 4 кб применяется внутри @layer tenant">
           <header><span class="id">D-09</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -376,7 +376,7 @@
         </div>
         <p class="exit">тестовая оплата, ledger, чек Webkassa, 4 теста денег зелёные</p>
         
-        <article class="card" data-id="E-01" data-search="e-01 порт платёжного провайдера create_invoice / handle_webhook / refund домен не знает про kaspi">
+        <article class="card" data-id="E-01" data-done="0" data-search="e-01 порт платёжного провайдера create_invoice / handle_webhook / refund домен не знает про kaspi">
           <header><span class="id">E-01</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -385,7 +385,7 @@
           <details><summary>приёмка · 2</summary><ul><li>create_invoice / handle_webhook / refund</li><li>домен не знает про Kaspi</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/payments/port.py</code><code>backend/app/payments/dto.py</code></div></details>
         </article>
-        <article class="card" data-id="E-02" data-search="e-02 адаптер apipay (sandbox) счёт создаётся, ссылка/qr возвращается статус читается ключи только из секретов">
+        <article class="card" data-id="E-02" data-done="0" data-search="e-02 адаптер apipay (sandbox) счёт создаётся, ссылка/qr возвращается статус читается ключи только из секретов">
           <header><span class="id">E-02</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -394,7 +394,7 @@
           <details><summary>приёмка · 3</summary><ul><li>счёт создаётся, ссылка/QR возвращается</li><li>статус читается</li><li>ключи только из секретов</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/payments/apipay/**</code><code>backend/tests/test_apipay*</code></div></details>
         </article>
-        <article class="card" data-id="E-03" data-search="e-03 вебхуки: подпись -&gt; persist -&gt; 200 -&gt; async неверная подпись -&gt; 401, ничего не создано валидный -&gt; 200 за &lt; 200 мс, обработка в воркере processed_event unique по external_id">
+        <article class="card" data-id="E-03" data-done="0" data-search="e-03 вебхуки: подпись -&gt; persist -&gt; 200 -&gt; async неверная подпись -&gt; 401, ничего не создано валидный -&gt; 200 за &lt; 200 мс, обработка в воркере processed_event unique по external_id">
           <header><span class="id">E-03</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -403,7 +403,7 @@
           <details><summary>приёмка · 3</summary><ul><li>неверная подпись -&gt; 401, ничего не создано</li><li>валидный -&gt; 200 за &lt; 200 мс, обработка в воркере</li><li>processed_event unique по external_id</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/payments/webhooks*</code><code>backend/tests/test_webhooks*</code></div></details>
         </article>
-        <article class="card" data-id="E-04" data-search="e-04 ledger и производный баланс balance нигде не хранится полем записи append-only, правка запрещена сумма по ledger = баланс в api">
+        <article class="card" data-id="E-04" data-done="0" data-search="e-04 ledger и производный баланс balance нигде не хранится полем записи append-only, правка запрещена сумма по ledger = баланс в api">
           <header><span class="id">E-04</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -412,7 +412,7 @@
           <details><summary>приёмка · 3</summary><ul><li>balance нигде не хранится полем</li><li>записи append-only, правка запрещена</li><li>сумма по ledger = баланс в API</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/payments/ledger/**</code><code>backend/tests/test_ledger*</code></div></details>
         </article>
-        <article class="card" data-id="E-05" data-search="e-05 сверка суммы, валюты и заказа сумма вебхука != сумма заказа -&gt; отказ + алерт валюта не та -&gt; отказ повторная оплата того же заказа -&gt; отказ">
+        <article class="card" data-id="E-05" data-done="0" data-search="e-05 сверка суммы, валюты и заказа сумма вебхука != сумма заказа -&gt; отказ + алерт валюта не та -&gt; отказ повторная оплата того же заказа -&gt; отказ">
           <header><span class="id">E-05</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -421,7 +421,7 @@
           <details><summary>приёмка · 3</summary><ul><li>сумма вебхука != сумма заказа -&gt; отказ + алерт</li><li>валюта не та -&gt; отказ</li><li>повторная оплата того же заказа -&gt; отказ</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/payments/reconcile*</code><code>backend/tests/test_reconcile*</code></div></details>
         </article>
-        <article class="card" data-id="E-06" data-search="e-06 тесты денег двойной вебхук не меняет баланс подделка подписи отклонена возврат создаёт отдельную запись параллельные вебхуки не ломают ledger">
+        <article class="card" data-id="E-06" data-done="0" data-search="e-06 тесты денег двойной вебхук не меняет баланс подделка подписи отклонена возврат создаёт отдельную запись параллельные вебхуки не ломают ledger">
           <header><span class="id">E-06</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -430,7 +430,7 @@
           <details><summary>приёмка · 4</summary><ul><li>двойной вебхук не меняет баланс</li><li>подделка подписи отклонена</li><li>возврат создаёт отдельную запись</li><li>параллельные вебхуки не ломают ledger</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/tests/test_money*</code></div></details>
         </article>
-        <article class="card" data-id="E-07" data-search="e-07 фискализация webkassa чек создаётся по заказу, ссылка отдаётся гостю позиция без нтин уходит как услуга ошибка фискализации не теряет заказ, а ставит в очередь">
+        <article class="card" data-id="E-07" data-done="0" data-search="e-07 фискализация webkassa чек создаётся по заказу, ссылка отдаётся гостю позиция без нтин уходит как услуга ошибка фискализации не теряет заказ, а ставит в очередь">
           <header><span class="id">E-07</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -439,7 +439,7 @@
           <details><summary>приёмка · 3</summary><ul><li>чек создаётся по заказу, ссылка отдаётся гостю</li><li>позиция без НТИН уходит как услуга</li><li>ошибка фискализации не теряет заказ, а ставит в очередь</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/fiscal/**</code><code>backend/tests/test_fiscal*</code></div></details>
         </article>
-        <article class="card" data-id="E-08" data-search="e-08 возвраты возврат — запись в ledger со ссылкой на исходную повторный возврат того же платежа невозможен">
+        <article class="card" data-id="E-08" data-done="0" data-search="e-08 возвраты возврат — запись в ledger со ссылкой на исходную повторный возврат того же платежа невозможен">
           <header><span class="id">E-08</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -456,7 +456,7 @@
         </div>
         <p class="exit">1 заведение, 100 заказов, 0 потерянных, 0 двойных списаний</p>
         
-        <article class="card" data-id="B-06" data-search="b-06 адаптер iiko apilogin и токен-кеш номенклатура и стоп-лист читаются order/create принимает заказ, статус читается секреты не логируются">
+        <article class="card" data-id="B-06" data-done="0" data-search="b-06 адаптер iiko apilogin и токен-кеш номенклатура и стоп-лист читаются order/create принимает заказ, статус читается секреты не логируются">
           <header><span class="id">B-06</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -465,7 +465,7 @@
           <details><summary>приёмка · 4</summary><ul><li>apiLogin и токен-кеш</li><li>номенклатура и стоп-лист читаются</li><li>order/create принимает заказ, статус читается</li><li>секреты не логируются</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/pos/iiko/**</code><code>backend/tests/unit/test_iiko*</code></div></details>
         </article>
-        <article class="card" data-id="F-01" data-search="f-01 e2e полного пути гость -&gt; заказ -&gt; mock pos -&gt; оплата -&gt; чек, один прогон прогон в ci на каждый pr">
+        <article class="card" data-id="F-01" data-done="0" data-search="f-01 e2e полного пути гость -&gt; заказ -&gt; mock pos -&gt; оплата -&gt; чек, один прогон прогон в ci на каждый pr">
           <header><span class="id">F-01</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -474,7 +474,7 @@
           <details><summary>приёмка · 2</summary><ul><li>гость -&gt; заказ -&gt; mock POS -&gt; оплата -&gt; чек, один прогон</li><li>прогон в CI на каждый PR</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>e2e/**</code><code>.github/workflows/e2e.yml</code></div></details>
         </article>
-        <article class="card" data-id="F-02" data-search="f-02 наблюдаемость и алерты структурные логи с request_id и tenant_id алерт в telegram при 5xx &gt; 1% или падении health трейсы на медленные запросы &gt; 1 с">
+        <article class="card" data-id="F-02" data-done="0" data-search="f-02 наблюдаемость и алерты структурные логи с request_id и tenant_id алерт в telegram при 5xx &gt; 1% или падении health трейсы на медленные запросы &gt; 1 с">
           <header><span class="id">F-02</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -483,7 +483,7 @@
           <details><summary>приёмка · 3</summary><ul><li>структурные логи с request_id и tenant_id</li><li>алерт в Telegram при 5xx &gt; 1% или падении health</li><li>трейсы на медленные запросы &gt; 1 с</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/core/observability/**</code><code>infra/monitoring/**</code></div></details>
         </article>
-        <article class="card" data-id="F-03" data-search="f-03 бэкапы и восстановление ежедневный бэкап в s3, retention 30 дней restore на staging проверен и задокументирован">
+        <article class="card" data-id="F-03" data-done="0" data-search="f-03 бэкапы и восстановление ежедневный бэкап в s3, retention 30 дней restore на staging проверен и задокументирован">
           <header><span class="id">F-03</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -492,7 +492,7 @@
           <details><summary>приёмка · 2</summary><ul><li>ежедневный бэкап в S3, retention 30 дней</li><li>restore на staging проверен и задокументирован</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>infra/backup/**</code></div></details>
         </article>
-        <article class="card" data-id="F-04" data-search="f-04 нагрузочный тест 200 одновременных гостей, 20 заказов/мин, p95 &lt; 500 мс 0 потерянных заказов, 0 5xx">
+        <article class="card" data-id="F-04" data-done="0" data-search="f-04 нагрузочный тест 200 одновременных гостей, 20 заказов/мин, p95 &lt; 500 мс 0 потерянных заказов, 0 5xx">
           <header><span class="id">F-04</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -501,7 +501,7 @@
           <details><summary>приёмка · 2</summary><ul><li>200 одновременных гостей, 20 заказов/мин, p95 &lt; 500 мс</li><li>0 потерянных заказов, 0 5xx</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>loadtest/**</code></div></details>
         </article>
-        <article class="card" data-id="F-05" data-search="f-05 деплой staging/prod и домены деплой одной командой, откат одной командой wildcard-домен и кастомный домен с tls окно деплоя 03:00–09:00 по tz тенанта">
+        <article class="card" data-id="F-05" data-done="0" data-search="f-05 деплой staging/prod и домены деплой одной командой, откат одной командой wildcard-домен и кастомный домен с tls окно деплоя 03:00–09:00 по tz тенанта">
           <header><span class="id">F-05</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -510,7 +510,7 @@
           <details><summary>приёмка · 3</summary><ul><li>деплой одной командой, откат одной командой</li><li>wildcard-домен и кастомный домен с TLS</li><li>окно деплоя 03:00–09:00 по TZ тенанта</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>infra/**</code><code>.github/workflows/deploy.yml</code></div></details>
         </article>
-        <article class="card" data-id="F-06" data-search="f-06 документация онбординга чек-лист точки: pos, нтин, фото, qr, оплата, чек по чек-листу новый сотрудник проводит подключение">
+        <article class="card" data-id="F-06" data-done="0" data-search="f-06 документация онбординга чек-лист точки: pos, нтин, фото, qr, оплата, чек по чек-листу новый сотрудник проводит подключение">
           <header><span class="id">F-06</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -519,7 +519,7 @@
           <details><summary>приёмка · 2</summary><ul><li>чек-лист точки: POS, НТИН, фото, QR, оплата, чек</li><li>по чек-листу новый сотрудник проводит подключение</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>docs/onboarding.md</code></div></details>
         </article>
-        <article class="card" data-id="F-07" data-search="f-07 канарейка и visual regression 10 референсных тем × блоки, скриншоты в ci апдейт библиотеки ловится до прода канарейка 5% тенантов по hash(id), 24 ч">
+        <article class="card" data-id="F-07" data-done="0" data-search="f-07 канарейка и visual regression 10 референсных тем × блоки, скриншоты в ci апдейт библиотеки ловится до прода канарейка 5% тенантов по hash(id), 24 ч">
           <header><span class="id">F-07</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -546,6 +546,7 @@
     stat.textContent=shown+' из '+cards.length+' · закрыто '+d;
   }
   cards.forEach(c=>{
+    if(c.dataset.done==='1') done.add(c.dataset.id);
     if(done.has(c.dataset.id)) c.classList.add('is-done');
     c.querySelector('.done').addEventListener('click',()=>{
       const id=c.dataset.id;

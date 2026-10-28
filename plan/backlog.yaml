@@ -34,6 +34,7 @@ tasks:
     title: "Монорепо и локальный стенд"
     milestone: M1
     depends_on: []
+    status: done
     parallel_group: A
     produces: ["backend/", "web/", "infra/docker-compose.yml", "Makefile"]
     acceptance:
@@ -48,6 +49,7 @@ tasks:
     title: "CI: lint, typecheck, unit, e2e smoke"
     milestone: M1
     depends_on: [A-01]
+    status: done
     parallel_group: A
     acceptance:
       - "PR без тестов падает"
@@ -61,6 +63,7 @@ tasks:
     title: "Схема БД и миграции"
     milestone: M1
     depends_on: [A-01]
+    status: done
     parallel_group: A
     produces: ["backend/app/domain/models/**", "backend/migrations/**"]
     acceptance:
@@ -76,6 +79,7 @@ tasks:
     title: "RLS: FORCE + политики + роль приложения"
     milestone: M1
     depends_on: [A-03]
+    status: done
     parallel_group: A
     acceptance:
       - "без set_config('app.tenant_id') любой select возвращает 0 строк"

@@ -57,7 +57,7 @@ def main() -> None:
             scope_html = "".join(f"<code>{esc(s)}</code>" for s in scope)
             cards[m].append(
                 f"""
-        <article class="card" data-id="{esc(t['id'])}" data-search="{esc((t['id'] + ' ' + t['title'] + ' ' + ' '.join(acc)).lower())}">
+        <article class="card" data-id="{esc(t['id'])}" data-done="{1 if t.get('status') == 'done' else 0}" data-search="{esc((t['id'] + ' ' + t['title'] + ' ' + ' '.join(acc)).lower())}">
           <header><span class="id">{esc(t['id'])}</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
@@ -161,6 +161,7 @@ def main() -> None:
     stat.textContent=shown+' из '+cards.length+' · закрыто '+d;
   }}
   cards.forEach(c=>{{
+    if(c.dataset.done==='1') done.add(c.dataset.id);
     if(done.has(c.dataset.id)) c.classList.add('is-done');
     c.querySelector('.done').addEventListener('click',()=>{{
       const id=c.dataset.id;
