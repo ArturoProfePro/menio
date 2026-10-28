@@ -94,6 +94,7 @@ tasks:
     title: "Tenant-контекст на транзакцию"
     milestone: M1
     depends_on: [A-04]
+    status: done
     parallel_group: A
     acceptance:
       - "set_config вызывается с is_local=true"

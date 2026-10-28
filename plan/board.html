@@ -100,7 +100,7 @@
           <details><summary>приёмка · 4</summary><ul><li>без set_config(&#x27;app.tenant_id&#x27;) любой select возвращает 0 строк</li><li>insert с чужим tenant_id отклоняется</li><li>таблица-владелец тоже под RLS (FORCE)</li><li>pytest tests/test_rls_without_context.py зелёный</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/migrations/**</code><code>backend/tests/test_rls*</code></div></details>
         </article>
-        <article class="card" data-id="A-05" data-done="0" data-search="a-05 tenant-контекст на транзакцию set_config вызывается с is_local=true тест: два последовательных запроса разных тенантов в одном пуле не протекают без токена эндпоинт возвращает 401 до любого sql">
+        <article class="card" data-id="A-05" data-done="1" data-search="a-05 tenant-контекст на транзакцию set_config вызывается с is_local=true тест: два последовательных запроса разных тенантов в одном пуле не протекают без токена эндпоинт возвращает 401 до любого sql">
           <header><span class="id">A-05</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
