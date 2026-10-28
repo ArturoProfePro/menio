@@ -1,0 +1,33 @@
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# node
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# local data
+data/
+*.sqlite3
+*.dump
+
+# editors / os
+.DS_Store
+.idea/
+.vscode/
+
+# generated
+plan/board-preview.jpg

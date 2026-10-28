@@ -1,0 +1,653 @@
+# Бэклог для агента. Формат: задача = контракт.
+# Правила:
+#  1 task = 1 PR. Задача закрыта только когда ВСЕ acceptance-команды зелёные.
+#  scope.files — что можно трогать. Всё вне списка — вне задачи.
+#  parallel_group — задачи с одинаковой группой можно делать одновременно (разные файлы).
+#  verify — команда, которую агент запускает и показывает вывод.
+
+meta:
+  project: menio
+  updated: 2026-10-29
+  stack:
+    backend: python3.12 + fastapi + sqlalchemy2 + alembic + postgres16 + redis
+    guest: nextjs (app router) + css variables + css modules
+    admin: nextjs
+    storage: s3-compatible
+  invariants:
+    - "Все доменные таблицы имеют tenant_id и FORCE RLS"
+    - "tenant_id берётся только из контекста, никогда из тела запроса"
+    - "Баланс не хранится полем, только выводится из ledger"
+    - "Вебхук: подпись -> persist -> 200 -> async"
+    - "Заказ идемпотентен по client_order_id"
+    - "Тема тенанта — JSON, не код"
+
+milestones:
+  M1: {title: "Каркас и изоляция", done_when: "pytest изоляции зелёный, mock-pos отвечает, CI зелёный"}
+  M2: {title: "Меню и заказ", done_when: "заказ из гостевого UI доходит до mock-pos, статус возвращается"}
+  M3: {title: "Кабинет и темы", done_when: "владелец подключает POS, кухня видит заказы, тема публикуется и откатывается"}
+  M4: {title: "Деньги и чек", done_when: "тестовая оплата, ledger, чек Webkassa, 4 теста денег зелёные"}
+  M5: {title: "Пилот", done_when: "1 заведение, 100 заказов, 0 потерянных, 0 двойных списаний"}
+
+tasks:
+  # ---------- A. Каркас ----------
+  - id: A-01
+    title: "Монорепо и локальный стенд"
+    milestone: M1
+    depends_on: []
+    parallel_group: A
+    produces: ["backend/", "web/", "infra/docker-compose.yml", "Makefile"]
+    acceptance:
+      - "make up — postgres, redis, minio подняты и healthy"
+      - "make check — lint + typecheck + unit зелёные"
+      - "GET /healthz возвращает 200 и версии сервисов"
+    scope:
+      files: ["backend/**", "web/**", "infra/**", "Makefile", ".github/**"]
+    out_of_scope: ["бизнес-логика", "интеграции"]
+
+  - id: A-02
+    title: "CI: lint, typecheck, unit, e2e smoke"
+    milestone: M1
+    depends_on: [A-01]
+    parallel_group: A
+    acceptance:
+      - "PR без тестов падает"
+      - "pytest + ruff + mypy на backend зелёные"
+      - "eslint + tsc + vitest на web зелёные"
+    scope:
+      files: [".github/workflows/**", "backend/pyproject.toml", "web/package.json"]
+    out_of_scope: ["деплой"]
+
+  - id: A-03
+    title: "Схема БД и миграции"
+    milestone: M1
+    depends_on: [A-01]
+    parallel_group: A
+    produces: ["backend/app/domain/models/**", "backend/migrations/**"]
+    acceptance:
+      - "alembic upgrade head на пустой базе проходит"
+      - "alembic downgrade base проходит"
+      - "все таблицы из DATA_MODEL.md присутствуют"
+      - "у каждой доменной таблицы есть tenant_id NOT NULL"
+    scope:
+      files: ["backend/app/domain/**", "backend/migrations/**"]
+    out_of_scope: ["RLS", "сервисы"]
+
+  - id: A-04
+    title: "RLS: FORCE + политики + роль приложения"
+    milestone: M1
+    depends_on: [A-03]
+    parallel_group: A
+    acceptance:
+      - "без set_config('app.tenant_id') любой select возвращает 0 строк"
+      - "insert с чужим tenant_id отклоняется"
+      - "таблица-владелец тоже под RLS (FORCE)"
+      - "pytest tests/test_rls_without_context.py зелёный"
+    scope:
+      files: ["backend/migrations/**", "backend/tests/test_rls*"]
+    out_of_scope: ["эндпоинты"]
+
+  - id: A-05
+    title: "Tenant-контекст на транзакцию"
+    milestone: M1
+    depends_on: [A-04]
+    parallel_group: A
+    acceptance:
+      - "set_config вызывается с is_local=true"
+      - "тест: два последовательных запроса разных тенантов в одном пуле не протекают"
+      - "без токена эндпоинт возвращает 401 до любого SQL"
+    scope:
+      files: ["backend/app/core/tenancy/**", "backend/tests/test_tenant_context*"]
+    out_of_scope: ["роли"]
+
+  - id: A-06
+    title: "Auth стаффа и роли"
+    milestone: M1
+    depends_on: [A-05]
+    parallel_group: A
+    acceptance:
+      - "login/logout/refresh работают"
+      - "owner видит свои точки, manager — только назначенные"
+      - "пароли только argon2id"
+    scope:
+      files: ["backend/app/tenancy/**", "backend/tests/test_auth*"]
+    out_of_scope: ["SSO", "2FA"]
+
+  - id: A-07
+    title: "Тест изоляции на каждый роут"
+    milestone: M1
+    depends_on: [A-06]
+    parallel_group: A
+    acceptance:
+      - "параметризованный тест обходит все роуты из OpenAPI"
+      - "чужой объект даёт 404, не 403"
+      - "новый роут без записи в тесте ломает CI"
+    scope:
+      files: ["backend/tests/test_tenant_isolation*", "backend/tests/conftest.py"]
+    out_of_scope: ["бизнес-логика"]
+
+  - id: A-08
+    title: "Seed демо-тенанта"
+    milestone: M1
+    depends_on: [A-03]
+    parallel_group: A
+    acceptance:
+      - "make seed создаёт тенанта, точку, 20 столов, 40 блюд, темы"
+      - "повторный запуск идемпотентен"
+    scope:
+      files: ["backend/app/scripts/seed*", "backend/tests/test_seed*"]
+    out_of_scope: ["реальные данные клиентов"]
+
+  - id: A-09
+    title: "Аудит-лог"
+    milestone: M1
+    depends_on: [A-05]
+    parallel_group: A
+    acceptance:
+      - "запись создаётся на каждое изменение меню/заказа/темы"
+      - "UPDATE/DELETE по audit_log запрещены на уровне БД"
+    scope:
+      files: ["backend/app/core/audit/**", "backend/migrations/**"]
+    out_of_scope: ["UI"]
+
+  # ---------- B. POS ----------
+  - id: B-01
+    title: "Порт адаптера POS"
+    milestone: M1
+    depends_on: [A-03]
+    parallel_group: B
+    produces: ["backend/app/pos/port.py", "backend/app/pos/dto.py"]
+    acceptance:
+      - "интерфейс: pull_menu, push_order, get_order_status, on_stop_list"
+      - "capability flags: ordering, stop_list, modifiers, fiscal"
+      - "юнит-тесты на маппинг DTO"
+    scope:
+      files: ["backend/app/pos/**", "backend/tests/test_pos_dto*"]
+    out_of_scope: ["реализации адаптеров"]
+
+  - id: B-02
+    title: "mock-pos с фикстурами и сбоями"
+    milestone: M1
+    depends_on: [B-01]
+    parallel_group: B
+    acceptance:
+      - "эндпоинты Poster и iiko отвечают по фикстурам"
+      - "сценарии: 500, таймаут, стоп-лист, дубль заказа, пустое меню"
+      - "запускается в docker-compose"
+    scope:
+      files: ["mocks/**", "infra/docker-compose.yml"]
+    out_of_scope: ["реальные API"]
+
+  - id: B-03
+    title: "Контрактный suite для адаптеров"
+    milestone: M1
+    depends_on: [B-02]
+    parallel_group: B
+    acceptance:
+      - "один набор тестов прогоняет любой адаптер против mock"
+      - "новый адаптер без прохождения suite не мержится"
+    scope:
+      files: ["backend/tests/contract/**"]
+    out_of_scope: ["адаптеры"]
+
+  - id: B-04
+    title: "Адаптер Poster"
+    milestone: M2
+    depends_on: [B-03]
+    parallel_group: B
+    acceptance:
+      - "категории и товары импортируются"
+      - "заказ уходит и получает внешний id"
+      - "ошибка POS не теряет заказ, а помечает pos_unavailable"
+    scope:
+      files: ["backend/app/pos/poster/**", "backend/tests/unit/test_poster*"]
+    out_of_scope: ["iiko"]
+
+  - id: B-05
+    title: "Синк меню и стоп-листов"
+    milestone: M2
+    depends_on: [B-04]
+    parallel_group: B
+    acceptance:
+      - "повторный синк не создаёт дублей"
+      - "изменение цены видно гостю < 5 с"
+      - "позиция из стоп-листа недоступна к заказу"
+      - "фото и НТИН сохраняются, отсутствие НТИН не ломает импорт"
+    scope:
+      files: ["backend/app/menu/**", "backend/tests/test_menu_sync*"]
+    out_of_scope: ["ручной редактор"]
+
+  - id: B-06
+    title: "Адаптер iiko"
+    milestone: M5
+    depends_on: [B-03]
+    parallel_group: B
+    acceptance:
+      - "apiLogin и токен-кеш"
+      - "номенклатура и стоп-лист читаются"
+      - "order/create принимает заказ, статус читается"
+      - "секреты не логируются"
+    scope:
+      files: ["backend/app/pos/iiko/**", "backend/tests/unit/test_iiko*"]
+    out_of_scope: ["Paloma", "r_keeper"]
+
+  # ---------- C. Гость ----------
+  - id: C-01
+    title: "Каркас гостевого приложения и резолв тенанта"
+    milestone: M2
+    depends_on: [A-02]
+    parallel_group: C
+    acceptance:
+      - "host/slug -> tenant, неизвестный -> 404"
+      - "SSR отдаёт меню без клиентского JS"
+    scope:
+      files: ["web/guest/**"]
+    out_of_scope: ["стили"]
+
+  - id: C-02
+    title: "Theme provider: токены -> CSS-переменные"
+    milestone: M2
+    depends_on: [C-01]
+    parallel_group: C
+    acceptance:
+      - "тема применяется атрибутом data-theme, без JS"
+      - "нет FOUC (проверка скриншотом первого кадра)"
+      - "токены валидируются схемой, неизвестные игнорируются с логом"
+    scope:
+      files: ["web/guest/theme/**", "web/packages/ui/tokens/**"]
+    out_of_scope: ["редактор темы"]
+
+  - id: C-03
+    title: "Реестр блоков + Zod + рендерер"
+    milestone: M2
+    depends_on: [C-02]
+    parallel_group: C
+    acceptance:
+      - "блоки: hero, category-strip, dish-grid, featured, contacts"
+      - "неизвестный блок -> ошибка валидации, не пустой экран"
+      - "порядок блоков задаётся конфигом"
+    scope:
+      files: ["web/packages/ui/blocks/**", "web/packages/ui/schema/**"]
+    out_of_scope: ["custom css"]
+
+  - id: C-04
+    title: "Блоки меню: категории, карточка, модификаторы"
+    milestone: M2
+    depends_on: [C-03]
+    parallel_group: C
+    acceptance:
+      - "модификаторы и опции считают цену"
+      - "стоп-лист визуально отличим и не кликается"
+      - "клавиатурная навигация и aria-роли"
+    scope:
+      files: ["web/packages/ui/blocks/menu/**"]
+    out_of_scope: ["корзина"]
+
+  - id: C-05
+    title: "Корзина с персистом и серверной валидацией"
+    milestone: M2
+    depends_on: [C-04]
+    parallel_group: C
+    acceptance:
+      - "корзина переживает reload"
+      - "цена и доступность перепроверяются на сервере при checkout"
+      - "подмена цены на клиенте не влияет на заказ"
+    scope:
+      files: ["web/guest/cart/**", "backend/app/ordering/cart*"]
+    out_of_scope: ["оплата"]
+
+  - id: C-06
+    title: "Чекаут и создание заказа"
+    milestone: M2
+    depends_on: [C-05, B-04]
+    parallel_group: C
+    acceptance:
+      - "client_order_id делает двойной тап одним заказом"
+      - "заказ уходит в POS, при сбое — в очередь на повтор"
+      - "гость видит номер заказа и статус"
+    scope:
+      files: ["web/guest/checkout/**", "backend/app/ordering/**"]
+    out_of_scope: ["оплата", "чек"]
+
+  - id: C-07
+    title: "Состояния заказа для гостя"
+    milestone: M2
+    depends_on: [C-06]
+    parallel_group: C
+    acceptance:
+      - "экраны: успех, ошибка, стоп-лист, POS недоступен"
+      - "у каждого экрана есть действие (повторить/позвать официанта)"
+    scope:
+      files: ["web/guest/order-status/**"]
+    out_of_scope: ["пуш-уведомления"]
+
+  - id: C-08
+    title: "QR-роутинг и генерация кодов"
+    milestone: M2
+    depends_on: [C-01]
+    parallel_group: C
+    acceptance:
+      - "/v/{venue}/{table} открывает нужный стол"
+      - "PNG и PDF на 20 столов генерируются одной командой"
+      - "подмена table в URL валидируется"
+    scope:
+      files: ["web/guest/qr/**", "backend/app/qr/**"]
+    out_of_scope: ["печать у типографии"]
+
+  - id: C-09
+    title: "Бюджет производительности"
+    milestone: M2
+    depends_on: [C-04]
+    parallel_group: C
+    acceptance:
+      - "LCP < 2 c на throttled 3G Fast"
+      - "JS < 300 КБ gzip на первом экране"
+      - "Lighthouse mobile >= 90, проверка в CI"
+    scope:
+      files: ["web/guest/**", ".github/workflows/perf.yml"]
+    out_of_scope: ["оптимизация админки"]
+
+  # ---------- D. Кабинет ----------
+  - id: D-01
+    title: "Каркас кабинета"
+    milestone: M3
+    depends_on: [A-06]
+    parallel_group: D
+    acceptance:
+      - "вход, список точек, переключение тенанта"
+      - "все страницы под auth-guard"
+    scope:
+      files: ["web/admin/**"]
+    out_of_scope: ["онбординг"]
+
+  - id: D-02
+    title: "Онбординг: подключение POS"
+    milestone: M3
+    depends_on: [B-05, D-01]
+    parallel_group: D
+    acceptance:
+      - "ввод ключа -> проверка -> импорт меню -> готово"
+      - "ключ хранится зашифрованным, в логи не попадает"
+      - "ошибка ключа объяснена человеческим текстом"
+    scope:
+      files: ["web/admin/onboarding/**", "backend/app/tenancy/onboarding*"]
+    out_of_scope: ["биллинг"]
+
+  - id: D-03
+    title: "Доска кухни realtime"
+    milestone: M3
+    depends_on: [C-06]
+    parallel_group: D
+    acceptance:
+      - "заказ появляется < 1 с (SSE)"
+      - "принять/отклонить меняет статус и уведомляет гостя"
+      - "разрыв соединения восстанавливается сам"
+    scope:
+      files: ["web/admin/kitchen/**", "backend/app/ordering/events*"]
+    out_of_scope: ["KDS-железо"]
+
+  - id: D-04
+    title: "Управление меню"
+    milestone: M3
+    depends_on: [B-05, D-01]
+    parallel_group: D
+    acceptance:
+      - "стоп-лист, скрытие, цена — из кабинета"
+      - "изменение видно гостю < 5 с"
+    scope:
+      files: ["web/admin/menu/**", "backend/app/menu/admin*"]
+    out_of_scope: ["массовый импорт Excel"]
+
+  - id: D-05
+    title: "Уведомления: Telegram + резерв"
+    milestone: M3
+    depends_on: [C-06]
+    parallel_group: D
+    acceptance:
+      - "заказ приходит в Telegram < 3 с"
+      - "если POS лёг, заказ всё равно виден персоналу"
+      - "повторная доставка уведомления не дублирует заказ"
+    scope:
+      files: ["backend/app/notifications/**"]
+    out_of_scope: ["SMS", "email"]
+
+  - id: D-06
+    title: "История заказов и экспорт"
+    milestone: M3
+    depends_on: [C-06]
+    parallel_group: D
+    acceptance:
+      - "фильтры по дате, столу, статусу"
+      - "CSV за месяц открывается в Excel без ошибок"
+    scope:
+      files: ["web/admin/orders/**", "backend/app/ordering/export*"]
+    out_of_scope: ["BI"]
+
+  - id: D-07
+    title: "Аналитика"
+    milestone: M3
+    depends_on: [D-06]
+    parallel_group: D
+    acceptance:
+      - "заказы, средний чек, топ-10 позиций"
+      - "цифры сходятся с историей до копейки"
+    scope:
+      files: ["web/admin/analytics/**", "backend/app/analytics/**"]
+    out_of_scope: ["прогнозы"]
+
+  - id: D-08
+    title: "Редактор темы: черновик, preview, publish, откат"
+    milestone: M3
+    depends_on: [C-03]
+    parallel_group: D
+    acceptance:
+      - "preview по подписанной ссылке, срок жизни 24 ч"
+      - "publish создаёт снапшот"
+      - "откат на предыдущий снапшот за 1 минуту"
+    scope:
+      files: ["web/admin/theme/**", "backend/app/tenancy/theme*"]
+    out_of_scope: ["AI-генерация темы"]
+
+  - id: D-09
+    title: "Санитайзер custom CSS"
+    milestone: M3
+    depends_on: [D-08]
+    parallel_group: D
+    acceptance:
+      - "url(), @import, position:fixed, expression отклоняются"
+      - "лимит 4 КБ"
+      - "применяется внутри @layer tenant"
+    scope:
+      files: ["backend/app/tenancy/css_sanitizer*", "backend/tests/test_css_sanitizer*"]
+    out_of_scope: ["визуальный редактор"]
+
+  # ---------- E. Деньги ----------
+  - id: E-01
+    title: "Порт платёжного провайдера"
+    milestone: M4
+    depends_on: [A-03]
+    parallel_group: E
+    acceptance:
+      - "create_invoice / handle_webhook / refund"
+      - "домен не знает про Kaspi"
+    scope:
+      files: ["backend/app/payments/port.py", "backend/app/payments/dto.py"]
+    out_of_scope: ["провайдеры"]
+
+  - id: E-02
+    title: "Адаптер ApiPay (sandbox)"
+    milestone: M4
+    depends_on: [E-01]
+    parallel_group: E
+    acceptance:
+      - "счёт создаётся, ссылка/QR возвращается"
+      - "статус читается"
+      - "ключи только из секретов"
+    scope:
+      files: ["backend/app/payments/apipay/**", "backend/tests/test_apipay*"]
+    out_of_scope: ["Qut Pay", "боевой Kaspi"]
+
+  - id: E-03
+    title: "Вебхуки: подпись -> persist -> 200 -> async"
+    milestone: M4
+    depends_on: [E-02]
+    parallel_group: E
+    acceptance:
+      - "неверная подпись -> 401, ничего не создано"
+      - "валидный -> 200 за < 200 мс, обработка в воркере"
+      - "processed_event unique по external_id"
+    scope:
+      files: ["backend/app/payments/webhooks*", "backend/tests/test_webhooks*"]
+    out_of_scope: ["ledger"]
+
+  - id: E-04
+    title: "Ledger и производный баланс"
+    milestone: M4
+    depends_on: [E-03]
+    parallel_group: E
+    acceptance:
+      - "balance нигде не хранится полем"
+      - "записи append-only, правка запрещена"
+      - "сумма по ledger = баланс в API"
+    scope:
+      files: ["backend/app/payments/ledger/**", "backend/tests/test_ledger*"]
+    out_of_scope: ["выплаты"]
+
+  - id: E-05
+    title: "Сверка суммы, валюты и заказа"
+    milestone: M4
+    depends_on: [E-04]
+    parallel_group: E
+    acceptance:
+      - "сумма вебхука != сумма заказа -> отказ + алерт"
+      - "валюта не та -> отказ"
+      - "повторная оплата того же заказа -> отказ"
+    scope:
+      files: ["backend/app/payments/reconcile*", "backend/tests/test_reconcile*"]
+    out_of_scope: ["чарджбеки"]
+
+  - id: E-06
+    title: "Тесты денег"
+    milestone: M4
+    depends_on: [E-05]
+    parallel_group: E
+    acceptance:
+      - "двойной вебхук не меняет баланс"
+      - "подделка подписи отклонена"
+      - "возврат создаёт отдельную запись"
+      - "параллельные вебхуки не ломают ledger"
+    scope:
+      files: ["backend/tests/test_money*"]
+    out_of_scope: ["нагрузочные"]
+
+  - id: E-07
+    title: "Фискализация Webkassa"
+    milestone: M4
+    depends_on: [E-04]
+    parallel_group: E
+    acceptance:
+      - "чек создаётся по заказу, ссылка отдаётся гостю"
+      - "позиция без НТИН уходит как услуга"
+      - "ошибка фискализации не теряет заказ, а ставит в очередь"
+    scope:
+      files: ["backend/app/fiscal/**", "backend/tests/test_fiscal*"]
+    out_of_scope: ["другие ОФД"]
+
+  - id: E-08
+    title: "Возвраты"
+    milestone: M4
+    depends_on: [E-06]
+    parallel_group: E
+    acceptance:
+      - "возврат — запись в ledger со ссылкой на исходную"
+      - "повторный возврат того же платежа невозможен"
+    scope:
+      files: ["backend/app/payments/refunds*"]
+    out_of_scope: ["частичные возвраты по позициям"]
+
+  # ---------- F. Запуск ----------
+  - id: F-01
+    title: "E2E полного пути"
+    milestone: M5
+    depends_on: [C-06, E-07, B-04]
+    parallel_group: F
+    acceptance:
+      - "гость -> заказ -> mock POS -> оплата -> чек, один прогон"
+      - "прогон в CI на каждый PR"
+    scope:
+      files: ["e2e/**", ".github/workflows/e2e.yml"]
+    out_of_scope: ["реальные POS"]
+
+  - id: F-02
+    title: "Наблюдаемость и алерты"
+    milestone: M5
+    depends_on: [A-02]
+    parallel_group: F
+    acceptance:
+      - "структурные логи с request_id и tenant_id"
+      - "алерт в Telegram при 5xx > 1% или падении health"
+      - "трейсы на медленные запросы > 1 с"
+    scope:
+      files: ["backend/app/core/observability/**", "infra/monitoring/**"]
+    out_of_scope: ["SLO-дашборды"]
+
+  - id: F-03
+    title: "Бэкапы и восстановление"
+    milestone: M5
+    depends_on: [A-03]
+    parallel_group: F
+    acceptance:
+      - "ежедневный бэкап в S3, retention 30 дней"
+      - "restore на staging проверен и задокументирован"
+    scope:
+      files: ["infra/backup/**"]
+    out_of_scope: ["PITR"]
+
+  - id: F-04
+    title: "Нагрузочный тест"
+    milestone: M5
+    depends_on: [F-01]
+    parallel_group: F
+    acceptance:
+      - "200 одновременных гостей, 20 заказов/мин, p95 < 500 мс"
+      - "0 потерянных заказов, 0 5xx"
+    scope:
+      files: ["loadtest/**"]
+    out_of_scope: ["тест POS-вендора"]
+
+  - id: F-05
+    title: "Деплой staging/prod и домены"
+    milestone: M5
+    depends_on: [F-02]
+    parallel_group: F
+    acceptance:
+      - "деплой одной командой, откат одной командой"
+      - "wildcard-домен и кастомный домен с TLS"
+      - "окно деплоя 03:00–09:00 по TZ тенанта"
+    scope:
+      files: ["infra/**", ".github/workflows/deploy.yml"]
+    out_of_scope: ["Kubernetes"]
+
+  - id: F-06
+    title: "Документация онбординга"
+    milestone: M5
+    depends_on: [D-02]
+    parallel_group: F
+    acceptance:
+      - "чек-лист точки: POS, НТИН, фото, QR, оплата, чек"
+      - "по чек-листу новый сотрудник проводит подключение"
+    scope:
+      files: ["docs/onboarding.md"]
+    out_of_scope: ["маркетинговые материалы"]
+
+  - id: F-07
+    title: "Канарейка и visual regression"
+    milestone: M5
+    depends_on: [C-02, D-08]
+    parallel_group: F
+    acceptance:
+      - "10 референсных тем × блоки, скриншоты в CI"
+      - "апдейт библиотеки ловится до прода"
+      - "канарейка 5% тенантов по hash(id), 24 ч"
+    scope:
+      files: [".github/workflows/visual.yml", "web/e2e/visual/**"]
+    out_of_scope: ["полный обход всех тенантов"]
