@@ -1,6 +1,6 @@
 COMPOSE := docker compose -f infra/docker-compose.yml
 
-.PHONY: up down logs ps dev check backend-check web-check test seed board fmt
+.PHONY: up down logs ps dev migrate check backend-check web-check test seed board fmt
 
 up: ## postgres, redis, minio
 	$(COMPOSE) up -d --wait
@@ -16,6 +16,9 @@ ps:
 
 dev: ## backend с автоперезагрузкой
 	cd backend && uv run uvicorn app.main:app --reload --port 8000 --no-access-log
+
+migrate:
+	cd backend && uv run alembic upgrade head
 
 backend-check:
 	cd backend && uv run ruff check . && uv run ruff format --check . && uv run mypy app && uv run pytest -q
