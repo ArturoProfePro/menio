@@ -570,7 +570,12 @@ tasks:
       - "publish создаёт снапшот"
       - "откат на предыдущий снапшот за 1 минуту"
     scope:
-      files: ["web/admin/theme/**", "backend/app/tenancy/theme*"]
+      files:
+        [
+          "web/admin/theme/**",
+          "backend/app/tenancy/theme*",
+          "backend/tests/test_theme*",
+        ]
     out_of_scope: ["AI-генерация темы"]
 
   - id: D-09
