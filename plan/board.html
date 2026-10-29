@@ -385,14 +385,14 @@
         </div>
         <p class="exit">тестовая оплата, ledger, чек Webkassa, 4 теста денег зелёные</p>
         
-        <article class="card" data-id="E-01" data-done="0" data-search="e-01 порт платёжного провайдера create_invoice / handle_webhook / refund домен не знает про kaspi">
+        <article class="card" data-id="E-01" data-done="1" data-search="e-01 порт платёжного провайдера create_invoice / handle_webhook / refund домен не знает про kaspi">
           <header><span class="id">E-01</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
           <h3>Порт платёжного провайдера</h3>
           <div class="deps"><span class="label">зависит:</span> <span class="dep">A-03</span></div>
           <details><summary>приёмка · 2</summary><ul><li>create_invoice / handle_webhook / refund</li><li>домен не знает про Kaspi</li></ul></details>
-          <details><summary>файлы</summary><div class="scope"><code>backend/app/payments/port.py</code><code>backend/app/payments/dto.py</code></div></details>
+          <details><summary>файлы</summary><div class="scope"><code>backend/app/payments/port.py</code><code>backend/app/payments/dto.py</code><code>backend/tests/test_payments*</code></div></details>
         </article>
         <article class="card" data-id="E-02" data-done="0" data-search="e-02 адаптер apipay (sandbox) счёт создаётся, ссылка/qr возвращается статус читается ключи только из секретов">
           <header><span class="id">E-02</span>

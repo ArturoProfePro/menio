@@ -598,12 +598,18 @@ tasks:
     title: "Порт платёжного провайдера"
     milestone: M4
     depends_on: [A-03]
+    status: done
     parallel_group: E
     acceptance:
       - "create_invoice / handle_webhook / refund"
       - "домен не знает про Kaspi"
     scope:
-      files: ["backend/app/payments/port.py", "backend/app/payments/dto.py"]
+      files:
+        [
+          "backend/app/payments/port.py",
+          "backend/app/payments/dto.py",
+          "backend/tests/test_payments*",
+        ]
     out_of_scope: ["провайдеры"]
 
   - id: E-02
