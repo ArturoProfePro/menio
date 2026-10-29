@@ -267,6 +267,7 @@ tasks:
     title: "Адаптер iiko"
     milestone: M5
     depends_on: [B-03]
+    status: done
     parallel_group: B
     acceptance:
       - "apiLogin и токен-кеш"
