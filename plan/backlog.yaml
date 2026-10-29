@@ -711,7 +711,11 @@ tasks:
       - "возврат — запись в ledger со ссылкой на исходную"
       - "повторный возврат того же платежа невозможен"
     scope:
-      files: ["backend/app/payments/refunds*"]
+      files:
+        [
+          "backend/app/payments/refunds*",
+          "backend/tests/test_refunds*",
+        ]
     out_of_scope: ["частичные возвраты по позициям"]
 
   # ---------- F. Запуск ----------
