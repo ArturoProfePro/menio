@@ -252,6 +252,7 @@ tasks:
     title: "Синк меню и стоп-листов"
     milestone: M2
     depends_on: [B-04]
+    status: done
     parallel_group: B
     acceptance:
       - "повторный синк не создаёт дублей"
