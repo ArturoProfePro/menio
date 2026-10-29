@@ -1,5 +1,4 @@
 import logging
-import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -9,20 +8,43 @@ from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
 from app.api.admin import router as admin_router
+from app.api.auth import auth_router, venues_router
 from app.api.health import router as health_router
+from app.api.kitchen import router as kitchen_router
+from app.api.orders import router as orders_router
 from app.api.public import router as public_router
-from app.core.config import get_settings
+from app.core.config import Settings, get_settings
 from app.core.logging import setup_logging
 from app.core.middleware import RequestContextMiddleware
-from app.ordering.api import router as orders_router
 from app.ordering.events import OrderEventBus
-from app.ordering.events_api import router as kitchen_router
 from app.ordering.queue import RedisPosRetryQueue
 from app.pos.poster import PosterAdapter
-from app.tenancy.api import router as auth_router
-from app.tenancy.api import venues_router
+from app.pos.resolver import DbPosResolver, PosResolver, StaticPosResolver
+from app.tenancy.onboarding import OnboardingNotConfigured, get_secret_box
 
 log = logging.getLogger("menio.app")
+
+
+def build_pos_resolver(engine: AsyncEngine, settings: Settings) -> PosResolver:
+    """POS по точке из БД; fallback — один адаптер из env для dev и пилота.
+
+    В prod fallback выключен принудительно: иначе тенант без `pos_connection`
+    молча уехал бы в чужой POS. Пилот с одной точкой работает в dev/staging.
+    """
+
+    fallback = (
+        PosterAdapter(settings.pos_base_url)
+        if settings.pos_provider != "none" and settings.env != "prod"
+        else None
+    )
+
+    try:
+        secret_box = get_secret_box()
+    except OnboardingNotConfigured as exc:
+        log.warning("pos resolver without secret box", extra={"error": type(exc).__name__})
+        return StaticPosResolver(fallback)
+
+    return DbPosResolver(engine, secret_box, fallback=fallback)
 
 
 @asynccontextmanager
@@ -37,11 +59,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.redis = redis
     app.state.order_event_bus = OrderEventBus()
     app.state.pos_retry_queue = RedisPosRetryQueue(redis)
-    app.state.pos = (
-        PosterAdapter(os.environ.get("MENIO_POS_BASE_URL", "http://localhost:8081"))
-        if os.environ.get("MENIO_POS_PROVIDER", "poster") != "none"
-        else None
-    )
+    app.state.pos_resolver = build_pos_resolver(engine, settings)
     log.info("startup", extra={"version": settings.version, "env": settings.env})
 
     try:
@@ -61,14 +79,7 @@ def create_app() -> FastAPI:
         docs_url="/docs" if settings.env != "prod" else None,
         redoc_url=None,
     )
-    origins = [
-        origin.strip()
-        for origin in os.environ.get(
-            "MENIO_CORS_ORIGINS",
-            "http://localhost:3001,http://127.0.0.1:3001,http://localhost:3002,http://127.0.0.1:3002",
-        ).split(",")
-        if origin.strip()
-    ]
+    origins = [origin.strip() for origin in settings.cors_origins.split(",") if origin.strip()]
     app.add_middleware(
         CORSMiddleware,
         allow_origins=origins,

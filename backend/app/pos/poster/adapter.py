@@ -22,24 +22,17 @@ from app.pos.dto import (
     PosOrderStatus,
     StopListUpdate,
 )
+from app.pos.errors import PosError, PosRejected, PosUnavailable
 from app.pos.port import PosPort
 from app.pos.poster.mapping import map_menu, map_order_result, map_order_status
 
 
-class PosterError(Exception):
+class PosterError(PosError):
     """Базовая ошибка адаптера Poster."""
 
 
-class PosterRejected(PosterError):
+class PosterRejected(PosRejected, PosterError):
     """POS ответил 4xx или мусором — повторять тот же запрос бессмысленно."""
-
-
-class PosUnavailable(PosterError):
-    """POS недоступен: 5xx, таймаут, транспорт. Заказ нужно пометить и повторить."""
-
-    def __init__(self, message: str, *, client_order_id: str | None = None) -> None:
-        super().__init__(message)
-        self.client_order_id = client_order_id
 
 
 class PosterAdapter(PosPort):

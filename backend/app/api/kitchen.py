@@ -16,7 +16,7 @@ from fastapi import APIRouter, Depends, Header, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
-from app.ordering.api import get_order_service
+from app.api.orders import get_order_service
 from app.ordering.events import OrderEvent, OrderEventBus
 from app.ordering.service import OrderService
 from app.tenancy.dependencies import require_staff

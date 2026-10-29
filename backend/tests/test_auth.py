@@ -13,13 +13,8 @@ from collections.abc import AsyncIterator
 from typing import Any
 
 import pytest
-from app.tenancy import (
-    StaffTokenCodec,
-    auth_router,
-    hash_password,
-    venues_router,
-    verify_password,
-)
+from app.api.auth import auth_router, venues_router
+from app.tenancy import StaffTokenCodec, hash_password, verify_password
 from app.tenancy.denylist import InMemoryTokenDenylist
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient

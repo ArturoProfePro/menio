@@ -27,7 +27,7 @@ from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
 from app.core.config import get_settings
 from app.core.tenancy.context import tenant_transaction
-from app.tenancy.directory import find_tenant_id_by_slug
+from app.tenancy.repository import find_tenant_id_by_slug
 
 
 @dataclass(frozen=True, slots=True)

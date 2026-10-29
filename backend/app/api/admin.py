@@ -13,8 +13,7 @@ from app.analytics import AnalyticsFilter, AnalyticsService, AnalyticsSummary
 from app.core.tenancy.settings import get_tenancy_settings
 from app.menu.admin import MenuAdminService, MenuItemNotFound, MenuItemPatch, MenuItemView
 from app.ordering.export import OrderFilter, OrderHistoryRow, OrderHistoryService
-from app.pos.iiko import IikoAdapter
-from app.pos.poster import PosterAdapter
+from app.pos.factory import build_adapter
 from app.tenancy.dependencies import require_staff
 from app.tenancy.onboarding import (
     ConnectRequest,
@@ -132,10 +131,10 @@ async def onboarding(
     principal: Annotated[StaffPrincipal, Depends(require_staff)],
     request: Request,
 ) -> OnboardingResult:
-    adapter = (
-        PosterAdapter(payload.base_url, token=payload.api_key)
-        if payload.provider == "poster"
-        else IikoAdapter(payload.base_url, api_login=payload.api_key)
+    adapter = build_adapter(
+        payload.provider,
+        base_url=payload.base_url,
+        api_key=payload.api_key,
     )
     try:
         return await OnboardingService(

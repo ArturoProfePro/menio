@@ -918,3 +918,94 @@ tasks:
     scope:
       files: ["web/admin/app/kitchen/**", "web/admin/kitchen/**"]
     out_of_scope: ["KDS-железо"]
+
+  # ---------- Архитектурный проход 29.10.2026 ----------
+  - id: ARCH-01
+    title: "POS выбирается по точке, а не один на процесс"
+    milestone: M1
+    depends_on: []
+    status: done
+    acceptance:
+      - "DbPosResolver читает pos_connection точки и расшифровывает креды"
+      - "два тенанта получают разные адаптеры (poster и iiko)"
+      - "чужой tenant_id не находит подключение (RLS)"
+      - "переподключение POS сбрасывает кэш по updated_at"
+    scope:
+      files: ["backend/app/pos/**", "backend/tests/test_pos_resolver.py"]
+    out_of_scope: ["реальные ключи POS"]
+
+  - id: ARCH-02
+    title: "Слой репозиториев и тонкий публичный роутер"
+    milestone: M1
+    depends_on: []
+    status: done
+    acceptance:
+      - "SQL заказов только в OrderRepository"
+      - "в app/api/public.py нет ни одного execute"
+      - "тенант, точка, тема, меню читаются через репозитории"
+    scope:
+      files: ["backend/app/ordering/repository.py", "backend/app/tenancy/repository.py", "backend/app/menu/**", "backend/app/api/public.py"]
+    out_of_scope: ["read-модели аналитики и экспорта"]
+
+  - id: ARCH-03
+    title: "OrderService разделён: сценарий, доставка, репозиторий"
+    milestone: M1
+    depends_on: []
+    status: done
+    acceptance:
+      - "OrderService не содержит SQL и вызовов адаптера напрямую"
+      - "POS-доставка и очередь повтора в PosDelivery"
+      - "поведение не изменилось: 210 backend-тестов и e2e зелёные"
+    scope:
+      files: ["backend/app/ordering/**"]
+    out_of_scope: ["изменение формата API"]
+
+  - id: ARCH-04
+    title: "Ошибки POS живут в порту, а не в адаптере"
+    milestone: M1
+    depends_on: []
+    status: done
+    acceptance:
+      - "ordering импортирует PosUnavailable из app.pos.errors"
+      - "poster/iiko не являются зависимостью домена"
+      - "API импортов из app.pos.poster в ordering нет"
+    scope:
+      files: ["backend/app/pos/errors.py", "backend/app/pos/poster/**", "backend/app/ordering/**"]
+    out_of_scope: ["новые адаптеры"]
+
+  - id: ARCH-05
+    title: "Один HTTP-слой: все роуты в app/api"
+    milestone: M1
+    depends_on: []
+    status: done
+    acceptance:
+      - "нет роутеров в app/ordering и app/tenancy"
+      - "main.py подключает роуты только из app.api"
+      - "ленивых импортов внутри обработчиков нет"
+    scope:
+      files: ["backend/app/api/**", "backend/app/main.py"]
+    out_of_scope: ["URL-схема"]
+
+  - id: ARCH-06
+    title: "Модификаторы: явный отказ вместо тихого игнорирования"
+    milestone: M1
+    depends_on: []
+    status: done
+    acceptance:
+      - "заказ с modifier_option_ids получает 409 с человеческим текстом"
+      - "позиция без модификаторов проходит как раньше"
+    scope:
+      files: ["backend/app/ordering/cart.py", "backend/tests/test_cart.py"]
+    out_of_scope: ["таблицы опций и их цены"]
+
+  - id: ARCH-07
+    title: "Настройки через Settings, ошибки — в лог"
+    milestone: M1
+    depends_on: []
+    status: done
+    acceptance:
+      - "POS url/провайдер и CORS читаются из Settings, а не os.environ"
+      - "fiscal и notifications логируют причину сбоя"
+    scope:
+      files: ["backend/app/core/config.py", "backend/app/main.py", "backend/app/fiscal/**", "backend/app/notifications/**"]
+    out_of_scope: ["формат логов"]

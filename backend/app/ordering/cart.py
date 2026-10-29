@@ -71,6 +71,18 @@ class CartCurrencyMismatch(CartValidationError):
         super().__init__(f"валюты в корзине не совпадают: {currency} и {other}")
 
 
+class CartModifiersNotSupported(CartValidationError):
+    """Модификаторы заявлены в контракте, но не считаются в цене.
+
+    Пока в схеме БД нет опций и их цен, принимать их молча нельзя: сумма на
+    экране и сумма в заказе разойдутся. Поэтому — явная ошибка, а не тихое
+    игнорирование.
+    """
+
+    def __init__(self) -> None:
+        super().__init__("модификаторы пока не поддерживаются: уберите modifier_option_ids")
+
+
 class CartService:
     def __init__(self, engine: AsyncEngine) -> None:
         self._engine = engine
@@ -91,6 +103,10 @@ class CartService:
         request: CartRequest,
     ) -> ValidatedCart:
         """Валидация внутри уже открытой транзакции заказа (без TOCTOU-окна)."""
+
+        for line in request.lines:
+            if line.modifier_option_ids:
+                raise CartModifiersNotSupported()
 
         pos_ids = sorted({line.pos_id for line in request.lines})
 

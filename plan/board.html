@@ -50,7 +50,7 @@
 </style></head><body>
 <header class="top">
   <h1>menio · бэклог MVP</h1>
-  <p>menio · 55 задач · сгенерировано из plan/backlog.yaml</p>
+  <p>menio · 62 задач · сгенерировано из plan/backlog.yaml</p>
 </header>
 <div class="toolbar">
   <input id="q" placeholder="поиск по ID, названию, приёмке…" autocomplete="off">
@@ -60,7 +60,7 @@
       <section class="col" data-milestone="M1">
         <div class="col-head">
           <div><span class="badge">M1</span> <strong>Каркас и изоляция</strong></div>
-          <span class="count">14</span>
+          <span class="count">21</span>
         </div>
         <p class="exit">pytest изоляции зелёный, mock-pos отвечает, CI зелёный</p>
         
@@ -189,6 +189,69 @@
           <div class="deps"><span class="label">зависит:</span> <span class="muted">—</span></div>
           <details><summary>приёмка · 3</summary><ul><li>make env + make up + make migrate + make seed-aurum поднимают стенд с нуля</li><li>вход в кабинет отвечает 200, а не 503 authentication is not configured</li><li>README описывает порты и демо-вход</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>Makefile</code><code>README.md</code><code>.env.example</code><code>.gitignore</code></div></details>
+        </article>
+        <article class="card" data-id="ARCH-01" data-done="1" data-search="arch-01 pos выбирается по точке, а не один на процесс dbposresolver читает pos_connection точки и расшифровывает креды два тенанта получают разные адаптеры (poster и iiko) чужой tenant_id не находит подключение (rls) переподключение pos сбрасывает кэш по updated_at">
+          <header><span class="id">ARCH-01</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>POS выбирается по точке, а не один на процесс</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="muted">—</span></div>
+          <details><summary>приёмка · 4</summary><ul><li>DbPosResolver читает pos_connection точки и расшифровывает креды</li><li>два тенанта получают разные адаптеры (poster и iiko)</li><li>чужой tenant_id не находит подключение (RLS)</li><li>переподключение POS сбрасывает кэш по updated_at</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>backend/app/pos/**</code><code>backend/tests/test_pos_resolver.py</code></div></details>
+        </article>
+        <article class="card" data-id="ARCH-02" data-done="1" data-search="arch-02 слой репозиториев и тонкий публичный роутер sql заказов только в orderrepository в app/api/public.py нет ни одного execute тенант, точка, тема, меню читаются через репозитории">
+          <header><span class="id">ARCH-02</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>Слой репозиториев и тонкий публичный роутер</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="muted">—</span></div>
+          <details><summary>приёмка · 3</summary><ul><li>SQL заказов только в OrderRepository</li><li>в app/api/public.py нет ни одного execute</li><li>тенант, точка, тема, меню читаются через репозитории</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>backend/app/ordering/repository.py</code><code>backend/app/tenancy/repository.py</code><code>backend/app/menu/**</code><code>backend/app/api/public.py</code></div></details>
+        </article>
+        <article class="card" data-id="ARCH-03" data-done="1" data-search="arch-03 orderservice разделён: сценарий, доставка, репозиторий orderservice не содержит sql и вызовов адаптера напрямую pos-доставка и очередь повтора в posdelivery поведение не изменилось: 210 backend-тестов и e2e зелёные">
+          <header><span class="id">ARCH-03</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>OrderService разделён: сценарий, доставка, репозиторий</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="muted">—</span></div>
+          <details><summary>приёмка · 3</summary><ul><li>OrderService не содержит SQL и вызовов адаптера напрямую</li><li>POS-доставка и очередь повтора в PosDelivery</li><li>поведение не изменилось: 210 backend-тестов и e2e зелёные</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>backend/app/ordering/**</code></div></details>
+        </article>
+        <article class="card" data-id="ARCH-04" data-done="1" data-search="arch-04 ошибки pos живут в порту, а не в адаптере ordering импортирует posunavailable из app.pos.errors poster/iiko не являются зависимостью домена api импортов из app.pos.poster в ordering нет">
+          <header><span class="id">ARCH-04</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>Ошибки POS живут в порту, а не в адаптере</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="muted">—</span></div>
+          <details><summary>приёмка · 3</summary><ul><li>ordering импортирует PosUnavailable из app.pos.errors</li><li>poster/iiko не являются зависимостью домена</li><li>API импортов из app.pos.poster в ordering нет</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>backend/app/pos/errors.py</code><code>backend/app/pos/poster/**</code><code>backend/app/ordering/**</code></div></details>
+        </article>
+        <article class="card" data-id="ARCH-05" data-done="1" data-search="arch-05 один http-слой: все роуты в app/api нет роутеров в app/ordering и app/tenancy main.py подключает роуты только из app.api ленивых импортов внутри обработчиков нет">
+          <header><span class="id">ARCH-05</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>Один HTTP-слой: все роуты в app/api</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="muted">—</span></div>
+          <details><summary>приёмка · 3</summary><ul><li>нет роутеров в app/ordering и app/tenancy</li><li>main.py подключает роуты только из app.api</li><li>ленивых импортов внутри обработчиков нет</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>backend/app/api/**</code><code>backend/app/main.py</code></div></details>
+        </article>
+        <article class="card" data-id="ARCH-06" data-done="1" data-search="arch-06 модификаторы: явный отказ вместо тихого игнорирования заказ с modifier_option_ids получает 409 с человеческим текстом позиция без модификаторов проходит как раньше">
+          <header><span class="id">ARCH-06</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>Модификаторы: явный отказ вместо тихого игнорирования</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="muted">—</span></div>
+          <details><summary>приёмка · 2</summary><ul><li>заказ с modifier_option_ids получает 409 с человеческим текстом</li><li>позиция без модификаторов проходит как раньше</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>backend/app/ordering/cart.py</code><code>backend/tests/test_cart.py</code></div></details>
+        </article>
+        <article class="card" data-id="ARCH-07" data-done="1" data-search="arch-07 настройки через settings, ошибки — в лог pos url/провайдер и cors читаются из settings, а не os.environ fiscal и notifications логируют причину сбоя">
+          <header><span class="id">ARCH-07</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>Настройки через Settings, ошибки — в лог</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="muted">—</span></div>
+          <details><summary>приёмка · 2</summary><ul><li>POS url/провайдер и CORS читаются из Settings, а не os.environ</li><li>fiscal и notifications логируют причину сбоя</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>backend/app/core/config.py</code><code>backend/app/main.py</code><code>backend/app/fiscal/**</code><code>backend/app/notifications/**</code></div></details>
         </article>
       </section>
       <section class="col" data-milestone="M2">

@@ -13,7 +13,7 @@ from app.tenancy.tokens import StaffPrincipal
 
 WWW_AUTHENTICATE = {"WWW-Authenticate": "Bearer"}
 
-router = APIRouter(prefix="/api/v1/auth", tags=["auth"])
+auth_router = APIRouter(prefix="/api/v1/auth", tags=["auth"])
 venues_router = APIRouter(prefix="/api/v1/tenancy", tags=["tenancy"])
 
 
@@ -25,7 +25,7 @@ def _unauthorized() -> HTTPException:
     )
 
 
-@router.post("/login", response_model=TokenPair)
+@auth_router.post("/login", response_model=TokenPair)
 async def login(
     payload: LoginRequest,
     service: Annotated[AuthService, Depends(get_auth_service)],
@@ -36,7 +36,7 @@ async def login(
         raise _unauthorized() from exc
 
 
-@router.post("/refresh", response_model=TokenPair)
+@auth_router.post("/refresh", response_model=TokenPair)
 async def refresh(
     payload: RefreshRequest,
     service: Annotated[AuthService, Depends(get_auth_service)],
@@ -47,7 +47,7 @@ async def refresh(
         raise _unauthorized() from exc
 
 
-@router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
+@auth_router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
 async def logout(
     payload: LogoutRequest,
     principal: Annotated[StaffPrincipal, Depends(require_staff)],

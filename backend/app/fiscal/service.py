@@ -6,11 +6,14 @@
 
 from __future__ import annotations
 
+import logging
 import uuid
 from decimal import Decimal
 from typing import Protocol
 
 from pydantic import BaseModel, Field, field_validator
+
+log = logging.getLogger("menio.fiscal")
 
 
 class ReceiptLine(BaseModel):
@@ -81,7 +84,11 @@ class FiscalService:
     ) -> FiscalResult:
         try:
             receipt = await provider.create_receipt(request)
-        except Exception:
+        except Exception as exc:
+            log.warning(
+                "fiscal receipt failed, queued",
+                extra={"order_id": str(request.order_id), "error": type(exc).__name__},
+            )
             await self._queue.enqueue(tenant_id, request)
             return FiscalResult(status="queued", order_id=request.order_id)
         return FiscalResult(status="created", order_id=request.order_id, receipt=receipt)
@@ -93,7 +100,11 @@ class FiscalService:
         tenant_id, request = item
         try:
             await provider.create_receipt(request)
-        except Exception:
+        except Exception as exc:
+            log.warning(
+                "fiscal retry failed",
+                extra={"order_id": str(request.order_id), "error": type(exc).__name__},
+            )
             await self._queue.enqueue(tenant_id, request)
             return False
         return True

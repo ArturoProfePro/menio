@@ -9,12 +9,15 @@ Dedupe по order_id не даёт повторной доставке созд�
 
 from __future__ import annotations
 
+import logging
 import uuid
 from decimal import Decimal
 from typing import Protocol
 
 import httpx
 from pydantic import BaseModel, Field
+
+log = logging.getLogger("menio.notifications")
 
 
 class NotificationLine(BaseModel):
@@ -134,7 +137,11 @@ class OrderNotifier:
 
         try:
             await self._transport.send_message(self._chat_id, format_order_message(order))
-        except Exception:
+        except Exception as exc:
+            log.warning(
+                "telegram notify failed",
+                extra={"order_id": str(order.order_id), "error": type(exc).__name__},
+            )
             await self._deduper.release(key)
             return False
         return True

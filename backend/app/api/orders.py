@@ -1,4 +1,4 @@
-"""HTTP-роуты заказа. Роутер подключается в main на этапе интеграции."""
+"""HTTP-роуты заказа (staff). Гость ходит через /api/v1/public/orders."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 
 from app.core.tenancy.context import TenantContext
 from app.core.tenancy.dependencies import require_tenant_context
-from app.ordering.cart import CartService, CartValidationError
+from app.ordering.cart import CartModifiersNotSupported, CartService, CartValidationError
 from app.ordering.queue import InMemoryPosRetryQueue, RedisPosRetryQueue
 from app.ordering.schemas import CreateOrderRequest, OrderView
 from app.ordering.service import OrderNotFound, OrderService, VenueNotFound
@@ -31,8 +31,9 @@ def get_order_service(request: Request) -> OrderService:
     service = OrderService(
         engine=request.app.state.engine,
         cart=CartService(request.app.state.engine),
-        pos=getattr(request.app.state, "pos", None),
+        pos=getattr(request.app.state, "pos_resolver", None) or getattr(request.app.state, "pos", None),
         queue=queue,
+        events=getattr(request.app.state, "order_event_bus", None),
     )
     request.app.state.order_service = service
     return service
@@ -48,6 +49,8 @@ async def create_order(
         return await service.create(tenant.tenant_id, payload)
     except VenueNotFound as exc:
         raise HTTPException(status_code=404, detail="venue not found") from exc
+    except CartModifiersNotSupported as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
     except CartValidationError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
 

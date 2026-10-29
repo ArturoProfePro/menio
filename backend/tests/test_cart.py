@@ -11,6 +11,7 @@ from app.ordering.cart import (
     CartCurrencyMismatch,
     CartItemUnavailable,
     CartLineRequest,
+    CartModifiersNotSupported,
     CartRequest,
     CartService,
 )
@@ -88,7 +89,6 @@ async def test_client_price_is_ignored(cart: CartService) -> None:
                 pos_id="p-1",
                 quantity=2,
                 client_unit_price=Decimal("1.00"),
-                modifier_option_ids=["m-1"],
             )
         ]
     )
@@ -151,3 +151,12 @@ def test_quantity_and_float_price_are_validated() -> None:
 
     with pytest.raises(ValidationError):
         CartLineRequest(pos_id="p-1", quantity=1, client_unit_price=1.5)
+
+
+async def test_modifiers_are_rejected_loudly(cart: CartService) -> None:
+    """Контракт не врёт: опции заявлены, но в цене не участвуют — значит 409, не тишина."""
+
+    request = CartRequest(lines=[CartLineRequest(pos_id="p-1", quantity=1, modifier_option_ids=["m-1"])])
+
+    with pytest.raises(CartModifiersNotSupported):
+        await cart.validate(TENANT_ID, VENUE_ID, request)

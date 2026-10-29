@@ -10,8 +10,8 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 
 from app.core.tenancy.context import tenant_transaction
 from app.tenancy.denylist import TokenDenylist
-from app.tenancy.directory import find_tenant_id_by_slug
 from app.tenancy.passwords import verify_password
+from app.tenancy.repository import find_tenant_id_by_slug
 from app.tenancy.schemas import LoginRequest, TokenPair, VenueOut
 from app.tenancy.tokens import (
     REFRESH,

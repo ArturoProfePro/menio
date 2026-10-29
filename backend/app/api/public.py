@@ -3,6 +3,8 @@
 Тенант определяется по slug из URL/поддомена. Это единственная точка, где
 гость ходит без access-токена; доменные запросы всё равно идут через
 tenant_transaction и RLS.
+
+Здесь нет SQL: каталог читает `PublicCatalogService`, заказ — `OrderService`.
 """
 
 from __future__ import annotations
@@ -12,15 +14,13 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
-from sqlalchemy import text
 
-from app.core.tenancy.context import tenant_transaction
-from app.menu.sync import GuestMenuItem, MenuSyncService
-from app.ordering.api import get_order_service
-from app.ordering.cart import CartRequest, CartValidationError
-from app.ordering.schemas import OrderView
-from app.ordering.service import OrderNotFound, OrderService, VenueNotFound
-from app.tenancy.directory import find_tenant_id_by_slug
+from app.api.orders import get_order_service
+from app.core.errors import OrderNotFound, TenantNotFound, VenueNotFound
+from app.menu.catalog import PublicCatalogService
+from app.ordering.cart import CartModifiersNotSupported, CartRequest, CartValidationError
+from app.ordering.schemas import CreateOrderRequest, OrderView
+from app.ordering.service import OrderService
 
 router = APIRouter(prefix="/api/v1/public", tags=["public"])
 
@@ -69,92 +69,46 @@ class PublicOrderRequest(BaseModel):
     cart: CartRequest
 
 
-async def _tenant_id(request: Request, slug: str) -> uuid.UUID:
-    tenant_id = await find_tenant_id_by_slug(request.app.state.engine, slug.lower())
-    if tenant_id is None:
-        raise HTTPException(status_code=404, detail="tenant not found")
-    return tenant_id
+def _catalog(request: Request) -> PublicCatalogService:
+    return PublicCatalogService(request.app.state.engine)
 
 
 @router.get("/tenants/{slug}", response_model=PublicTenant)
 async def get_tenant(slug: str, request: Request) -> PublicTenant:
-    tenant_id = await _tenant_id(request, slug)
+    try:
+        view = await _catalog(request).tenant(slug)
+    except (TenantNotFound, VenueNotFound) as exc:
+        raise HTTPException(status_code=404, detail="tenant not found") from exc
 
-    async with tenant_transaction(request.app.state.engine, tenant_id) as conn:
-        tenant = (
-            (
-                await conn.execute(
-                    text("select id, slug, name from tenant where id = :id"),
-                    {"id": tenant_id},
-                )
-            )
-            .mappings()
-            .one()
-        )
-        venue = (
-            (
-                await conn.execute(
-                    text(
-                        """
-                        select id, name, address, currency
-                        from venue order by created_at limit 1
-                        """
-                    )
-                )
-            )
-            .mappings()
-            .first()
-        )
-        if venue is None:
-            raise HTTPException(status_code=404, detail="venue not found")
-
-        theme = (
-            (
-                await conn.execute(
-                    text(
-                        """
-                        select tokens, blocks from theme
-                        where status = 'published'
-                        order by version desc limit 1
-                        """
-                    )
-                )
-            )
-            .mappings()
-            .first()
-        )
-
+    theme = (
+        PublicTheme(tokens=view.tokens or {}, blocks=view.blocks or {})
+        if view.tokens is not None or view.blocks is not None
+        else None
+    )
     return PublicTenant(
-        id=tenant["id"],
-        slug=str(tenant["slug"]),
-        name=str(tenant["name"]),
+        id=view.id,
+        slug=view.slug,
+        name=view.name,
         venue=PublicVenue(
-            id=venue["id"],
-            name=str(venue["name"]),
-            address=venue["address"],
-            currency=str(venue["currency"]),
+            id=view.venue.id,
+            name=view.venue.name,
+            address=view.venue.address,
+            currency=view.venue.currency,
         ),
-        theme=PublicTheme(tokens=theme["tokens"], blocks=theme["blocks"]) if theme else None,
+        theme=theme,
     )
 
 
 @router.get("/tenants/{slug}/menu", response_model=PublicMenu)
 async def get_menu(slug: str, request: Request) -> PublicMenu:
-    tenant_id = await _tenant_id(request, slug)
-    async with tenant_transaction(request.app.state.engine, tenant_id) as conn:
-        venue_id = (
-            await conn.execute(text("select id from venue order by created_at limit 1"))
-        ).scalar_one_or_none()
-    if venue_id is None:
-        raise HTTPException(status_code=404, detail="venue not found")
-
-    items: tuple[GuestMenuItem, ...] = await MenuSyncService(request.app.state.engine).get_public_menu(
-        tenant_id, venue_id
-    )
+    try:
+        view = await _catalog(request).menu(slug)
+    except (TenantNotFound, VenueNotFound) as exc:
+        raise HTTPException(status_code=404, detail="venue not found") from exc
 
     return PublicMenu(
         tenant_slug=slug,
-        venue_id=venue_id,
+        venue_id=view.venue_id,
         items=[
             PublicMenuItem(
                 pos_id=item.pos_id,
@@ -165,7 +119,7 @@ async def get_menu(slug: str, request: Request) -> PublicMenu:
                 photo_key=item.photo_key,
                 category=item.category,
             )
-            for item in items
+            for item in view.items
         ],
     )
 
@@ -176,8 +130,11 @@ async def create_public_order(
     service: Annotated[OrderService, Depends(get_order_service)],
     request: Request,
 ) -> OrderView:
-    tenant_id = await _tenant_id(request, payload.tenant_slug)
-    from app.ordering.schemas import CreateOrderRequest
+    catalog = _catalog(request)
+    try:
+        tenant_id = await catalog.tenant_id(payload.tenant_slug)
+    except TenantNotFound as exc:
+        raise HTTPException(status_code=404, detail="tenant not found") from exc
 
     try:
         return await service.create(
@@ -191,6 +148,8 @@ async def create_public_order(
         )
     except VenueNotFound as exc:
         raise HTTPException(status_code=404, detail="venue not found") from exc
+    except CartModifiersNotSupported as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
     except CartValidationError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
 
@@ -202,7 +161,12 @@ async def get_public_order(
     request: Request,
     service: Annotated[OrderService, Depends(get_order_service)],
 ) -> OrderView:
-    tenant_id = await _tenant_id(request, slug)
+    catalog = _catalog(request)
+    try:
+        tenant_id = await catalog.tenant_id(slug)
+    except TenantNotFound as exc:
+        raise HTTPException(status_code=404, detail="tenant not found") from exc
+
     try:
         return await service.get(tenant_id, order_id)
     except OrderNotFound as exc:

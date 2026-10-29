@@ -19,6 +19,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from app.core.tenancy.context import tenant_transaction
+from app.menu.repository import MenuRepository
 from app.pos.dto import PosMenu
 from app.pos.port import PosPort
 
@@ -46,6 +47,7 @@ class GuestMenuItem:
 class MenuSyncService:
     def __init__(self, engine: AsyncEngine) -> None:
         self._engine = engine
+        self._repo = MenuRepository()
 
     async def sync(
         self,
@@ -132,28 +134,7 @@ class MenuSyncService:
         venue_id: uuid.UUID,
     ) -> tuple[GuestMenuItem, ...]:
         async with tenant_transaction(self._engine, tenant_id) as conn:
-            rows = (
-                (
-                    await conn.execute(
-                        text(
-                            """
-                            select m.pos_id, m.name, m.description, m.price, m.currency,
-                                   m.photo_key, c.name as category,
-                                   coalesce(c.sort_order, 0) as category_sort
-                            from menu_item m
-                            left join menu_category c on c.id = m.category_id
-                            where m.venue_id = :venue_id
-                              and m.is_active = true
-                              and m.is_stop_list = false
-                            order by coalesce(c.sort_order, 0), m.name
-                            """
-                        ),
-                        {"venue_id": venue_id},
-                    )
-                )
-                .mappings()
-                .all()
-            )
+            rows = await self._repo.public_items(conn, venue_id)
 
         return tuple(
             GuestMenuItem(
@@ -176,22 +157,4 @@ class MenuSyncService:
         pos_id: str,
     ) -> bool:
         async with tenant_transaction(self._engine, tenant_id) as conn:
-            return bool(
-                (
-                    await conn.execute(
-                        text(
-                            """
-                            select exists (
-                              select 1
-                              from menu_item
-                              where venue_id = :venue_id
-                                and pos_id = :pos_id
-                                and is_active = true
-                                and is_stop_list = false
-                            )
-                            """
-                        ),
-                        {"venue_id": venue_id, "pos_id": pos_id},
-                    )
-                ).scalar_one()
-            )
+            return await self._repo.item_exists(conn, venue_id, pos_id)
