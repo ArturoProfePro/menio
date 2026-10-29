@@ -662,6 +662,7 @@ tasks:
     title: "Сверка суммы, валюты и заказа"
     milestone: M4
     depends_on: [E-04]
+    status: done
     parallel_group: E
     acceptance:
       - "сумма вебхука != сумма заказа -> отказ + алерт"
