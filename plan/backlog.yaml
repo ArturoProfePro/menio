@@ -528,6 +528,7 @@ tasks:
     title: "История заказов и экспорт"
     milestone: M3
     depends_on: [C-06]
+    status: done
     parallel_group: D
     acceptance:
       - "фильтры по дате, столу, статусу"
