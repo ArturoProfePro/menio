@@ -1,0 +1,38 @@
+name: deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "staging or production"
+        required: true
+        type: choice
+        options: [staging, production]
+      action:
+        description: "deploy or rollback"
+        required: true
+        type: choice
+        options: [deploy, rollback]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy
+        if: inputs.action == 'deploy'
+        env:
+          TENANT_TZ: ${{ vars.TENANT_TZ || 'Asia/Almaty' }}
+          DEPLOY_CMD: ${{ secrets.DEPLOY_CMD }}
+        run: ./infra/deploy/deploy.sh
+
+      - name: Rollback
+        if: inputs.action == 'rollback'
+        env:
+          ROLLBACK_CMD: ${{ secrets.ROLLBACK_CMD }}
+        run: ./infra/deploy/rollback.sh
