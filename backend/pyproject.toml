@@ -12,6 +12,7 @@ dependencies = [
     "alembic>=1.13",
     "redis>=5.0",
     "argon2-cffi>=23.1",
+    "qrcode[pil]>=8.0",
 ]
 
 [dependency-groups]

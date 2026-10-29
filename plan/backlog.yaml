@@ -408,7 +408,15 @@ tasks:
       - "PNG и PDF на 20 столов генерируются одной командой"
       - "подмена table в URL валидируется"
     scope:
-      files: ["web/guest/qr/**", "backend/app/qr/**"]
+      files:
+        [
+          "web/guest/qr/**",
+          "backend/app/qr/**",
+          "web/guest/app/v/**",
+          "backend/tests/test_qr*",
+          "backend/pyproject.toml",
+          "backend/uv.lock",
+        ]
     out_of_scope: ["печать у типографии"]
 
   - id: C-09
