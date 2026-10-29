@@ -135,7 +135,7 @@ tasks:
   - id: A-08
     title: "Seed демо-тенанта"
     milestone: M1
-    depends_on: [A-03]
+    depends_on: [A-03, A-10]
     parallel_group: A
     acceptance:
       - "make seed создаёт тенанта, точку, 20 столов, 40 блюд, темы"
@@ -155,6 +155,29 @@ tasks:
     scope:
       files: ["backend/app/core/audit/**", "backend/migrations/**"]
     out_of_scope: ["UI"]
+
+  - id: A-10
+    title: "Модель столов заведения"
+    milestone: M1
+    depends_on: [A-03]
+    status: done
+    parallel_group: A
+    produces: ["backend/app/db/models.py", "backend/migrations/**"]
+    acceptance:
+      - "alembic upgrade head и downgrade base проходят"
+      - "dining_table: tenant_id NOT NULL, FORCE RLS, tenant-политика"
+      - "label уникален в пределах точки"
+      - "pytest tests/test_tables.py зелёный"
+    scope:
+      files:
+        [
+          "backend/app/db/models.py",
+          "backend/app/db/__init__.py",
+          "backend/migrations/**",
+          "backend/tests/test_tables*",
+          "backend/tests/test_rls_isolation.py",
+        ]
+    out_of_scope: ["QR-генерация", "UI"]
 
   # ---------- B. POS ----------
   - id: B-01

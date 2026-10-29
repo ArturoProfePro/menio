@@ -50,7 +50,7 @@
 </style></head><body>
 <header class="top">
   <h1>menio · бэклог MVP</h1>
-  <p>menio · 48 задач · сгенерировано из plan/backlog.yaml</p>
+  <p>menio · 49 задач · сгенерировано из plan/backlog.yaml</p>
 </header>
 <div class="toolbar">
   <input id="q" placeholder="поиск по ID, названию, приёмке…" autocomplete="off">
@@ -60,7 +60,7 @@
       <section class="col" data-milestone="M1">
         <div class="col-head">
           <div><span class="badge">M1</span> <strong>Каркас и изоляция</strong></div>
-          <span class="count">12</span>
+          <span class="count">13</span>
         </div>
         <p class="exit">pytest изоляции зелёный, mock-pos отвечает, CI зелёный</p>
         
@@ -132,7 +132,7 @@
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
           <h3>Seed демо-тенанта</h3>
-          <div class="deps"><span class="label">зависит:</span> <span class="dep">A-03</span></div>
+          <div class="deps"><span class="label">зависит:</span> <span class="dep">A-03</span><span class="dep">A-10</span></div>
           <details><summary>приёмка · 2</summary><ul><li>make seed создаёт тенанта, точку, 20 столов, 40 блюд, темы</li><li>повторный запуск идемпотентен</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/scripts/seed*</code><code>backend/tests/test_seed*</code></div></details>
         </article>
@@ -144,6 +144,15 @@
           <div class="deps"><span class="label">зависит:</span> <span class="dep">A-05</span></div>
           <details><summary>приёмка · 2</summary><ul><li>запись создаётся на каждое изменение меню/заказа/темы</li><li>UPDATE/DELETE по audit_log запрещены на уровне БД</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/core/audit/**</code><code>backend/migrations/**</code></div></details>
+        </article>
+        <article class="card" data-id="A-10" data-done="1" data-search="a-10 модель столов заведения alembic upgrade head и downgrade base проходят dining_table: tenant_id not null, force rls, tenant-политика label уникален в пределах точки pytest tests/test_tables.py зелёный">
+          <header><span class="id">A-10</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>Модель столов заведения</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="dep">A-03</span></div>
+          <details><summary>приёмка · 4</summary><ul><li>alembic upgrade head и downgrade base проходят</li><li>dining_table: tenant_id NOT NULL, FORCE RLS, tenant-политика</li><li>label уникален в пределах точки</li><li>pytest tests/test_tables.py зелёный</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>backend/app/db/models.py</code><code>backend/app/db/__init__.py</code><code>backend/migrations/**</code><code>backend/tests/test_tables*</code><code>backend/tests/test_rls_isolation.py</code></div></details>
         </article>
         <article class="card" data-id="B-01" data-done="0" data-search="b-01 порт адаптера pos интерфейс: pull_menu, push_order, get_order_status, on_stop_list capability flags: ordering, stop_list, modifiers, fiscal юнит-тесты на маппинг dto">
           <header><span class="id">B-01</span>
