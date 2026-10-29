@@ -6,6 +6,18 @@ SaaS для ресторанов: гость сканирует QR, видит �
 Документы: `plan/01-mvp-build-plan.md` (план), `plan/02-architecture.md` (архитектура),
 `plan/backlog.yaml` (источник правды по задачам), `docs/onboarding.md` (подключение точки).
 
+## Прод-демо
+
+| Что | URL |
+|---|---|
+| Гость | https://menio-guest-beta.vercel.app/aurum |
+| QR стола 7 | https://menio-guest-beta.vercel.app/v/aurum/7 |
+| Кабинет | https://menio-admin.vercel.app/login |
+| Backend | http://91.208.206.210:8000/healthz |
+
+Демо-вход: тенант `aurum`, `owner@aurum.test` / `demo`. Сейчас подключён `mock-pos`,
+реальных платежей и POS нет. Как устроен деплой — `docs/deploy.md`.
+
 ## Быстрый старт
 
 Нужно: Docker + Compose, Node.js ≥ 20.9, [uv](https://docs.astral.sh/uv/) (Python 3.12

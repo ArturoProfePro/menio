@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { THEME_PRESETS } from "../../packages/ui/tokens";
+import { THEME_PRESETS } from "../packages/ui/tokens";
 import { ThemeStyle } from "./ThemeStyle";
 
 describe("ThemeStyle", () => {

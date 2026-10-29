@@ -31,7 +31,13 @@ data/
 
 # generated
 plan/board-preview.jpg
+.playwright-mcp/
+.vercel/
 
 # next dev сам генерирует подсказки для агентов
 web/AGENTS.md
 web/*/AGENTS.md
+
+# deploy secrets (outside repo is preferred)
+.env.deploy
+deploy.env

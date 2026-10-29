@@ -40,6 +40,9 @@ TENANT_PREDICATE = "nullif(current_setting('app.tenant_id', true), '')::uuid"
 
 def upgrade() -> None:
     op.execute(f"CREATE ROLE {APP_ROLE} NOLOGIN NOSUPERUSER NOBYPASSRLS")
+    # Neon/managed Postgres: owner не суперпользователь, поэтому без membership
+    # нельзя выполнить SET LOCAL ROLE menio_app в tenant_transaction.
+    op.execute(f"GRANT {APP_ROLE} TO CURRENT_USER")
     op.execute(f"GRANT USAGE ON SCHEMA public TO {APP_ROLE}")
     op.execute(
         f"GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO {APP_ROLE}"
@@ -95,4 +98,5 @@ def downgrade() -> None:
     )
     op.execute(f"REVOKE ALL ON ALL TABLES IN SCHEMA public FROM {APP_ROLE}")
     op.execute(f"REVOKE USAGE ON SCHEMA public FROM {APP_ROLE}")
+    op.execute(f"REVOKE {APP_ROLE} FROM CURRENT_USER")
     op.execute(f"DROP ROLE {APP_ROLE}")

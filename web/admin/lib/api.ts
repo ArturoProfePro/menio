@@ -5,7 +5,7 @@ import type { AnalyticsSummary } from "../analytics/analytics";
 import type { OnboardingInput, OnboardingResult } from "../onboarding/onboarding";
 import type { ThemeDraft, ThemeVersion } from "../theme/theme";
 
-const BASE = process.env.NEXT_PUBLIC_MENIO_API_URL ?? "http://localhost:8000";
+const BASE = process.env.NEXT_PUBLIC_MENIO_API_URL ?? "/api/backend";
 
 export type ApiVenue = {
   id: string;

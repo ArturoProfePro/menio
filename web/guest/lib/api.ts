@@ -1,6 +1,6 @@
 import type { CreateOrderPayload, OrderView } from "../checkout/order";
 
-const CLIENT_BASE = process.env.NEXT_PUBLIC_MENIO_API_URL ?? "http://localhost:8000";
+const CLIENT_BASE = process.env.NEXT_PUBLIC_MENIO_API_URL ?? "/api/backend";
 const SERVER_BASE = process.env.MENIO_API_URL ?? "http://127.0.0.1:8000";
 
 export class ApiError extends Error {

@@ -1,4 +1,4 @@
-import { themeToCss, type Theme } from "../../packages/ui/tokens";
+import { themeToCss, type Theme } from "../packages/ui/tokens";
 import { BASE_CSS } from "./base.css";
 
 /**

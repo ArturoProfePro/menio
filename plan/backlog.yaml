@@ -883,6 +883,39 @@ tasks:
       files: ["Makefile", "README.md", ".env.example", ".gitignore"]
     out_of_scope: ["прод-секреты"]
 
+  - id: OPS-02
+    title: "Прод-деплой: Vercel + VPS + Neon + R2"
+    milestone: M5
+    depends_on: [OPS-01, INT-01]
+    status: done
+    acceptance:
+      - "гостевой заказ на проде уходит в mock-pos и виден в кабинете"
+      - "кабинет логинится на проде, меню/история/аналитика отвечают"
+      - "бэкап БД загружается в R2, lifecycle 30 дней"
+      - "make check зелёный"
+    scope:
+      files:
+        [
+          "infra/**",
+          "backend/Dockerfile",
+          "backend/.dockerignore",
+          "backend/pyproject.toml",
+          "backend/uv.lock",
+          "web/guest/app/api/**",
+          "web/guest/lib/api.ts",
+          "web/guest/next.config.mjs",
+          "web/guest/package.json",
+          "web/guest/packages/**",
+          "web/admin/app/api/**",
+          "web/admin/lib/api.ts",
+          "web/admin/middleware.ts",
+          "web/admin/package.json",
+          "docs/deploy.md",
+          "README.md",
+          ".gitignore",
+        ]
+    out_of_scope: ["реальные POS и платежи", "свой домен и TLS"]
+
   - id: UI-03
     title: "Тема на всех гостевых страницах, а не только в меню"
     milestone: M2

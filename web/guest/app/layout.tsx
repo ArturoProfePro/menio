@@ -3,7 +3,7 @@ import { Cormorant_Garamond, Inter } from "next/font/google";
 import { headers } from "next/headers";
 import type { ReactNode } from "react";
 
-import { parseTheme, type Theme } from "../../packages/ui/tokens";
+import { parseTheme, type Theme } from "../packages/ui/tokens";
 import { CartProvider } from "../cart";
 import { fetchTenant } from "../lib/api";
 import { ThemeStyle } from "../theme/ThemeStyle";

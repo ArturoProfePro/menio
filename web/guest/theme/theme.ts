@@ -10,7 +10,7 @@ import {
   parseTheme,
   THEME_PRESETS,
   type Theme,
-} from "../../packages/ui/tokens";
+} from "../packages/ui/tokens";
 
 export interface ThemeDirectory {
   findBySlug(slug: string): Promise<Theme | null>;

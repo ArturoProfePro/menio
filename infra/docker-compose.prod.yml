@@ -1,0 +1,89 @@
+name: menio-prod
+
+services:
+  api:
+    build:
+      context: ../backend
+    restart: unless-stopped
+    env_file:
+      - .env.prod
+    environment:
+      MENIO_ENV: staging
+      MENIO_REDIS_URL: redis://redis:6379/0
+      MENIO_POS_PROVIDER: poster
+      MENIO_POS_BASE_URL: http://mock-pos:8080
+      MENIO_CORS_ORIGINS: https://menio-guest-beta.vercel.app,https://menio-admin.vercel.app
+    ports:
+      - "8000:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+      mock-pos:
+        condition: service_healthy
+    volumes:
+      - ../tenants:/app/tenants:ro
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  mock-pos:
+    build:
+      context: ../mocks
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8080/healthz')",
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build:
+      context: ../backend
+    profiles: ["tools"]
+    env_file:
+      - .env.prod
+    command: ["alembic", "upgrade", "head"]
+
+  backup:
+    build:
+      context: ./backup
+    profiles: ["tools"]
+    env_file:
+      - .env.prod
+
+  seed:
+    build:
+      context: ../backend
+    profiles: ["tools"]
+    env_file:
+      - .env.prod
+    environment:
+      MENIO_ENV: staging
+    command:
+      [
+        "python",
+        "-m",
+        "app.scripts.seed_tenant",
+        "--file",
+        "/app/tenants/aurum/tenant.json",
+      ]
+    volumes:
+      - ../tenants:/app/tenants:ro
+
+volumes:
+  redisdata:
