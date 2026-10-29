@@ -356,7 +356,13 @@ tasks:
       - "цена и доступность перепроверяются на сервере при checkout"
       - "подмена цены на клиенте не влияет на заказ"
     scope:
-      files: ["web/guest/cart/**", "backend/app/ordering/cart*"]
+      files:
+        [
+          "web/guest/cart/**",
+          "backend/app/ordering/__init__.py",
+          "backend/app/ordering/cart*",
+          "backend/tests/test_cart*",
+        ]
     out_of_scope: ["оплата"]
 
   - id: C-06
