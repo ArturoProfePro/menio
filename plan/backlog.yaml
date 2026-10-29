@@ -564,6 +564,7 @@ tasks:
     title: "Редактор темы: черновик, preview, publish, откат"
     milestone: M3
     depends_on: [C-03]
+    status: done
     parallel_group: D
     acceptance:
       - "preview по подписанной ссылке, срок жизни 24 ч"
