@@ -14,7 +14,7 @@ html, body { margin: 0; padding: 0; }
 body {
   background: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-inter), var(--font-body), system-ui, sans-serif;
   line-height: 1.5;
 }
 main {
@@ -23,8 +23,8 @@ main {
   padding: calc(var(--space, 0.75rem) * 3);
 }
 header { margin-bottom: calc(var(--space, 0.75rem) * 2); }
-h1, h2 {
-  font-family: var(--font-display), Georgia, serif;
+h1, h2, h3 {
+  font-family: var(--font-cormorant), var(--font-display), Georgia, serif;
   margin: 0 0 calc(var(--space, 0.75rem) * 0.5);
   line-height: 1.2;
 }

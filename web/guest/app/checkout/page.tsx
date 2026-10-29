@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
@@ -8,6 +9,7 @@ import { formatMinor } from "../../cart/money";
 import { submitCheckout } from "../../checkout";
 import type { OrderApi } from "../../checkout/order";
 import { createPublicOrder, getPublicOrder } from "../../lib/api";
+import styles from "./checkout.module.css";
 
 export const dynamic = "force-dynamic";
 
@@ -58,31 +60,52 @@ export default function CheckoutPage() {
   }
 
   return (
-    <main>
-      <h1>Оформление заказа</h1>
-      {table ? <p>Стол {table}</p> : null}
+    <main className={styles.page}>
+      <p className={styles.eyebrow}>{table ? `Стол ${table}` : "Чекаут"}</p>
+      <h1 className={styles.title}>Оформление заказа</h1>
 
       {cart.lines.length === 0 ? (
-        <p>Корзина пуста.</p>
+        <p className={styles.empty}>Корзина пуста.</p>
       ) : (
-        <ul>
+        <ul className={styles.items}>
           {cart.lines.map((line) => (
-            <li key={line.key}>
-              {line.name} × {line.quantity} — {line.displayUnitPrice} {line.currency}
+            <li key={line.key} className={styles.item}>
+              <span className={styles.itemName}>
+                {line.name} × {line.quantity}
+              </span>
+              <span className={styles.itemPrice}>
+                {line.displayUnitPrice} {line.currency}
+              </span>
             </li>
           ))}
         </ul>
       )}
 
-      <p>
-        Позиций: {count}. Итого: {formatMinor(subtotalMinor, "KZT")}
-      </p>
+      <div className={styles.summary}>
+        <span>Позиций: {count}</span>
+        <strong className={styles.summaryTotal}>{formatMinor(subtotalMinor, "KZT")}</strong>
+      </div>
 
-      {error ? <p role="alert">{error}</p> : null}
+      {error ? (
+        <p className={styles.error} role="alert">
+          {error}
+        </p>
+      ) : null}
 
-      <button type="button" disabled={pending || cart.lines.length === 0} onClick={submit}>
+      <button
+        type="button"
+        className={styles.submit}
+        disabled={pending || cart.lines.length === 0}
+        onClick={submit}
+      >
         {pending ? "Отправляем…" : "Заказать"}
       </button>
+
+      {tenantSlug ? (
+        <Link className={styles.back} href={`/${tenantSlug}`}>
+          Вернуться в меню
+        </Link>
+      ) : null}
     </main>
   );
 }

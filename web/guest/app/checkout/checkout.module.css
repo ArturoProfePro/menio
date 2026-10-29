@@ -1,0 +1,107 @@
+.page {
+  width: min(720px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--color-accent);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0 0 1.5rem;
+  color: var(--color-text);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2rem, 7vw, 3rem);
+  font-weight: 500;
+}
+
+.items {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.itemName {
+  font-weight: 600;
+}
+
+.itemPrice {
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.summaryTotal {
+  color: var(--color-accent);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.submit {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  color: var(--color-bg);
+  background: var(--color-accent);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.submit:focus-visible,
+.back:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.empty {
+  padding: 2rem 1rem;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.error {
+  color: #ff8b8b;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 1.2rem;
+  color: var(--color-accent);
+}

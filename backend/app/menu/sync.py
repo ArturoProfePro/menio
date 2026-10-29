@@ -39,6 +39,8 @@ class GuestMenuItem:
     price: Decimal
     currency: str
     photo_key: str | None
+    category: str | None = None
+    category_sort: int = 0
 
 
 class MenuSyncService:
@@ -135,12 +137,15 @@ class MenuSyncService:
                     await conn.execute(
                         text(
                             """
-                            select pos_id, name, description, price, currency, photo_key
-                            from menu_item
-                            where venue_id = :venue_id
-                              and is_active = true
-                              and is_stop_list = false
-                            order by name
+                            select m.pos_id, m.name, m.description, m.price, m.currency,
+                                   m.photo_key, c.name as category,
+                                   coalesce(c.sort_order, 0) as category_sort
+                            from menu_item m
+                            left join menu_category c on c.id = m.category_id
+                            where m.venue_id = :venue_id
+                              and m.is_active = true
+                              and m.is_stop_list = false
+                            order by coalesce(c.sort_order, 0), m.name
                             """
                         ),
                         {"venue_id": venue_id},
@@ -158,6 +163,8 @@ class MenuSyncService:
                 price=row["price"],
                 currency=str(row["currency"]),
                 photo_key=row["photo_key"],
+                category=row["category"],
+                category_sort=int(row["category_sort"]),
             )
             for row in rows
         )

@@ -1,0 +1,38 @@
+.page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 2rem 1.25rem;
+}
+
+.card {
+  width: min(560px, 100%);
+  padding: 2rem 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+  border-top: 4px solid var(--color-accent);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  text-align: center;
+  box-shadow: 0 30px 70px -45px rgba(0, 0, 0, 0.8);
+}
+
+.card h1 {
+  margin: 0 0 0.8rem;
+  color: var(--color-accent);
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+}
+
+.card p {
+  margin: 0.5rem 0;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 999px;
+  color: var(--color-bg);
+  background: var(--color-accent);
+  font-weight: 700;
+  text-decoration: none;
+}

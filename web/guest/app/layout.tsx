@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import { headers } from "next/headers";
 import type { ReactNode } from "react";
 
@@ -7,6 +8,19 @@ import { CartProvider } from "../cart";
 import { fetchTenant } from "../lib/api";
 import { ThemeStyle } from "../theme/ThemeStyle";
 import { createThemeDirectory, resolveThemeForTenant } from "../theme/theme";
+
+const inter = Inter({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Меню заведения",
@@ -37,7 +51,7 @@ export default async function GuestLayout({ children }: { children: ReactNode })
       <head>
         <ThemeStyle theme={theme} />
       </head>
-      <body>
+      <body className={`${inter.variable} ${cormorant.variable}`}>
         <CartProvider>{children}</CartProvider>
       </body>
     </html>

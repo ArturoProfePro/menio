@@ -31,6 +31,9 @@ export default async function QrTablePage({ params }: PageProps) {
     <GuestMenuInteractive
       tenantSlug={guest.slug}
       tenantName={guest.name}
+      heroImage={guest.heroImage}
+      heroTitle={guest.heroTitle}
+      heroSubtitle={guest.heroSubtitle}
       venueId={guest.venueId}
       tableLabel={route.table}
       items={guest.items}

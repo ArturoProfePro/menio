@@ -17,6 +17,9 @@ export default async function GuestHomePage() {
     <GuestMenuInteractive
       tenantSlug={guest.slug}
       tenantName={guest.name}
+      heroImage={guest.heroImage}
+      heroTitle={guest.heroTitle}
+      heroSubtitle={guest.heroSubtitle}
       venueId={guest.venueId}
       items={guest.items}
     />

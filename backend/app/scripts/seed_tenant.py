@@ -123,10 +123,10 @@ async def seed_tenant(engine: AsyncEngine, path: Path) -> dict[str, int]:
                     """
                     insert into menu_item
                       (id, tenant_id, venue_id, category_id, pos_id, name, description,
-                       price, currency, ntin, is_stop_list, is_active)
+                       price, currency, ntin, photo_key, is_stop_list, is_active)
                     values
                       (:id, :tenant_id, :venue_id, :category_id, :pos_id, :name,
-                       :description, :price, :currency, :ntin, false, true)
+                       :description, :price, :currency, :ntin, :photo_key, false, true)
                     on conflict (tenant_id, venue_id, pos_id) do update
                       set category_id = excluded.category_id,
                           name = excluded.name,
@@ -134,6 +134,7 @@ async def seed_tenant(engine: AsyncEngine, path: Path) -> dict[str, int]:
                           price = excluded.price,
                           currency = excluded.currency,
                           ntin = coalesce(excluded.ntin, menu_item.ntin),
+                          photo_key = coalesce(excluded.photo_key, menu_item.photo_key),
                           is_stop_list = false,
                           is_active = true
                     """
@@ -149,6 +150,7 @@ async def seed_tenant(engine: AsyncEngine, path: Path) -> dict[str, int]:
                     "price": item["price"],
                     "currency": item.get("currency", "KZT"),
                     "ntin": item.get("ntin"),
+                    "photo_key": item.get("photo_key"),
                 },
             )
 

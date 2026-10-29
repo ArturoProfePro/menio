@@ -52,6 +52,7 @@ class PublicMenuItem(BaseModel):
     price: str
     currency: str
     photo_key: str | None
+    category: str | None = None
 
 
 class PublicMenu(BaseModel):
@@ -162,6 +163,7 @@ async def get_menu(slug: str, request: Request) -> PublicMenu:
                 price=str(item.price),
                 currency=item.currency,
                 photo_key=item.photo_key,
+                category=item.category,
             )
             for item in items
         ],

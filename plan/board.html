@@ -50,7 +50,7 @@
 </style></head><body>
 <header class="top">
   <h1>menio · бэклог MVP</h1>
-  <p>menio · 50 задач · сгенерировано из plan/backlog.yaml</p>
+  <p>menio · 51 задач · сгенерировано из plan/backlog.yaml</p>
 </header>
 <div class="toolbar">
   <input id="q" placeholder="поиск по ID, названию, приёмке…" autocomplete="off">
@@ -461,7 +461,7 @@
       <section class="col" data-milestone="M5">
         <div class="col-head">
           <div><span class="badge">M5</span> <strong>Пилот</strong></div>
-          <span class="count">9</span>
+          <span class="count">10</span>
         </div>
         <p class="exit">1 заведение, 100 заказов, 0 потерянных, 0 двойных списаний</p>
         
@@ -545,6 +545,15 @@
           <div class="deps"><span class="label">зависит:</span> <span class="dep">F-07</span></div>
           <details><summary>приёмка · 3</summary><ul><li>публичный API tenant/menu/order; гость создаёт заказ через mock POS</li><li>кабинет логинится в backend, видит точки, меню, историю, аналитику</li><li>tenants/aurum — data-driven тенант, /aurum открывает его меню</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/api/**</code><code>backend/app/scripts/seed_tenant.py</code><code>backend/app/main.py</code><code>tenants/**</code><code>web/guest/**</code><code>web/admin/**</code><code>Makefile</code><code>.env.example</code></div></details>
+        </article>
+        <article class="card" data-id="UI-01" data-done="1" data-search="ui-01 красивый гостевой ui: hero, фото, карточки, корзина hero с фото, категории, карточки блюд с фото и ценой мобильная и десктопная сетка, sticky-корзина 12 товаров aurum с локальными фото и категориями">
+          <header><span class="id">UI-01</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>Красивый гостевой UI: hero, фото, карточки, корзина</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="dep">INT-01</span></div>
+          <details><summary>приёмка · 3</summary><ul><li>hero с фото, категории, карточки блюд с фото и ценой</li><li>мобильная и десктопная сетка, sticky-корзина</li><li>12 товаров Aurum с локальными фото и категориями</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>web/guest/**</code><code>tenants/aurum/**</code></div></details>
         </article>
       </section></div>
 <script>

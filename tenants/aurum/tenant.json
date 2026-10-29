@@ -24,14 +24,40 @@
       "density": "comfortable"
     },
     "blocks": {
-      "sections": ["hero", "categories", "menu", "contacts"]
+      "sections": [
+        "hero",
+        "categories",
+        "menu",
+        "contacts"
+      ],
+      "hero": {
+        "image": "/food/hero.jpg",
+        "title": "Aurum",
+        "subtitle": "Средиземноморская кухня на Абая"
+      }
     }
   },
   "categories": [
-    { "pos_id": "aur-cat-1", "name": "Салаты" },
-    { "pos_id": "aur-cat-2", "name": "Горячее" },
-    { "pos_id": "aur-cat-3", "name": "Десерты" },
-    { "pos_id": "aur-cat-4", "name": "Напитки" }
+    {
+      "pos_id": "aur-cat-1",
+      "name": "Салаты"
+    },
+    {
+      "pos_id": "aur-cat-2",
+      "name": "Горячее"
+    },
+    {
+      "pos_id": "aur-cat-3",
+      "name": "Десерты"
+    },
+    {
+      "pos_id": "aur-cat-4",
+      "name": "Напитки"
+    },
+    {
+      "pos_id": "aur-cat-5",
+      "name": "Супы"
+    }
   ],
   "items": [
     {
@@ -41,7 +67,8 @@
       "description": "Романо, креветки, пармезан, гренки",
       "price": "4200.00",
       "currency": "KZT",
-      "ntin": "NTIN-AUR-001"
+      "ntin": "NTIN-AUR-001",
+      "photo_key": "/food/caesar.jpg"
     },
     {
       "pos_id": "aur-p-2",
@@ -50,7 +77,8 @@
       "description": "Томаты, страчателла, базилик",
       "price": "3600.00",
       "currency": "KZT",
-      "ntin": "NTIN-AUR-002"
+      "ntin": "NTIN-AUR-002",
+      "photo_key": "/food/tomato-salad.jpg"
     },
     {
       "pos_id": "aur-p-3",
@@ -59,7 +87,8 @@
       "description": "Рис, баранина, зира, барбарис",
       "price": "4800.00",
       "currency": "KZT",
-      "ntin": "NTIN-AUR-003"
+      "ntin": "NTIN-AUR-003",
+      "photo_key": "/food/plov.jpg"
     },
     {
       "pos_id": "aur-p-4",
@@ -68,7 +97,8 @@
       "description": "Мраморная говядина, перечный соус",
       "price": "8900.00",
       "currency": "KZT",
-      "ntin": "NTIN-AUR-004"
+      "ntin": "NTIN-AUR-004",
+      "photo_key": "/food/steak.jpg"
     },
     {
       "pos_id": "aur-p-5",
@@ -77,7 +107,8 @@
       "description": "Тальятелле, трюфельный крем, пармезан",
       "price": "5400.00",
       "currency": "KZT",
-      "ntin": "NTIN-AUR-005"
+      "ntin": "NTIN-AUR-005",
+      "photo_key": "/food/pasta.jpg"
     },
     {
       "pos_id": "aur-p-6",
@@ -86,7 +117,8 @@
       "description": "Домашний медовик со сметаной",
       "price": "2200.00",
       "currency": "KZT",
-      "ntin": "NTIN-AUR-006"
+      "ntin": "NTIN-AUR-006",
+      "photo_key": "/food/honey-cake.jpg"
     },
     {
       "pos_id": "aur-p-7",
@@ -95,7 +127,8 @@
       "description": "Тёплый фондан, ванильное мороженое",
       "price": "2600.00",
       "currency": "KZT",
-      "ntin": "NTIN-AUR-007"
+      "ntin": "NTIN-AUR-007",
+      "photo_key": "/food/fondant.jpg"
     },
     {
       "pos_id": "aur-p-8",
@@ -104,7 +137,8 @@
       "description": "Облепиха, апельсин, мята",
       "price": "1600.00",
       "currency": "KZT",
-      "ntin": null
+      "ntin": null,
+      "photo_key": "/food/lemonade.jpg"
     },
     {
       "pos_id": "aur-p-9",
@@ -113,7 +147,38 @@
       "description": "Чёрный чай, чабрец, мёд",
       "price": "1200.00",
       "currency": "KZT",
-      "ntin": null
+      "ntin": null,
+      "photo_key": "/food/tea.jpg"
+    },
+    {
+      "pos_id": "aur-p-10",
+      "category": "aur-cat-5",
+      "name": "Тыквенный суп",
+      "description": "Тыква, сливки, семечки, имбирь",
+      "price": "2800.00",
+      "currency": "KZT",
+      "ntin": "NTIN-AUR-010",
+      "photo_key": "/food/soup.jpg"
+    },
+    {
+      "pos_id": "aur-p-11",
+      "category": "aur-cat-2",
+      "name": "Лосось на гриле",
+      "description": "Лосось, овощи гриль, лимон",
+      "price": "6900.00",
+      "currency": "KZT",
+      "ntin": "NTIN-AUR-011",
+      "photo_key": "/food/salmon.jpg"
+    },
+    {
+      "pos_id": "aur-p-12",
+      "category": "aur-cat-4",
+      "name": "Эспрессо",
+      "description": "Двойной, обжарка Almaty Roasters",
+      "price": "900.00",
+      "currency": "KZT",
+      "ntin": null,
+      "photo_key": "/food/coffee.jpg"
     }
   ]
 }

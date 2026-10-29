@@ -8,8 +8,15 @@ export type LoadedGuest = {
   currency: string;
   venueId: string;
   items: ApiMenuItem[];
+  heroImage: string;
+  heroTitle: string;
+  heroSubtitle: string;
   source: "api" | "demo";
 };
+
+function text(value: unknown, fallback: string): string {
+  return typeof value === "string" && value.length > 0 ? value : fallback;
+}
 
 /**
  * API-first, demo-fallback. Гость должен открываться даже если backend ещё
@@ -21,12 +28,19 @@ export async function loadGuest(slug: string): Promise<LoadedGuest> {
       fetchTenant(slug, true),
       fetchMenu(slug, true),
     ]);
+    const hero = tenant.theme?.blocks?.hero;
+    const heroObject =
+      typeof hero === "object" && hero !== null ? (hero as Record<string, unknown>) : {};
+
     return {
       slug: tenant.slug,
       name: tenant.name,
       currency: tenant.venue.currency,
       venueId: tenant.venue.id,
       items: menu.items,
+      heroImage: text(heroObject.image, "/food/hero.jpg"),
+      heroTitle: text(heroObject.title, tenant.name),
+      heroSubtitle: text(heroObject.subtitle, "Живое меню и заказ по QR"),
       source: "api",
     };
   } catch {
@@ -44,7 +58,11 @@ export async function loadGuest(slug: string): Promise<LoadedGuest> {
         price: item.price,
         currency: item.currency,
         photo_key: null,
+        category: null,
       })),
+      heroImage: "/food/hero.jpg",
+      heroTitle: tenant.name,
+      heroSubtitle: "Живое меню и заказ по QR",
       source: "demo",
     };
   }

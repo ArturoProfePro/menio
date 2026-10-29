@@ -854,3 +854,17 @@ tasks:
           ".env.example",
         ]
     out_of_scope: ["реальные POS/платежи"]
+
+  - id: UI-01
+    title: "Красивый гостевой UI: hero, фото, карточки, корзина"
+    milestone: M5
+    depends_on: [INT-01]
+    status: done
+    parallel_group: F
+    acceptance:
+      - "hero с фото, категории, карточки блюд с фото и ценой"
+      - "мобильная и десктопная сетка, sticky-корзина"
+      - "12 товаров Aurum с локальными фото и категориями"
+    scope:
+      files: ["web/guest/**", "tenants/aurum/**"]
+    out_of_scope: ["реальные фото клиента"]
