@@ -206,6 +206,7 @@ tasks:
     title: "mock-pos с фикстурами и сбоями"
     milestone: M1
     depends_on: [B-01]
+    status: done
     parallel_group: B
     acceptance:
       - "эндпоинты Poster и iiko отвечают по фикстурам"
