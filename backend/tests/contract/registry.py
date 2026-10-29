@@ -9,10 +9,12 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from app.pos import PosPort
+from app.pos.poster import PosterAdapter
 from reference_adapter import ReferenceAdapter
 
 AdapterFactory = Callable[[str], PosPort]
 
 ADAPTER_FACTORIES: dict[str, AdapterFactory] = {
     "reference": ReferenceAdapter,
+    "poster": PosterAdapter,
 }

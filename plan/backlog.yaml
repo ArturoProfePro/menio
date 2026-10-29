@@ -239,7 +239,12 @@ tasks:
       - "заказ уходит и получает внешний id"
       - "ошибка POS не теряет заказ, а помечает pos_unavailable"
     scope:
-      files: ["backend/app/pos/poster/**", "backend/tests/unit/test_poster*"]
+      files:
+        [
+          "backend/app/pos/poster/**",
+          "backend/tests/unit/test_poster*",
+          "backend/tests/contract/**",
+        ]
     out_of_scope: ["iiko"]
 
   - id: B-05
