@@ -282,6 +282,7 @@ tasks:
     title: "Каркас гостевого приложения и резолв тенанта"
     milestone: M2
     depends_on: [A-02]
+    status: done
     parallel_group: C
     acceptance:
       - "host/slug -> tenant, неизвестный -> 404"

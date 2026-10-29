@@ -207,14 +207,14 @@
           <details><summary>приёмка · 4</summary><ul><li>повторный синк не создаёт дублей</li><li>изменение цены видно гостю &lt; 5 с</li><li>позиция из стоп-листа недоступна к заказу</li><li>фото и НТИН сохраняются, отсутствие НТИН не ломает импорт</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/menu/**</code><code>backend/tests/test_menu_sync*</code></div></details>
         </article>
-        <article class="card" data-id="C-01" data-done="0" data-search="c-01 каркас гостевого приложения и резолв тенанта host/slug -&gt; tenant, неизвестный -&gt; 404 ssr отдаёт меню без клиентского js">
+        <article class="card" data-id="C-01" data-done="1" data-search="c-01 каркас гостевого приложения и резолв тенанта host/slug -&gt; tenant, неизвестный -&gt; 404 ssr отдаёт меню без клиентского js">
           <header><span class="id">C-01</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
           <h3>Каркас гостевого приложения и резолв тенанта</h3>
           <div class="deps"><span class="label">зависит:</span> <span class="dep">A-02</span></div>
           <details><summary>приёмка · 2</summary><ul><li>host/slug -&gt; tenant, неизвестный -&gt; 404</li><li>SSR отдаёт меню без клиентского JS</li></ul></details>
-          <details><summary>файлы</summary><div class="scope"><code>web/guest/**</code></div></details>
+          <details><summary>файлы</summary><div class="scope"><code>web/guest/**</code><code>web/eslint.config.mjs</code></div></details>
         </article>
         <article class="card" data-id="C-02" data-done="0" data-search="c-02 theme provider: токены -&gt; css-переменные тема применяется атрибутом data-theme, без js нет fouc (проверка скриншотом первого кадра) токены валидируются схемой, неизвестные игнорируются с логом">
           <header><span class="id">C-02</span>
