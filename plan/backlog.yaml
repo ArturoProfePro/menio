@@ -301,7 +301,13 @@ tasks:
       - "нет FOUC (проверка скриншотом первого кадра)"
       - "токены валидируются схемой, неизвестные игнорируются с логом"
     scope:
-      files: ["web/guest/theme/**", "web/packages/ui/tokens/**"]
+      files:
+        [
+          "web/guest/theme/**",
+          "web/packages/ui/tokens/**",
+          "web/guest/app/layout.tsx",
+          "web/guest/middleware.ts",
+        ]
     out_of_scope: ["редактор темы"]
 
   - id: C-03
