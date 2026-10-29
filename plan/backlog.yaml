@@ -108,6 +108,7 @@ tasks:
     title: "Auth стаффа и роли"
     milestone: M1
     depends_on: [A-05]
+    status: done
     parallel_group: A
     acceptance:
       - "login/logout/refresh работают"
