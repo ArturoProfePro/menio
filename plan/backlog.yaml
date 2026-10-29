@@ -583,6 +583,7 @@ tasks:
     title: "Санитайзер custom CSS"
     milestone: M3
     depends_on: [D-08]
+    status: done
     parallel_group: D
     acceptance:
       - "url(), @import, position:fixed, expression отклоняются"
