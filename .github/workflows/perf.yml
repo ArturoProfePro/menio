@@ -1,0 +1,59 @@
+name: perf
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: perf-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web deps
+        working-directory: web
+        run: npm ci
+
+      - name: Build guest app
+        working-directory: web
+        run: npx next build guest
+
+      - name: Start guest app
+        working-directory: web
+        run: |
+          npx next start guest -p 3000 > /tmp/next.log 2>&1 &
+          echo $! > /tmp/next.pid
+          for _ in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:3000/arabica >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/next.log
+          exit 1
+
+      - name: Lighthouse CI (mobile, 3G Fast)
+        working-directory: web
+        run: npx --yes @lhci/cli@0.15.1 autorun --config=guest/lighthouserc.json
+
+      - name: Stop guest app
+        if: always()
+        run: kill "$(cat /tmp/next.pid)" || true
