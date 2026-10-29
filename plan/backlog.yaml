@@ -749,7 +749,12 @@ tasks:
       - "алерт в Telegram при 5xx > 1% или падении health"
       - "трейсы на медленные запросы > 1 с"
     scope:
-      files: ["backend/app/core/observability/**", "infra/monitoring/**"]
+      files:
+        [
+          "backend/app/core/observability/**",
+          "infra/monitoring/**",
+          "backend/tests/test_observability*",
+        ]
     out_of_scope: ["SLO-дашборды"]
 
   - id: F-03

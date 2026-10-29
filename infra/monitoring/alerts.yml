@@ -1,0 +1,35 @@
+groups:
+  - name: menio
+    rules:
+      - alert: MenioHealthDown
+        expr: up{job="menio-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "menio API health down"
+          description: "Проверить /readyz и зависимости (Postgres, Redis)."
+
+      - alert: Menio5xxHigh
+        expr: |
+          sum(rate(menio_http_requests_total{status=~"5.."}[5m]))
+          /
+          clamp_min(sum(rate(menio_http_requests_total[5m])), 0.001) > 0.01
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "5xx > 1% за 5 минут"
+          description: "Смотреть структурные логи: request_id, tenant_id, path."
+
+      - alert: MenioSlowRequests
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(menio_http_request_duration_seconds_bucket[5m])) by (le)
+          ) > 1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "p95 запросов > 1 c"
+          description: "Проверить медленные запросы и БД."
