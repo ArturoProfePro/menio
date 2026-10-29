@@ -321,7 +321,14 @@ tasks:
       - "неизвестный блок -> ошибка валидации, не пустой экран"
       - "порядок блоков задаётся конфигом"
     scope:
-      files: ["web/packages/ui/blocks/**", "web/packages/ui/schema/**"]
+      files:
+        [
+          "web/packages/ui/blocks/**",
+          "web/packages/ui/schema/**",
+          "web/packages/ui/tsconfig.json",
+          "web/package.json",
+          "web/package-lock.json",
+        ]
     out_of_scope: ["custom css"]
 
   - id: C-04
