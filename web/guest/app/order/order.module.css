@@ -19,7 +19,9 @@
 .card h1 {
   margin: 0 0 0.8rem;
   color: var(--color-accent);
-  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
 }
 
 .card p {

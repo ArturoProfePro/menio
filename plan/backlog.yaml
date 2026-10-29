@@ -961,10 +961,32 @@ tasks:
       - "единый shell: тёмный sidebar, topbar, мобильный drawer и выход"
       - "обзор с метриками и последними заказами; меню/заказы/аналитика/POS/тема в одном стиле"
       - "адаптив 390px: таблицы меню и заказов превращаются в карточки"
-      - "web-check зелёный: lint, tsc, 127 тестов"
+      - "web-check зелёный: lint, tsc, 134 теста"
     scope:
       files: ["web/admin/**"]
     out_of_scope: ["новые бизнес-функции", "маршрут /kitchen"]
+
+  - id: UI-06
+    title: "Тема Aurum на QR, checkout и статусе заказа"
+    milestone: M2
+    depends_on: [UI-03]
+    status: done
+    acceptance:
+      - "/v/aurum/7 открывается в теме aurum, а не в дефолтной синей"
+      - "checkout и order с ?tenant=aurum получают ту же тему"
+      - "категории на мобильном не обрезаются"
+      - "web-check зелёный"
+    scope:
+      files:
+        [
+          "web/guest/middleware.ts",
+          "web/guest/lib/tenantSlug.ts",
+          "web/guest/lib/tenantSlug.test.ts",
+          "web/guest/components/GuestMenuInteractive.tsx",
+          "web/guest/components/GuestMenuInteractive.module.css",
+          "web/guest/app/order/order.module.css",
+        ]
+    out_of_scope: ["редизайн гостевого меню"]
 
   # ---------- Архитектурный проход 29.10.2026 ----------
   - id: ARCH-01

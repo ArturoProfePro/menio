@@ -50,7 +50,7 @@
 </style></head><body>
 <header class="top">
   <h1>menio · бэклог MVP</h1>
-  <p>menio · 64 задач · сгенерировано из plan/backlog.yaml</p>
+  <p>menio · 65 задач · сгенерировано из plan/backlog.yaml</p>
 </header>
 <div class="toolbar">
   <input id="q" placeholder="поиск по ID, названию, приёмке…" autocomplete="off">
@@ -257,7 +257,7 @@
       <section class="col" data-milestone="M2">
         <div class="col-head">
           <div><span class="badge">M2</span> <strong>Меню и заказ</strong></div>
-          <span class="count">12</span>
+          <span class="count">13</span>
         </div>
         <p class="exit">заказ из гостевого UI доходит до mock-pos, статус возвращается</p>
         
@@ -368,6 +368,15 @@
           <div class="deps"><span class="label">зависит:</span> <span class="dep">C-07</span></div>
           <details><summary>приёмка · 3</summary><ul><li>body получает background и color из токенов темы, а не белый по умолчанию</li><li>checkout и order/[id] визуально совпадают с меню: шрифт, фон, кнопки</li><li>скриншот-тест трёх страниц в одной теме</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/guest/app/**</code><code>web/guest/theme/**</code></div></details>
+        </article>
+        <article class="card" data-id="UI-06" data-done="1" data-search="ui-06 тема aurum на qr, checkout и статусе заказа /v/aurum/7 открывается в теме aurum, а не в дефолтной синей checkout и order с ?tenant=aurum получают ту же тему категории на мобильном не обрезаются web-check зелёный">
+          <header><span class="id">UI-06</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>Тема Aurum на QR, checkout и статусе заказа</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="dep">UI-03</span></div>
+          <details><summary>приёмка · 4</summary><ul><li>/v/aurum/7 открывается в теме aurum, а не в дефолтной синей</li><li>checkout и order с ?tenant=aurum получают ту же тему</li><li>категории на мобильном не обрезаются</li><li>web-check зелёный</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>web/guest/middleware.ts</code><code>web/guest/lib/tenantSlug.ts</code><code>web/guest/lib/tenantSlug.test.ts</code><code>web/guest/components/GuestMenuInteractive.tsx</code><code>web/guest/components/GuestMenuInteractive.module.css</code><code>web/guest/app/order/order.module.css</code></div></details>
         </article>
       </section>
       <section class="col" data-milestone="M3">
@@ -663,13 +672,13 @@
           <details><summary>приёмка · 4</summary><ul><li>гостевой заказ на проде уходит в mock-pos и виден в кабинете</li><li>кабинет логинится на проде, меню/история/аналитика отвечают</li><li>бэкап БД загружается в R2, lifecycle 30 дней</li><li>make check зелёный</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>infra/**</code><code>backend/Dockerfile</code><code>backend/.dockerignore</code><code>backend/pyproject.toml</code><code>backend/uv.lock</code><code>web/guest/app/api/**</code><code>web/guest/lib/api.ts</code><code>web/guest/next.config.mjs</code><code>web/guest/package.json</code><code>web/guest/packages/**</code><code>web/admin/app/api/**</code><code>web/admin/lib/api.ts</code><code>web/admin/middleware.ts</code><code>web/admin/package.json</code><code>docs/deploy.md</code><code>README.md</code><code>.gitignore</code></div></details>
         </article>
-        <article class="card" data-id="UI-05" data-done="1" data-search="ui-05 редизайн кабинета: aurum control единый shell: тёмный sidebar, topbar, мобильный drawer и выход обзор с метриками и последними заказами; меню/заказы/аналитика/pos/тема в одном стиле адаптив 390px: таблицы меню и заказов превращаются в карточки web-check зелёный: lint, tsc, 127 тестов">
+        <article class="card" data-id="UI-05" data-done="1" data-search="ui-05 редизайн кабинета: aurum control единый shell: тёмный sidebar, topbar, мобильный drawer и выход обзор с метриками и последними заказами; меню/заказы/аналитика/pos/тема в одном стиле адаптив 390px: таблицы меню и заказов превращаются в карточки web-check зелёный: lint, tsc, 134 теста">
           <header><span class="id">UI-05</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
           <h3>Редизайн кабинета: AURUM control</h3>
           <div class="deps"><span class="label">зависит:</span> <span class="dep">UI-01</span><span class="dep">INT-01</span></div>
-          <details><summary>приёмка · 4</summary><ul><li>единый shell: тёмный sidebar, topbar, мобильный drawer и выход</li><li>обзор с метриками и последними заказами; меню/заказы/аналитика/POS/тема в одном стиле</li><li>адаптив 390px: таблицы меню и заказов превращаются в карточки</li><li>web-check зелёный: lint, tsc, 127 тестов</li></ul></details>
+          <details><summary>приёмка · 4</summary><ul><li>единый shell: тёмный sidebar, topbar, мобильный drawer и выход</li><li>обзор с метриками и последними заказами; меню/заказы/аналитика/POS/тема в одном стиле</li><li>адаптив 390px: таблицы меню и заказов превращаются в карточки</li><li>web-check зелёный: lint, tsc, 134 теста</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/admin/**</code></div></details>
         </article>
       </section></div>

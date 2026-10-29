@@ -27,8 +27,8 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.55) 62%, var(--color-bg) 100%),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.35), transparent 65%);
+    linear-gradient(180deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.6) 58%, var(--color-bg) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55), transparent 72%);
 }
 
 .heroContent {
@@ -61,6 +61,7 @@
   font-weight: 500;
   line-height: 0.95;
   letter-spacing: -0.02em;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.35);
 }
 
 .heroSubtitle {
@@ -69,6 +70,7 @@
   color: var(--color-text);
   font-size: clamp(1rem, 2.4vw, 1.2rem);
   opacity: 0.86;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.4);
 }
 
 .tableBadge {
@@ -355,6 +357,23 @@
 
   .main {
     padding: 0 1rem;
+  }
+
+  .categoryNav {
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    overflow-x: auto;
+    padding: 0.75rem 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .categoryChip {
+    padding: 0.4rem 0.5rem;
+    font-size: 0.76rem;
+  }
+
+  .section {
+    scroll-margin-top: 4.5rem;
   }
 
   .grid {

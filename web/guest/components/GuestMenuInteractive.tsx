@@ -25,6 +25,14 @@ function groupByCategory(items: ApiMenuItem[]): CategoryGroup[] {
   return [...groups.entries()].map(([name, groupItems]) => ({ name, items: groupItems }));
 }
 
+function positionsLabel(count: number): string {
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  if (mod10 === 1 && mod100 !== 11) return "позиция";
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "позиции";
+  return "позиций";
+}
+
 export function GuestMenuInteractive({
   tenantSlug,
   tenantName,
@@ -80,7 +88,9 @@ export function GuestMenuInteractive({
               <section key={group.name} id={`category-${index}`} className={styles.section}>
                 <div className={styles.sectionHead}>
                   <h2 className={styles.sectionTitle}>{group.name}</h2>
-                  <span className={styles.sectionCount}>{group.items.length} позиций</span>
+                  <span className={styles.sectionCount}>
+                    {group.items.length} {positionsLabel(group.items.length)}
+                  </span>
                 </div>
 
                 <div className={styles.grid}>
