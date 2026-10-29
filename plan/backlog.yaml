@@ -191,6 +191,7 @@ tasks:
     title: "Порт адаптера POS"
     milestone: M1
     depends_on: [A-03]
+    status: done
     parallel_group: B
     produces: ["backend/app/pos/port.py", "backend/app/pos/dto.py"]
     acceptance:
