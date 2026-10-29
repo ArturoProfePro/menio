@@ -376,7 +376,12 @@ tasks:
       - "заказ уходит в POS, при сбое — в очередь на повтор"
       - "гость видит номер заказа и статус"
     scope:
-      files: ["web/guest/checkout/**", "backend/app/ordering/**"]
+      files:
+        [
+          "web/guest/checkout/**",
+          "backend/app/ordering/**",
+          "backend/tests/test_orders*",
+        ]
     out_of_scope: ["оплата", "чек"]
 
   - id: C-07

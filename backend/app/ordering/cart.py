@@ -15,7 +15,7 @@ from decimal import Decimal
 
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import text
-from sqlalchemy.ext.asyncio import AsyncEngine
+from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
 from app.core.tenancy.context import tenant_transaction
 
@@ -40,6 +40,7 @@ class CartRequest(BaseModel):
 
 
 class CartLineResult(BaseModel):
+    menu_item_id: uuid.UUID
     pos_id: str
     name: str
     quantity: int
@@ -80,26 +81,36 @@ class CartService:
         venue_id: uuid.UUID,
         request: CartRequest,
     ) -> ValidatedCart:
+        async with tenant_transaction(self._engine, tenant_id) as conn:
+            return await self.validate_in_connection(conn, venue_id, request)
+
+    async def validate_in_connection(
+        self,
+        conn: AsyncConnection,
+        venue_id: uuid.UUID,
+        request: CartRequest,
+    ) -> ValidatedCart:
+        """Валидация внутри уже открытой транзакции заказа (без TOCTOU-окна)."""
+
         pos_ids = sorted({line.pos_id for line in request.lines})
 
-        async with tenant_transaction(self._engine, tenant_id) as conn:
-            rows = (
-                (
-                    await conn.execute(
-                        text(
-                            """
-                            select pos_id, name, price, currency, is_active, is_stop_list
-                            from menu_item
-                            where venue_id = :venue_id
-                              and pos_id = any(:pos_ids)
-                            """
-                        ),
-                        {"venue_id": venue_id, "pos_ids": pos_ids},
-                    )
+        rows = (
+            (
+                await conn.execute(
+                    text(
+                        """
+                        select id, pos_id, name, price, currency, is_active, is_stop_list
+                        from menu_item
+                        where venue_id = :venue_id
+                          and pos_id = any(:pos_ids)
+                        """
+                    ),
+                    {"venue_id": venue_id, "pos_ids": pos_ids},
                 )
-                .mappings()
-                .all()
             )
+            .mappings()
+            .all()
+        )
 
         by_pos_id = {str(row["pos_id"]): row for row in rows}
         currency: str | None = None
@@ -123,6 +134,7 @@ class CartService:
             unit_price = Decimal(row["price"])
             lines.append(
                 CartLineResult(
+                    menu_item_id=row["id"],
                     pos_id=line.pos_id,
                     name=str(row["name"]),
                     quantity=line.quantity,

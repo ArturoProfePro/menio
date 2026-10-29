@@ -82,6 +82,25 @@ A-08 теперь зависит от A-10. Это не расширение sco
 До C-06 нужно решить: таблицы `menu_modifier_group`/`menu_modifier_option`
 или JSONB на `menu_item`. Без этого заказ с модификатором будет недосчитан.
 
+## C-06 — заказ, POS и очередь повтора
+
+`OrderService.create`: валидация корзины и вставка `orders/order_item` — одна
+транзакция, коммит, затем вызов POS. Успех → `accepted` + `pos_order_id`,
+`PosUnavailable` → `pos_unavailable` + id в `PosRetryQueue`. Дубликат
+`client_order_id` возвращает существующий заказ и не вызывает POS повторно.
+`drain()` обрабатывает очередь; при неудаче возвращает заказ в очередь.
+
+**Не подключено в `main.py`** (вне scope C-06): `orders_router`, `app.state.pos`,
+`app.state.pos_retry_queue`. Для реального HTTP-чекаута интегратору нужно:
+1. включить `orders_router` в `create_app`;
+2. положить POS-адаптер в `app.state.pos` (сейчас `None` → заказ сразу
+   `pos_unavailable` и в очередь);
+3. запускать `drain()` воркером (D-03/F-02);
+4. выдать гостю tenant-токен: `orders_router` использует `require_tenant_context`,
+   а эндпоинта выдачи гостевого токена пока нет.
+
+Модификаторы по-прежнему не входят в цену заказа (см. раздел C-05).
+
 ## Scope-корректировки
 
 - **A-09**: в scope добавлен `backend/tests/test_audit*` — без тестов задача не
