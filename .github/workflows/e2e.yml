@@ -1,0 +1,39 @@
+name: e2e
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  full-path:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        run: pip install uv
+
+      - name: Start Postgres
+        run: docker compose -f infra/docker-compose.yml up -d db
+
+      - name: Install backend deps
+        working-directory: backend
+        run: uv sync --frozen
+
+      - name: Migrate
+        working-directory: backend
+        run: uv run alembic upgrade head
+
+      - name: Full path e2e
+        env:
+          PYTHONPATH: backend:.
+        run: uv run --project backend python e2e/full_path.py
