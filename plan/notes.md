@@ -123,6 +123,31 @@ A-08 теперь зависит от A-10. Это не расширение sco
 это интеграционная работа вместе с выдачей staff-токена. Accept/reject идут
 через `OrderService.set_status` и публикуют `order.status`.
 
+## F-07 — visual и канарейка
+
+10 эталонных скриншотов лежат в `web/e2e/visual/visual.spec.ts-snapshots/`
+(Linux, Playwright 1.64). CI `visual.yml` использует тот же Chromium/OS.
+`isCanary(tenantId)` — чистая функция 5% по hash(id); маршрутизация канарейки
+(24 ч, затем все) ещё не подключена к выдаче темы.
+
+## После 49/49 — интеграционные границы
+
+Задачи закрыты на уровне сервисов/компонентов/контрактов, но часть роутеров
+ещё не включена в `backend/app/main.py` и `web/admin`:
+
+- `auth_router`, `venues_router`, `orders_router`, `events_api`;
+- `OnboardingService` + `OnboardingWizard`, `KitchenBoard`, `MenuAdminTable`,
+  `OrderHistoryTable`, `AnalyticsCards`, `ThemeEditor` — компоненты/сервисы
+  без страниц-маршрутов;
+- POS-адаптер в `app.state.pos` не выставляется автоматически;
+- гостевой tenant-токен не выдаётся;
+- in-process SSE/очереди (webhooks, fiscal, POS retry) требуют Redis/воркера
+  для нескольких процессов;
+- модификаторы не входят в цену заказа (нет схемы модификаторов).
+
+Это следующая интеграционная работа, не «недоделанные acceptance»: каждый
+пункт имеет тесты на своём слое.
+
 ## Scope-корректировки
 
 - **A-09**: в scope добавлен `backend/tests/test_audit*` — без тестов задача не
