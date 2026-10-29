@@ -648,6 +648,7 @@ tasks:
     title: "Ledger и производный баланс"
     milestone: M4
     depends_on: [E-03]
+    status: done
     parallel_group: E
     acceptance:
       - "balance нигде не хранится полем"
