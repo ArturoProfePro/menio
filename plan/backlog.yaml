@@ -815,6 +815,7 @@ tasks:
     title: "Канарейка и visual regression"
     milestone: M5
     depends_on: [C-02, D-08]
+    status: done
     parallel_group: F
     acceptance:
       - "10 референсных тем × блоки, скриншоты в CI"
