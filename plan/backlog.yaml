@@ -730,6 +730,7 @@ tasks:
     title: "E2E полного пути"
     milestone: M5
     depends_on: [C-06, E-07, B-04]
+    status: done
     parallel_group: F
     acceptance:
       - "гость -> заказ -> mock POS -> оплата -> чек, один прогон"
