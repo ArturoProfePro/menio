@@ -510,6 +510,7 @@ tasks:
     title: "Уведомления: Telegram + резерв"
     milestone: M3
     depends_on: [C-06]
+    status: done
     parallel_group: D
     acceptance:
       - "заказ приходит в Telegram < 3 с"
