@@ -479,7 +479,12 @@ tasks:
       - "принять/отклонить меняет статус и уведомляет гостя"
       - "разрыв соединения восстанавливается сам"
     scope:
-      files: ["web/admin/kitchen/**", "backend/app/ordering/events*"]
+      files:
+        [
+          "web/admin/kitchen/**",
+          "backend/app/ordering/events*",
+          "backend/tests/test_events*",
+        ]
     out_of_scope: ["KDS-железо"]
 
   - id: D-04

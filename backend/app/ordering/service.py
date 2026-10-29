@@ -23,6 +23,7 @@ from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
 from app.core.tenancy.context import tenant_transaction
 from app.ordering.cart import CartService, ValidatedCart
+from app.ordering.events import OrderEventBus
 from app.ordering.queue import PosRetryQueue
 from app.ordering.schemas import CreateOrderRequest, OrderLineView, OrderView
 from app.pos.dto import PosOrder, PosOrderLine
@@ -45,11 +46,13 @@ class OrderService:
         cart: CartService,
         pos: PosPort | None,
         queue: PosRetryQueue,
+        events: OrderEventBus | None = None,
     ) -> None:
         self._engine = engine
         self._cart = cart
         self._pos = pos
         self._queue = queue
+        self._events = events
 
     async def create(self, tenant_id: uuid.UUID, request: CreateOrderRequest) -> OrderView:
         async with tenant_transaction(self._engine, tenant_id) as conn:
@@ -62,9 +65,27 @@ class OrderService:
                 await self._insert_lines(conn, tenant_id, order_id, cart)
 
         if created:
+            await self._emit(
+                tenant_id,
+                "order.created",
+                order_id,
+                "created",
+                {"client_order_id": request.client_order_id},
+            )
             await self._push_to_pos(tenant_id, order_id, cart, request)
 
         return await self.get(tenant_id, order_id)
+
+    async def set_status(
+        self,
+        tenant_id: uuid.UUID,
+        order_id: uuid.UUID,
+        status: str,
+    ) -> None:
+        """Действие кухни: принять/отклонить заказ."""
+        if status not in {"accepted", "cancelled", "ready", "completed"}:
+            raise ValueError(f"недопустимый статус кухни: {status}")
+        await self._set_status(tenant_id, order_id, status)
 
     async def get(self, tenant_id: uuid.UUID, order_id: uuid.UUID) -> OrderView:
         async with tenant_transaction(self._engine, tenant_id) as conn:
@@ -349,6 +370,24 @@ class OrderService:
                 ),
                 {"status": status, "pos_order_id": pos_order_id, "order_id": order_id},
             )
+        await self._emit(
+            tenant_id,
+            "order.status",
+            order_id,
+            status,
+            {"pos_order_id": pos_order_id},
+        )
+
+    async def _emit(
+        self,
+        tenant_id: uuid.UUID,
+        event_type: str,
+        order_id: uuid.UUID,
+        status: str,
+        payload: dict[str, object] | None = None,
+    ) -> None:
+        if self._events is not None:
+            await self._events.publish(tenant_id, event_type, order_id, status, payload)
 
     @staticmethod
     def _to_view(
