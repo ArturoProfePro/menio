@@ -220,6 +220,7 @@ tasks:
     title: "Контрактный suite для адаптеров"
     milestone: M1
     depends_on: [B-02]
+    status: done
     parallel_group: B
     acceptance:
       - "один набор тестов прогоняет любой адаптер против mock"
