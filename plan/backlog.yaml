@@ -439,6 +439,7 @@ tasks:
     title: "Каркас кабинета"
     milestone: M3
     depends_on: [A-06]
+    status: done
     parallel_group: D
     acceptance:
       - "вход, список точек, переключение тенанта"
