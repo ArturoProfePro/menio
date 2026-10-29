@@ -1,0 +1,9 @@
+{
+  "items": [
+    {
+      "pos_id": "p-1",
+      "is_stop_list": true,
+      "reason": "нет ингредиента"
+    }
+  ]
+}

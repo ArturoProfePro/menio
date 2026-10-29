@@ -1,0 +1,49 @@
+{
+  "groups": [
+    {
+      "id": "iiko-cat-1",
+      "name": "Салаты",
+      "order": 1
+    },
+    {
+      "id": "iiko-cat-2",
+      "name": "Горячее",
+      "order": 2
+    }
+  ],
+  "products": [
+    {
+      "id": "iiko-p-1",
+      "groupId": "iiko-cat-1",
+      "name": "Цезарь",
+      "description": "Романо, курица, пармезан",
+      "price": "2900.00",
+      "currency": "KZT",
+      "ntin": "NTIN00000001",
+      "is_stop_list": false,
+      "is_active": true
+    },
+    {
+      "id": "iiko-p-2",
+      "groupId": "iiko-cat-2",
+      "name": "Плов",
+      "description": "Баранина, рис, зира",
+      "price": "3400.00",
+      "currency": "KZT",
+      "ntin": "NTIN00000002",
+      "is_stop_list": false,
+      "is_active": true
+    },
+    {
+      "id": "iiko-p-3",
+      "groupId": "iiko-cat-2",
+      "name": "Лимонад",
+      "description": null,
+      "price": "900.00",
+      "currency": "KZT",
+      "ntin": null,
+      "is_stop_list": false,
+      "is_active": true
+    }
+  ]
+}

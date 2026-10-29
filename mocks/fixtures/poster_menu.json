@@ -1,0 +1,54 @@
+{
+  "categories": [
+    {
+      "pos_id": "cat-1",
+      "name": "Салаты",
+      "sort_order": 1,
+      "is_active": true
+    },
+    {
+      "pos_id": "cat-2",
+      "name": "Горячее",
+      "sort_order": 2,
+      "is_active": true
+    }
+  ],
+  "items": [
+    {
+      "pos_id": "p-1",
+      "category_pos_id": "cat-1",
+      "name": "Цезарь",
+      "description": "Романо, курица, пармезан",
+      "price": "2900.00",
+      "currency": "KZT",
+      "ntin": "NTIN00000001",
+      "photo_key": null,
+      "is_stop_list": false,
+      "is_active": true
+    },
+    {
+      "pos_id": "p-2",
+      "category_pos_id": "cat-2",
+      "name": "Плов",
+      "description": "Баранина, рис, зира",
+      "price": "3400.00",
+      "currency": "KZT",
+      "ntin": "NTIN00000002",
+      "photo_key": null,
+      "is_stop_list": false,
+      "is_active": true
+    },
+    {
+      "pos_id": "p-3",
+      "category_pos_id": "cat-2",
+      "name": "Лимонад",
+      "description": null,
+      "price": "900.00",
+      "currency": "KZT",
+      "ntin": null,
+      "photo_key": null,
+      "is_stop_list": false,
+      "is_active": true
+    }
+  ]
+}

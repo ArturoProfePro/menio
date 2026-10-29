@@ -1,0 +1,9 @@
+{
+  "stopList": [
+    {
+      "pos_id": "iiko-p-1",
+      "is_stop_list": true,
+      "reason": "нет ингредиента"
+    }
+  ]
+}
