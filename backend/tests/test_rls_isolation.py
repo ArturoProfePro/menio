@@ -17,6 +17,7 @@ TENANT_B = uuid.UUID("22222222-2222-2222-2222-222222222222")
 
 DOMAIN_TABLES = {
     "venue",
+    "dining_table",
     "staff",
     "pos_connection",
     "menu_category",

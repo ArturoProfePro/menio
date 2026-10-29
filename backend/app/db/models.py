@@ -66,6 +66,26 @@ class Venue(Base):
     created_at: Mapped[datetime] = created_at()
 
 
+class DiningTable(Base):
+    """Стол заведения. Label уникален в пределах точки, QR-токен появится в C-08."""
+
+    __tablename__ = "dining_table"
+    __table_args__ = (
+        UniqueConstraint("tenant_id", "venue_id", "label", name="uq_dining_table_label"),
+        CheckConstraint("seats > 0", name="ck_dining_table_seats_positive"),
+    )
+
+    id: Mapped[uuid.UUID] = pk()
+    tenant_id: Mapped[uuid.UUID] = tenant_fk()
+    venue_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("venue.id"), nullable=False, index=True
+    )
+    label: Mapped[str] = mapped_column(String(32), nullable=False)
+    seats: Mapped[int] = mapped_column(Integer, server_default="4", nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, server_default="true", nullable=False)
+    created_at: Mapped[datetime] = created_at()
+
+
 class Staff(Base):
     __tablename__ = "staff"
     __table_args__ = (UniqueConstraint("tenant_id", "email", name="uq_staff_tenant_email"),)

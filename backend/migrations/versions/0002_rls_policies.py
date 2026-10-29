@@ -89,6 +89,10 @@ def downgrade() -> None:
     op.execute("ALTER TABLE tenant NO FORCE ROW LEVEL SECURITY")
     op.execute("ALTER TABLE tenant DISABLE ROW LEVEL SECURITY")
 
+    op.execute(
+        "ALTER DEFAULT PRIVILEGES IN SCHEMA public "
+        f"REVOKE SELECT, INSERT, UPDATE, DELETE ON TABLES FROM {APP_ROLE}"
+    )
     op.execute(f"REVOKE ALL ON ALL TABLES IN SCHEMA public FROM {APP_ROLE}")
     op.execute(f"REVOKE USAGE ON SCHEMA public FROM {APP_ROLE}")
     op.execute(f"DROP ROLE {APP_ROLE}")

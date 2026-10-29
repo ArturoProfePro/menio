@@ -3,6 +3,7 @@
 from app.db.models import (  # noqa: F401
     AuditLog,
     Base,
+    DiningTable,
     LedgerEntry,
     MenuCategory,
     MenuItem,
