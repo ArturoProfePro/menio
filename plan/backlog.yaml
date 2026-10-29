@@ -952,6 +952,20 @@ tasks:
       files: ["web/admin/app/kitchen/**", "web/admin/kitchen/**"]
     out_of_scope: ["KDS-железо"]
 
+  - id: UI-05
+    title: "Редизайн кабинета: AURUM control"
+    milestone: M5
+    depends_on: [UI-01, INT-01]
+    status: done
+    acceptance:
+      - "единый shell: тёмный sidebar, topbar, мобильный drawer и выход"
+      - "обзор с метриками и последними заказами; меню/заказы/аналитика/POS/тема в одном стиле"
+      - "адаптив 390px: таблицы меню и заказов превращаются в карточки"
+      - "web-check зелёный: lint, tsc, 127 тестов"
+    scope:
+      files: ["web/admin/**"]
+    out_of_scope: ["новые бизнес-функции", "маршрут /kitchen"]
+
   # ---------- Архитектурный проход 29.10.2026 ----------
   - id: ARCH-01
     title: "POS выбирается по точке, а не один на процесс"

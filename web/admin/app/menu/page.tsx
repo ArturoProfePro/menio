@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { Alert, LoadingState } from "../../components/Feedback";
 import { MenuAdminTable } from "../../menu";
 import type { AdminMenuItem, MenuAdminApi } from "../../menu/menuAdmin";
 import { listMenuApi, listVenuesApi, updateMenuItemApi } from "../../lib/api";
@@ -37,8 +38,8 @@ export default function MenuPage() {
     };
   }, [session, venueId]);
 
-  if (!session) return <p>Загрузка…</p>;
-  if (!venueId) return <p>{error ?? "Загрузка точки…"}</p>;
+  if (!session) return <LoadingState label="Загружаем меню…" />;
+  if (!venueId) return error ? <Alert>{error}</Alert> : <LoadingState label="Загружаем точку…" />;
 
   const api: MenuAdminApi = {
     listItems: async () => items,
@@ -48,7 +49,7 @@ export default function MenuPage() {
 
   return (
     <>
-      {error ? <p role="alert">{error}</p> : null}
+      {error ? <Alert>{error}</Alert> : null}
       <MenuAdminTable
         key={`${venueId}:${items.map((item) => item.id).join(",")}`}
         api={api}

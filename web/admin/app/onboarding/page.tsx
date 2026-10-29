@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 
+import { Alert, LoadingState } from "../../components/Feedback";
+import { PageHeader } from "../../components/PageHeader";
 import { listVenuesApi, onboardingApi } from "../../lib/api";
 import { useSession } from "../../lib/useSession";
 import { OnboardingWizard } from "../../onboarding";
@@ -25,11 +27,25 @@ export default function OnboardingPage() {
     };
   }, [session]);
 
-  if (!session) return <p>Загрузка…</p>;
-  if (!venueId) return <p>{error ?? "Загрузка точки…"}</p>;
+  if (!session) return <LoadingState label="Загружаем точку…" />;
 
-  const api: OnboardingApi = {
-    connect: (input) => onboardingApi(session.accessToken, venueId, input),
-  };
-  return <OnboardingWizard api={api} />;
+  return (
+    <>
+      <PageHeader
+        eyebrow="Интеграции"
+        title="Подключение POS"
+        description="Свяжите точку с Poster или iiko: проверим ключ и импортируем меню."
+      />
+      {error ? <Alert>{error}</Alert> : null}
+      {!venueId ? (
+        <LoadingState label="Загружаем точку…" />
+      ) : (
+        <OnboardingWizard
+          api={{
+            connect: (input) => onboardingApi(session.accessToken, venueId, input),
+          }}
+        />
+      )}
+    </>
+  );
 }

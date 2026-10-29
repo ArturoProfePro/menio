@@ -2,6 +2,10 @@
 
 import { useState } from "react";
 
+import { Alert, EmptyState } from "../components/Feedback";
+import { PageHeader } from "../components/PageHeader";
+import { StatusBadge } from "../components/StatusBadge";
+import { formatDateTime } from "../lib/format";
 import {
   canRollback,
   parseDraftText,
@@ -61,47 +65,105 @@ export function ThemeEditor({
 
   return (
     <section>
-      <h1>Тема</h1>
-      <label>
-        JSON темы
-        <textarea value={text} onChange={(event) => setText(event.target.value)} rows={12} />
-      </label>
+      <PageHeader
+        eyebrow="Витрина"
+        title="Тема"
+        description="Оформление гостевого меню: токены, блоки и безопасный preview до публикации."
+        actions={
+          latest ? (
+            <span className="badge badge-gold">версия v{latest.version}</span>
+          ) : (
+            <span className="badge badge-neutral">черновик</span>
+          )
+        }
+      />
 
-      <button type="button" onClick={save}>
-        Сохранить черновик
-      </button>
-      <button
-        type="button"
-        disabled={!latest}
-        onClick={() => latest && void run(() => api.publish(latest.version))}
-      >
-        Опубликовать
-      </button>
-      <button
-        type="button"
-        disabled={!canRollback(versions)}
-        onClick={() => void run(() => api.rollback())}
-      >
-        Откатить
-      </button>
-      <button type="button" disabled={!latest} onClick={() => void preview()}>
-        Preview
-      </button>
+      <div className="theme-grid">
+        <div className="card">
+          <div className="card-head">
+            <div>
+              <h2>JSON темы</h2>
+              <p>Токены и порядок блоков</p>
+            </div>
+            <span className="badge badge-neutral">draft</span>
+          </div>
+          <div className="card-body">
+            <label className="field">
+              <span>Содержимое темы</span>
+              <textarea
+                className="code-area"
+                value={text}
+                onChange={(event) => setText(event.target.value)}
+                rows={12}
+                spellCheck={false}
+              />
+            </label>
 
-      {error ? <p role="alert">{error}</p> : null}
-      {link ? (
-        <p>
-          <a href={link}>Открыть preview</a>
-        </p>
-      ) : null}
+            <div className="theme-toolbar">
+              <button className="btn btn-secondary" type="button" onClick={save}>
+                Сохранить черновик
+              </button>
+              <button
+                className="btn btn-primary"
+                type="button"
+                disabled={!latest}
+                onClick={() => latest && void run(() => api.publish(latest.version))}
+              >
+                Опубликовать
+              </button>
+              <button
+                className="btn btn-ghost"
+                type="button"
+                disabled={!canRollback(versions)}
+                onClick={() => void run(() => api.rollback())}
+              >
+                Откатить
+              </button>
+              <button
+                className="btn btn-secondary"
+                type="button"
+                disabled={!latest}
+                onClick={() => void preview()}
+              >
+                Preview
+              </button>
+            </div>
 
-      <ul>
-        {versions.map((version) => (
-          <li key={version.version} data-theme-version={version.version}>
-            v{version.version} — {version.status}
-          </li>
-        ))}
-      </ul>
+            {error ? <Alert className="alert-inline">{error}</Alert> : null}
+
+            {link ? (
+              <a className="preview-link" href={link}>
+                Открыть preview
+                <span aria-hidden="true">→</span>
+              </a>
+            ) : null}
+          </div>
+        </div>
+
+        <div className="card">
+          <div className="card-head">
+            <div>
+              <h2>Версии</h2>
+              <p>История публикаций</p>
+            </div>
+          </div>
+          {versions.length === 0 ? (
+            <EmptyState title="Версий пока нет" hint="Сохраните черновик и опубликуйте тему." />
+          ) : (
+            <div className="version-list">
+              {versions.map((version) => (
+                <div className="version-row" key={version.version} data-theme-version={version.version}>
+                  <div>
+                    <strong>v{version.version}</strong>
+                    <small>{formatDateTime(version.createdAt)}</small>
+                  </div>
+                  <StatusBadge status={version.status} />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
     </section>
   );
 }

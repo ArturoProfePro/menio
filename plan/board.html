@@ -50,7 +50,7 @@
 </style></head><body>
 <header class="top">
   <h1>menio · бэклог MVP</h1>
-  <p>menio · 63 задач · сгенерировано из plan/backlog.yaml</p>
+  <p>menio · 64 задач · сгенерировано из plan/backlog.yaml</p>
 </header>
 <div class="toolbar">
   <input id="q" placeholder="поиск по ID, названию, приёмке…" autocomplete="off">
@@ -560,7 +560,7 @@
       <section class="col" data-milestone="M5">
         <div class="col-head">
           <div><span class="badge">M5</span> <strong>Пилот</strong></div>
-          <span class="count">11</span>
+          <span class="count">12</span>
         </div>
         <p class="exit">1 заведение, 100 заказов, 0 потерянных, 0 двойных списаний</p>
         
@@ -662,6 +662,15 @@
           <div class="deps"><span class="label">зависит:</span> <span class="dep">OPS-01</span><span class="dep">INT-01</span></div>
           <details><summary>приёмка · 4</summary><ul><li>гостевой заказ на проде уходит в mock-pos и виден в кабинете</li><li>кабинет логинится на проде, меню/история/аналитика отвечают</li><li>бэкап БД загружается в R2, lifecycle 30 дней</li><li>make check зелёный</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>infra/**</code><code>backend/Dockerfile</code><code>backend/.dockerignore</code><code>backend/pyproject.toml</code><code>backend/uv.lock</code><code>web/guest/app/api/**</code><code>web/guest/lib/api.ts</code><code>web/guest/next.config.mjs</code><code>web/guest/package.json</code><code>web/guest/packages/**</code><code>web/admin/app/api/**</code><code>web/admin/lib/api.ts</code><code>web/admin/middleware.ts</code><code>web/admin/package.json</code><code>docs/deploy.md</code><code>README.md</code><code>.gitignore</code></div></details>
+        </article>
+        <article class="card" data-id="UI-05" data-done="1" data-search="ui-05 редизайн кабинета: aurum control единый shell: тёмный sidebar, topbar, мобильный drawer и выход обзор с метриками и последними заказами; меню/заказы/аналитика/pos/тема в одном стиле адаптив 390px: таблицы меню и заказов превращаются в карточки web-check зелёный: lint, tsc, 127 тестов">
+          <header><span class="id">UI-05</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>Редизайн кабинета: AURUM control</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="dep">UI-01</span><span class="dep">INT-01</span></div>
+          <details><summary>приёмка · 4</summary><ul><li>единый shell: тёмный sidebar, topbar, мобильный drawer и выход</li><li>обзор с метриками и последними заказами; меню/заказы/аналитика/POS/тема в одном стиле</li><li>адаптив 390px: таблицы меню и заказов превращаются в карточки</li><li>web-check зелёный: lint, tsc, 127 тестов</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>web/admin/**</code></div></details>
         </article>
       </section></div>
 <script>

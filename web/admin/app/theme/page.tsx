@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { Alert, LoadingState } from "../../components/Feedback";
 import {
   currentThemeApi,
   previewThemeApi,
@@ -29,7 +30,7 @@ export default function ThemePage() {
     };
   }, [session]);
 
-  if (!session) return <p>Загрузка…</p>;
+  if (!session) return <LoadingState label="Загружаем тему…" />;
 
   const api: ThemeApi = {
     saveDraft: (draft) => saveThemeDraftApi(session.accessToken, draft),
@@ -40,7 +41,7 @@ export default function ThemePage() {
 
   return (
     <>
-      {error ? <p role="alert">{error}</p> : null}
+      {error ? <Alert>{error}</Alert> : null}
       <ThemeEditor
         key={version?.id ?? "new"}
         api={api}

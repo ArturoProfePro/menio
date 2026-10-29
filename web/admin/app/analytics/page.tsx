@@ -4,7 +4,10 @@ import { useEffect, useState } from "react";
 
 import { AnalyticsCards } from "../../analytics";
 import type { AnalyticsSummary } from "../../analytics/analytics";
+import { Alert, LoadingState } from "../../components/Feedback";
 import { analyticsApi } from "../../lib/api";
+import { currentMonthRange } from "../../lib/dates";
+import { monthLabel } from "../../lib/format";
 import { useSession } from "../../lib/useSession";
 
 export default function AnalyticsPage() {
@@ -15,7 +18,8 @@ export default function AnalyticsPage() {
   useEffect(() => {
     if (!session) return;
     let active = true;
-    analyticsApi(session.accessToken, "2026-10-01", "2026-10-31")
+    const range = currentMonthRange();
+    analyticsApi(session.accessToken, range.dateFrom, range.dateTo)
       .then((next) => active && setSummary(next))
       .catch(() => active && setError("Не удалось загрузить аналитику."));
     return () => {
@@ -23,7 +27,7 @@ export default function AnalyticsPage() {
     };
   }, [session]);
 
-  if (!session) return <p>Загрузка…</p>;
-  if (!summary) return <p>{error ?? "Считаем…"}</p>;
-  return <AnalyticsCards summary={summary} />;
+  if (!session) return <LoadingState label="Считаем выручку…" />;
+  if (!summary) return error ? <Alert>{error}</Alert> : <LoadingState label="Считаем…" />;
+  return <AnalyticsCards summary={summary} period={monthLabel()} />;
 }

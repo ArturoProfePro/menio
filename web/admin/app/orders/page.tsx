@@ -2,27 +2,25 @@
 
 import { useEffect, useState } from "react";
 
+import { Alert, LoadingState } from "../../components/Feedback";
 import { exportOrdersApi, listOrdersApi } from "../../lib/api";
+import { currentMonthRange } from "../../lib/dates";
 import { useSession } from "../../lib/useSession";
 import { OrderHistoryTable } from "../../orders";
 import type { OrderFilter, OrderRow } from "../../orders/orders";
-
-const FILTER: OrderFilter = {
-  dateFrom: "2026-10-01",
-  dateTo: "2026-10-31",
-  status: "",
-  table: "",
-};
 
 export default function OrdersPage() {
   const session = useSession();
   const [rows, setRows] = useState<OrderRow[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const range = currentMonthRange();
+  const filter: OrderFilter = { ...range, status: "", table: "" };
 
   useEffect(() => {
     if (!session) return;
     let active = true;
-    listOrdersApi(session.accessToken, FILTER)
+    const period = currentMonthRange();
+    listOrdersApi(session.accessToken, { ...period, status: "", table: "" })
       .then((next) => active && setRows(next))
       .catch(() => active && setError("Не удалось загрузить историю."));
     return () => {
@@ -30,9 +28,9 @@ export default function OrdersPage() {
     };
   }, [session]);
 
-  async function exportCsv(filter: OrderFilter) {
+  async function exportCsv(value: OrderFilter) {
     if (!session) return;
-    const blob = await exportOrdersApi(session.accessToken, filter);
+    const blob = await exportOrdersApi(session.accessToken, value);
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -41,11 +39,15 @@ export default function OrdersPage() {
     URL.revokeObjectURL(url);
   }
 
-  if (!session) return <p>Загрузка…</p>;
+  if (!session) return <LoadingState label="Загружаем заказы…" />;
   return (
     <>
-      {error ? <p role="alert">{error}</p> : null}
-      <OrderHistoryTable rows={rows} onExport={(filter) => void exportCsv(filter)} />
+      {error ? <Alert>{error}</Alert> : null}
+      <OrderHistoryTable
+        rows={rows}
+        initialFilter={filter}
+        onExport={(value) => void exportCsv(value)}
+      />
     </>
   );
 }
