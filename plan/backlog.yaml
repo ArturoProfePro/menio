@@ -149,6 +149,7 @@ tasks:
     title: "Аудит-лог"
     milestone: M1
     depends_on: [A-05]
+    status: done
     parallel_group: A
     acceptance:
       - "запись создаётся на каждое изменение меню/заказа/темы"
