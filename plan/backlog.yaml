@@ -533,7 +533,12 @@ tasks:
       - "фильтры по дате, столу, статусу"
       - "CSV за месяц открывается в Excel без ошибок"
     scope:
-      files: ["web/admin/orders/**", "backend/app/ordering/export*"]
+      files:
+        [
+          "web/admin/orders/**",
+          "backend/app/ordering/export*",
+          "backend/tests/test_export*",
+        ]
     out_of_scope: ["BI"]
 
   - id: D-07
