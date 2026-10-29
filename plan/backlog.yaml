@@ -424,6 +424,7 @@ tasks:
     title: "Бюджет производительности"
     milestone: M2
     depends_on: [C-04]
+    status: done
     parallel_group: C
     acceptance:
       - "LCP < 2 c на throttled 3G Fast"
