@@ -743,6 +743,7 @@ tasks:
     title: "Наблюдаемость и алерты"
     milestone: M5
     depends_on: [A-02]
+    status: done
     parallel_group: F
     acceptance:
       - "структурные логи с request_id и tenant_id"
