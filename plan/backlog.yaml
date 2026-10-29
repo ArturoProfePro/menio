@@ -516,7 +516,11 @@ tasks:
       - "если POS лёг, заказ всё равно виден персоналу"
       - "повторная доставка уведомления не дублирует заказ"
     scope:
-      files: ["backend/app/notifications/**"]
+      files:
+        [
+          "backend/app/notifications/**",
+          "backend/tests/test_notifications*",
+        ]
     out_of_scope: ["SMS", "email"]
 
   - id: D-06
