@@ -788,6 +788,7 @@ tasks:
     title: "Деплой staging/prod и домены"
     milestone: M5
     depends_on: [F-02]
+    status: done
     parallel_group: F
     acceptance:
       - "деплой одной командой, откат одной командой"
