@@ -551,7 +551,12 @@ tasks:
       - "заказы, средний чек, топ-10 позиций"
       - "цифры сходятся с историей до копейки"
     scope:
-      files: ["web/admin/analytics/**", "backend/app/analytics/**"]
+      files:
+        [
+          "web/admin/analytics/**",
+          "backend/app/analytics/**",
+          "backend/tests/test_analytics*",
+        ]
     out_of_scope: ["прогнозы"]
 
   - id: D-08
