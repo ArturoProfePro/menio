@@ -122,6 +122,7 @@ tasks:
     title: "Тест изоляции на каждый роут"
     milestone: M1
     depends_on: [A-06]
+    status: done
     parallel_group: A
     acceptance:
       - "параметризованный тест обходит все роуты из OpenAPI"
