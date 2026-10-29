@@ -677,6 +677,7 @@ tasks:
     title: "Тесты денег"
     milestone: M4
     depends_on: [E-05]
+    status: done
     parallel_group: E
     acceptance:
       - "двойной вебхук не меняет баланс"
