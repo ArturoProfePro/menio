@@ -671,6 +671,7 @@ tasks:
       files: ["backend/app/payments/reconcile*", "backend/tests/test_reconcile*"]
     out_of_scope: ["чарджбеки"]
 
+
   - id: E-06
     title: "Тесты денег"
     milestone: M4
