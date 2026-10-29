@@ -692,6 +692,7 @@ tasks:
     title: "Фискализация Webkassa"
     milestone: M4
     depends_on: [E-04]
+    status: done
     parallel_group: E
     acceptance:
       - "чек создаётся по заказу, ссылка отдаётся гостю"
