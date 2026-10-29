@@ -616,13 +616,18 @@ tasks:
     title: "Адаптер ApiPay (sandbox)"
     milestone: M4
     depends_on: [E-01]
+    status: done
     parallel_group: E
     acceptance:
       - "счёт создаётся, ссылка/QR возвращается"
       - "статус читается"
       - "ключи только из секретов"
     scope:
-      files: ["backend/app/payments/apipay/**", "backend/tests/test_apipay*"]
+      files:
+        [
+          "backend/app/payments/apipay/**",
+          "backend/tests/test_apipay*",
+        ]
     out_of_scope: ["Qut Pay", "боевой Kaspi"]
 
   - id: E-03
