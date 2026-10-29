@@ -1,0 +1,47 @@
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: calc(var(--space, 0.75rem) * 1.5);
+}
+
+.stopList {
+  opacity: 0.55;
+}
+
+.stopList h3 {
+  text-decoration: line-through;
+}
+
+.modifiers {
+  border: 0;
+  padding: 0;
+  margin: calc(var(--space, 0.75rem) * 1.25) 0;
+}
+
+.legend {
+  font-weight: 600;
+  margin-bottom: calc(var(--space, 0.75rem) * 0.5);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space, 0.75rem) * 0.5);
+  margin-bottom: calc(var(--space, 0.75rem) * 0.35);
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space, 0.75rem) * 0.5);
+}
+
+.quantity button {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+}
+
+.price {
+  color: var(--color-accent);
+  font-weight: 700;
+}
