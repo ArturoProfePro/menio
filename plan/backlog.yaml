@@ -295,6 +295,7 @@ tasks:
     title: "Theme provider: токены -> CSS-переменные"
     milestone: M2
     depends_on: [C-01]
+    status: done
     parallel_group: C
     acceptance:
       - "тема применяется атрибутом data-theme, без JS"
