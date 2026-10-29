@@ -136,6 +136,7 @@ tasks:
     title: "Seed демо-тенанта"
     milestone: M1
     depends_on: [A-03, A-10]
+    status: done
     parallel_group: A
     acceptance:
       - "make seed создаёт тенанта, точку, 20 столов, 40 блюд, темы"
