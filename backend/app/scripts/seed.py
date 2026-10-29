@@ -19,6 +19,7 @@ from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
 from app.core.config import get_settings
 from app.core.tenancy.context import tenant_transaction
+from app.tenancy.passwords import hash_password
 
 SEED_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, "https://menio.local/seed/demo")
 DEMO_TENANT_ID = uuid.uuid5(SEED_NAMESPACE, "tenant")
@@ -223,6 +224,22 @@ async def seed_demo(engine: AsyncEngine) -> SeedResult:
                     "blocks": blocks,
                 },
             )
+
+        await conn.execute(
+            text(
+                """
+                insert into staff (tenant_id, email, password_hash, role)
+                values (:tenant_id, :email, :password_hash, 'owner')
+                on conflict (tenant_id, email) do update
+                  set password_hash = excluded.password_hash, role = 'owner'
+                """
+            ),
+            {
+                "tenant_id": DEMO_TENANT_ID,
+                "email": "owner@demo.test",
+                "password_hash": hash_password("demo"),
+            },
+        )
 
         counts = {}
         for name in ("tenant", "venue", "dining_table", "menu_category", "menu_item", "theme"):

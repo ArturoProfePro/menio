@@ -1,22 +1,24 @@
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 
-import { GuestMenu } from "../components/GuestMenu";
-import { createMenuSource } from "../lib/menu";
-import { createTenantDirectory, resolveTenant, TenantNotFoundError } from "../lib/tenant";
+import { GuestMenuInteractive } from "../components/GuestMenuInteractive";
+import { loadGuest } from "../lib/load";
+import { resolveTenantSlug } from "../lib/tenant";
 
 export const dynamic = "force-dynamic";
 
 export default async function GuestHomePage() {
   const host = (await headers()).get("host") ?? "";
+  const slug = resolveTenantSlug(host);
+  if (!slug) notFound();
 
-  const tenant = await resolveTenant({ host }, createTenantDirectory()).catch((error: unknown) => {
-    if (error instanceof TenantNotFoundError) return null;
-    throw error;
-  });
-
-  if (tenant === null) notFound();
-
-  const menu = await createMenuSource().getMenu(tenant);
-  return <GuestMenu tenant={tenant} menu={menu} />;
+  const guest = await loadGuest(slug);
+  return (
+    <GuestMenuInteractive
+      tenantSlug={guest.slug}
+      tenantName={guest.name}
+      venueId={guest.venueId}
+      items={guest.items}
+    />
+  );
 }

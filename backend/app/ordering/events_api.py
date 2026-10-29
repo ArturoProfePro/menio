@@ -14,8 +14,11 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Header, Request
 from fastapi.responses import StreamingResponse
+from pydantic import BaseModel, Field
 
+from app.ordering.api import get_order_service
 from app.ordering.events import OrderEvent, OrderEventBus
+from app.ordering.service import OrderService
 from app.tenancy.dependencies import require_staff
 from app.tenancy.tokens import StaffPrincipal
 
@@ -67,3 +70,17 @@ async def kitchen_events(
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )
+
+
+class KitchenStatusRequest(BaseModel):
+    status: str = Field(pattern=r"^(accepted|cancelled|ready|completed)$")
+
+
+@router.patch("/orders/{order_id}", status_code=204)
+async def set_kitchen_status(
+    order_id: uuid.UUID,
+    payload: KitchenStatusRequest,
+    principal: Annotated[StaffPrincipal, Depends(require_staff)],
+    service: Annotated[OrderService, Depends(get_order_service)],
+) -> None:
+    await service.set_status(principal.tenant_id, order_id, payload.status)

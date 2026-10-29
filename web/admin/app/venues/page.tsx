@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
-import { TenantSwitcher } from "../../components/TenantSwitcher";
+import { listVenuesApi, type ApiVenue } from "../../lib/api";
 import { ADMIN_COOKIE, clearSession } from "../../lib/auth";
 import {
   getServerSessionSnapshot,
@@ -11,12 +11,6 @@ import {
   resetSessionSnapshot,
   subscribeSession,
 } from "../../lib/sessionStore";
-import {
-  currentTenant,
-  tenantsForSession,
-  venuesForTenant,
-  type Tenant,
-} from "../../lib/tenants";
 
 export default function VenuesPage() {
   const router = useRouter();
@@ -25,17 +19,28 @@ export default function VenuesPage() {
     getSessionSnapshot,
     getServerSessionSnapshot,
   );
-  const [selectedTenantId, setSelectedTenantId] = useState<string | null>(null);
+  const [venues, setVenues] = useState<ApiVenue[]>([]);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (session === null && typeof window !== "undefined") {
-      router.replace("/login");
+    if (session === null) {
+      if (typeof window !== "undefined") router.replace("/login");
+      return;
     }
-  }, [session, router]);
 
-  const tenants: Tenant[] = session ? tenantsForSession(session) : [];
-  const tenant = currentTenant(tenants, selectedTenantId ?? tenants[0]?.id ?? "");
-  const venues = venuesForTenant(tenant);
+    let active = true;
+    listVenuesApi(session.accessToken)
+      .then((items) => {
+        if (active) setVenues(items);
+      })
+      .catch(() => {
+        if (active) setError("Не удалось загрузить точки.");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [session, router]);
 
   function logout() {
     clearSession(window.localStorage);
@@ -51,19 +56,20 @@ export default function VenuesPage() {
         <p>Загрузка…</p>
       ) : (
         <>
-          <TenantSwitcher
-            tenants={tenants}
-            value={tenant?.id ?? ""}
-            onChange={setSelectedTenantId}
-          />
           <p>
-            Активный тенант: <strong>{tenant?.name ?? "—"}</strong>
+            Тенант: <strong>{session.tenantSlug ?? "—"}</strong>
           </p>
+          <nav aria-label="Разделы кабинета">
+            <a href="/menu">Меню</a> · <a href="/orders">История</a> ·{" "}
+            <a href="/analytics">Аналитика</a> · <a href="/onboarding">Подключение POS</a> ·{" "}
+            <a href="/theme">Тема</a>
+          </nav>
+          {error ? <p role="alert">{error}</p> : null}
           <ul>
             {venues.map((venue) => (
               <li key={venue.id}>
                 <h2>{venue.name}</h2>
-                <p>{venue.address}</p>
+                <p>{venue.id}</p>
               </li>
             ))}
           </ul>

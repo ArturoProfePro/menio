@@ -154,3 +154,22 @@ A-08 теперь зависит от A-10. Это не расширение sco
   проходит Definition of Done.
 - **A-10** добавлена как отдельная задача, A-08 зависит от неё.
 - `plan/board.html` перегенерирован после каждого статуса.
+
+## INT-01 — рабочая интеграция guest/admin
+
+Сделано:
+- `main.py` подключает auth/venues/orders/kitchen/public/admin, CORS, PosterAdapter к mock-pos, Redis-очередь.
+- Публичный API: tenant/theme, menu, create order, order status — гость ходит без staff-токена.
+- Guest: tenant/menu/theme из БД, интерактивная корзина, checkout, polling статуса.
+- Admin: реальный login в backend, точки, меню, история/CSV, аналитика, онбординг, тема.
+- `tenants/aurum/tenant.json` + `make seed-aurum`: data-driven тенант без форка.
+- Проверено вживую: `/aurum` → добавить блюдо → checkout → `accepted` + `poster-N`;
+  admin login owner@aurum.test/demo → меню/история/аналитика.
+
+Ограничения:
+- `eventSource` не умеет Authorization header; отдельная страница кухни не подключена
+  (SSE-роутер и `KitchenBoard` есть, нужен auth-proxy/query-token).
+- Публичный tenant lookup использует app-engine (control-plane тема из A-06).
+- Cookie `menio_admin` — маркер; access-token в localStorage, не httpOnly (следующий шаг).
+- Онбординг POS требует `MENIO_SECRET_KEY`; локально он в `backend/.env` (не коммитится).
+- Реальные POS/платежи не используются; mock-pos + sandbox-адаптеры.

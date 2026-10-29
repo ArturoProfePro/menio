@@ -173,7 +173,15 @@ def test_secret_box_roundtrip_and_invalid_token() -> None:
 
 
 def test_secret_box_requires_env(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv("MENIO_SECRET_KEY", raising=False)
+    from app.core.tenancy import settings as settings_module
+
+    class EmptySettings:
+        class secret_key:
+            @staticmethod
+            def get_secret_value() -> str:
+                return ""
+
+    monkeypatch.setattr(settings_module, "get_tenancy_settings", lambda: EmptySettings())
 
     with pytest.raises(OnboardingNotConfigured):
         get_secret_box()

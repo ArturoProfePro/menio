@@ -830,3 +830,27 @@ tasks:
           "web/package-lock.json",
         ]
     out_of_scope: ["полный обход всех тенантов"]
+
+  - id: INT-01
+    title: "Интеграция guest/admin с backend и демо-тенант Aurum"
+    milestone: M5
+    depends_on: [F-07]
+    status: done
+    parallel_group: F
+    acceptance:
+      - "публичный API tenant/menu/order; гость создаёт заказ через mock POS"
+      - "кабинет логинится в backend, видит точки, меню, историю, аналитику"
+      - "tenants/aurum — data-driven тенант, /aurum открывает его меню"
+    scope:
+      files:
+        [
+          "backend/app/api/**",
+          "backend/app/scripts/seed_tenant.py",
+          "backend/app/main.py",
+          "tenants/**",
+          "web/guest/**",
+          "web/admin/**",
+          "Makefile",
+          ".env.example",
+        ]
+    out_of_scope: ["реальные POS/платежи"]

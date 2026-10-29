@@ -1,13 +1,7 @@
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 
-import { GuestMenu } from "../../../../components/GuestMenu";
-import { createMenuSource } from "../../../../lib/menu";
-import {
-  createTenantDirectory,
-  resolveTenant,
-  TenantNotFoundError,
-} from "../../../../lib/tenant";
+import { GuestMenuInteractive } from "../../../../components/GuestMenuInteractive";
+import { loadGuest } from "../../../../lib/load";
 import { parseQrRoute, QrRouteError, type QrRoute } from "../../../../qr/route";
 
 export const dynamic = "force-dynamic";
@@ -30,22 +24,16 @@ export default async function QrTablePage({ params }: PageProps) {
   const route = parseOrNull(venue, table);
   if (route === null) notFound();
 
-  const host = (await headers()).get("host") ?? "";
-  const tenant = await resolveTenant(
-    { host, slug: route.venue },
-    createTenantDirectory(),
-  ).catch((error: unknown) => {
-    if (error instanceof TenantNotFoundError) return null;
-    throw error;
-  });
-  if (tenant === null) notFound();
-
-  const menu = await createMenuSource().getMenu(tenant);
+  const guest = await loadGuest(route.venue).catch(() => null);
+  if (guest === null) notFound();
 
   return (
-    <>
-      <p data-table-label={route.table}>Стол {route.table}</p>
-      <GuestMenu tenant={tenant} menu={menu} />
-    </>
+    <GuestMenuInteractive
+      tenantSlug={guest.slug}
+      tenantName={guest.name}
+      venueId={guest.venueId}
+      tableLabel={route.table}
+      items={guest.items}
+    />
   );
 }

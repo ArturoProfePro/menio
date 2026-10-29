@@ -11,6 +11,7 @@ class TenancySettings(BaseSettings):
 
     tenant_token_secret: SecretStr = SecretStr("")
     tenant_token_ttl_seconds: int = 3600
+    secret_key: SecretStr = SecretStr("")
 
 
 @lru_cache

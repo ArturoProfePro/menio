@@ -1,0 +1,119 @@
+{
+  "slug": "aurum",
+  "name": "Aurum",
+  "venue": {
+    "name": "Aurum на Абая",
+    "address": "Алматы, пр. Абая, 1",
+    "timezone": "Asia/Almaty",
+    "currency": "KZT"
+  },
+  "owner": {
+    "email": "owner@aurum.test",
+    "password": "demo"
+  },
+  "theme": {
+    "name": "aurum",
+    "tokens": {
+      "color.bg": "#0f0e0c",
+      "color.surface": "#1a1815",
+      "color.accent": "#c8a96a",
+      "color.text": "#f4efe6",
+      "font.display": "Cormorant Garamond",
+      "font.body": "Inter",
+      "radius.card": "18px",
+      "density": "comfortable"
+    },
+    "blocks": {
+      "sections": ["hero", "categories", "menu", "contacts"]
+    }
+  },
+  "categories": [
+    { "pos_id": "aur-cat-1", "name": "Салаты" },
+    { "pos_id": "aur-cat-2", "name": "Горячее" },
+    { "pos_id": "aur-cat-3", "name": "Десерты" },
+    { "pos_id": "aur-cat-4", "name": "Напитки" }
+  ],
+  "items": [
+    {
+      "pos_id": "aur-p-1",
+      "category": "aur-cat-1",
+      "name": "Цезарь с креветками",
+      "description": "Романо, креветки, пармезан, гренки",
+      "price": "4200.00",
+      "currency": "KZT",
+      "ntin": "NTIN-AUR-001"
+    },
+    {
+      "pos_id": "aur-p-2",
+      "category": "aur-cat-1",
+      "name": "Салат с томатами",
+      "description": "Томаты, страчателла, базилик",
+      "price": "3600.00",
+      "currency": "KZT",
+      "ntin": "NTIN-AUR-002"
+    },
+    {
+      "pos_id": "aur-p-3",
+      "category": "aur-cat-2",
+      "name": "Плов с бараниной",
+      "description": "Рис, баранина, зира, барбарис",
+      "price": "4800.00",
+      "currency": "KZT",
+      "ntin": "NTIN-AUR-003"
+    },
+    {
+      "pos_id": "aur-p-4",
+      "category": "aur-cat-2",
+      "name": "Стейк рибай",
+      "description": "Мраморная говядина, перечный соус",
+      "price": "8900.00",
+      "currency": "KZT",
+      "ntin": "NTIN-AUR-004"
+    },
+    {
+      "pos_id": "aur-p-5",
+      "category": "aur-cat-2",
+      "name": "Паста с трюфелем",
+      "description": "Тальятелле, трюфельный крем, пармезан",
+      "price": "5400.00",
+      "currency": "KZT",
+      "ntin": "NTIN-AUR-005"
+    },
+    {
+      "pos_id": "aur-p-6",
+      "category": "aur-cat-3",
+      "name": "Медовик",
+      "description": "Домашний медовик со сметаной",
+      "price": "2200.00",
+      "currency": "KZT",
+      "ntin": "NTIN-AUR-006"
+    },
+    {
+      "pos_id": "aur-p-7",
+      "category": "aur-cat-3",
+      "name": "Шоколадный фондан",
+      "description": "Тёплый фондан, ванильное мороженое",
+      "price": "2600.00",
+      "currency": "KZT",
+      "ntin": "NTIN-AUR-007"
+    },
+    {
+      "pos_id": "aur-p-8",
+      "category": "aur-cat-4",
+      "name": "Лимонад облепиха",
+      "description": "Облепиха, апельсин, мята",
+      "price": "1600.00",
+      "currency": "KZT",
+      "ntin": null
+    },
+    {
+      "pos_id": "aur-p-9",
+      "category": "aur-cat-4",
+      "name": "Чай с чабрецом",
+      "description": "Чёрный чай, чабрец, мёд",
+      "price": "1200.00",
+      "currency": "KZT",
+      "ntin": null
+    }
+  ]
+}

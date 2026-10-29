@@ -8,7 +8,6 @@
 from __future__ import annotations
 
 import json
-import os
 import uuid
 
 from cryptography.fernet import Fernet, InvalidToken
@@ -54,7 +53,9 @@ class SecretBox:
 
 
 def get_secret_box() -> SecretBox:
-    key = os.environ.get("MENIO_SECRET_KEY", "")
+    from app.core.tenancy.settings import get_tenancy_settings
+
+    key = get_tenancy_settings().secret_key.get_secret_value()
     if not key:
         raise OnboardingNotConfigured("MENIO_SECRET_KEY не задан")
     return SecretBox(key)

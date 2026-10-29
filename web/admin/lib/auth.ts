@@ -15,6 +15,7 @@ export type Session = {
   accessToken: string;
   refreshToken: string;
   tenantIds: string[];
+  tenantSlug?: string;
 };
 
 export interface AuthApi {
@@ -44,7 +45,8 @@ function isSession(value: unknown): value is Session {
     typeof record.accessToken === "string" &&
     typeof record.refreshToken === "string" &&
     Array.isArray(record.tenantIds) &&
-    record.tenantIds.every((id) => typeof id === "string")
+    record.tenantIds.every((id) => typeof id === "string") &&
+    (record.tenantSlug === undefined || typeof record.tenantSlug === "string")
   );
 }
 

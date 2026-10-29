@@ -20,9 +20,11 @@ const DEFAULT_FILTER: OrderFilter = {
 export function OrderHistoryTable({
   rows,
   csvBaseUrl = "/api/v1/orders/export.csv",
+  onExport,
 }: {
   rows: OrderRow[];
   csvBaseUrl?: string;
+  onExport?: (filter: OrderFilter) => void;
 }) {
   const [filter, setFilter] = useState<OrderFilter>(DEFAULT_FILTER);
   const errors = validateOrderFilter(filter);
@@ -110,7 +112,13 @@ export function OrderHistoryTable({
         </tbody>
       </table>
 
-      <a href={exportCsvHref(csvBaseUrl, filter)}>Скачать CSV за период</a>
+      {onExport ? (
+        <button type="button" onClick={() => onExport(filter)}>
+          Скачать CSV за период
+        </button>
+      ) : (
+        <a href={exportCsvHref(csvBaseUrl, filter)}>Скачать CSV за период</a>
+      )}
     </section>
   );
 }

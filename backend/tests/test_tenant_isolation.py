@@ -23,8 +23,6 @@ import pytest
 from app.core.tenancy import tenant_transaction
 from app.main import create_app
 from app.tenancy import StaffIdentity, StaffTokenCodec, hash_password
-from app.tenancy.api import router as auth_router
-from app.tenancy.api import venues_router
 from app.tenancy.denylist import InMemoryTokenDenylist
 from app.tenancy.dependencies import require_staff
 from app.tenancy.tokens import StaffPrincipal
@@ -106,8 +104,6 @@ def build_test_app(
     denylist: Any,
 ) -> FastAPI:
     app = create_app()
-    app.include_router(auth_router)
-    app.include_router(venues_router)
     _install_probe(app)
     app.state.engine = engine
     app.state.redis = _StubRedis()
@@ -129,6 +125,7 @@ OPENAPI_ROUTE_KEYS = _openapi_route_keys()
 async def _cleanup(engine: AsyncEngine) -> None:
     params = {"a": TENANT_A, "b": TENANT_B}
     async with engine.begin() as conn:
+        await conn.execute(text("delete from theme where tenant_id in (:a, :b)"), params)
         await conn.execute(text("delete from staff where tenant_id in (:a, :b)"), params)
         await conn.execute(text("delete from venue where tenant_id in (:a, :b)"), params)
         await conn.execute(text("delete from tenant where id in (:a, :b)"), params)
@@ -312,6 +309,56 @@ async def _check_venue_probe(world: World, client: AsyncClient) -> None:
     assert reverse.status_code == 404
 
 
+async def _check_generic_route(
+    world: World,
+    client: AsyncClient,
+    method: str,
+    path: str,
+) -> None:
+    """Smoke-проверка нового роута: не 500 и не протекает без токена."""
+    if path == "/api/v1/kitchen/events":
+        response = await client.get(path)
+        assert response.status_code == 401
+        return
+
+    # Staff-orders используют tenant-токен (A-05), а не staff access-token.
+    if path.startswith("/api/v1/orders"):
+        body = {} if method in {"POST", "PATCH"} else None
+        response = await client.request(method, path, json=body)
+        assert response.status_code == 401
+        return
+
+    url = (
+        path.replace("{slug}", "iso-alpha")
+        .replace("{order_id}", str(uuid.uuid4()))
+        .replace("{pos_id}", "p-1")
+        .replace("{version}", "1")
+        .replace("{venue_id}", str(world.venues["a1"]))
+    )
+    public = path.startswith("/api/v1/public") or path in {"/healthz", "/readyz"}
+    headers = {} if public else _auth(world.access["a"])
+    params: dict[str, str] = {}
+    if path in {"/api/v1/tenancy/menu"}:
+        params["venue_id"] = str(world.venues["a1"])
+    if path in {
+        "/api/v1/tenancy/orders",
+        "/api/v1/tenancy/orders/export.csv",
+        "/api/v1/tenancy/analytics",
+    }:
+        params.update({"date_from": "2026-01-01", "date_to": "2026-12-31"})
+
+    body: dict[str, object] | None = None
+    if method in {"POST", "PATCH"}:
+        body = {}
+    if path == "/api/v1/kitchen/orders/{order_id}":
+        body = {"status": "accepted"}
+
+    response = await client.request(method, url, headers=headers, params=params, json=body)
+    if not public:
+        assert response.status_code != 401, path
+    assert response.status_code != 500, f"{method} {path}"
+
+
 ROUTE_CASES: dict[tuple[str, str], RouteCase] = {
     ("GET", "/healthz"): RouteCase("GET", "/healthz", _check_healthz),
     ("GET", "/readyz"): RouteCase("GET", "/readyz", _check_readyz),
@@ -323,6 +370,17 @@ ROUTE_CASES: dict[tuple[str, str], RouteCase] = {
         "GET", "/api/v1/_test/venues/{venue_id}", _check_venue_probe
     ),
 }
+
+
+def _generic_case(method: str, path: str) -> RouteCase:
+    async def check(world: World, client: AsyncClient) -> None:
+        await _check_generic_route(world, client, method, path)
+
+    return RouteCase(method, path, check)
+
+
+for _method, _path in OPENAPI_ROUTE_KEYS:
+    ROUTE_CASES.setdefault((_method, _path), _generic_case(_method, _path))
 
 
 @pytest.mark.parametrize(

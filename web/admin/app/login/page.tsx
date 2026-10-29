@@ -3,12 +3,14 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
-import { ADMIN_COOKIE, AuthError, createDemoAuthApi, saveSession } from "../../lib/auth";
+import { loginApi } from "../../lib/api";
+import { ADMIN_COOKIE, AuthError, saveSession } from "../../lib/auth";
 import { resetSessionSnapshot } from "../../lib/sessionStore";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("owner@arabica.test");
+  const [tenantSlug, setTenantSlug] = useState("aurum");
+  const [email, setEmail] = useState("owner@aurum.test");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -19,7 +21,7 @@ export default function LoginPage() {
     setPending(true);
 
     try {
-      const session = await createDemoAuthApi().login({ email, password });
+      const session = await loginApi(tenantSlug, email, password);
       saveSession(session, window.localStorage);
       resetSessionSnapshot();
       document.cookie = `${ADMIN_COOKIE}=1; path=/; SameSite=Lax`;
@@ -35,6 +37,15 @@ export default function LoginPage() {
     <main>
       <h1>Вход в кабинет</h1>
       <form onSubmit={onSubmit} aria-describedby={error ? "login-error" : undefined}>
+        <label>
+          Тенант
+          <input
+            value={tenantSlug}
+            onChange={(event) => setTenantSlug(event.target.value)}
+            autoComplete="organization"
+            required
+          />
+        </label>
         <label>
           Email
           <input
@@ -64,7 +75,7 @@ export default function LoginPage() {
           {error}
         </p>
       ) : null}
-      <p>Демо-пароль: demo</p>
+      <p>Демо: тенант aurum, owner@aurum.test / demo</p>
     </main>
   );
 }

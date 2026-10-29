@@ -35,6 +35,9 @@ test: check
 seed:
 	cd backend && uv run python -m app.scripts.seed
 
+seed-aurum:
+	cd backend && uv run python -m app.scripts.seed_tenant --file ../tenants/aurum/tenant.json
+
 board:
 	python3 scripts/board.py
 
