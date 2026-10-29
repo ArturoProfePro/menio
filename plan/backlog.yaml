@@ -452,6 +452,7 @@ tasks:
     title: "Онбординг: подключение POS"
     milestone: M3
     depends_on: [B-05, D-01]
+    status: done
     parallel_group: D
     acceptance:
       - "ввод ключа -> проверка -> импорт меню -> готово"
