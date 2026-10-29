@@ -31,3 +31,7 @@ data/
 
 # generated
 plan/board-preview.jpg
+
+# next dev сам генерирует подсказки для агентов
+web/AGENTS.md
+web/*/AGENTS.md

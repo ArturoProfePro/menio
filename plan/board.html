@@ -50,7 +50,7 @@
 </style></head><body>
 <header class="top">
   <h1>menio · бэклог MVP</h1>
-  <p>menio · 51 задач · сгенерировано из plan/backlog.yaml</p>
+  <p>menio · 55 задач · сгенерировано из plan/backlog.yaml</p>
 </header>
 <div class="toolbar">
   <input id="q" placeholder="поиск по ID, названию, приёмке…" autocomplete="off">
@@ -60,7 +60,7 @@
       <section class="col" data-milestone="M1">
         <div class="col-head">
           <div><span class="badge">M1</span> <strong>Каркас и изоляция</strong></div>
-          <span class="count">13</span>
+          <span class="count">14</span>
         </div>
         <p class="exit">pytest изоляции зелёный, mock-pos отвечает, CI зелёный</p>
         
@@ -181,11 +181,20 @@
           <details><summary>приёмка · 2</summary><ul><li>один набор тестов прогоняет любой адаптер против mock</li><li>новый адаптер без прохождения suite не мержится</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/tests/contract/**</code></div></details>
         </article>
+        <article class="card" data-id="OPS-01" data-done="1" data-search="ops-01 bootstrap стенда на новой машине make env + make up + make migrate + make seed-aurum поднимают стенд с нуля вход в кабинет отвечает 200, а не 503 authentication is not configured readme описывает порты и демо-вход">
+          <header><span class="id">OPS-01</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>Bootstrap стенда на новой машине</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="muted">—</span></div>
+          <details><summary>приёмка · 3</summary><ul><li>make env + make up + make migrate + make seed-aurum поднимают стенд с нуля</li><li>вход в кабинет отвечает 200, а не 503 authentication is not configured</li><li>README описывает порты и демо-вход</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>Makefile</code><code>README.md</code><code>.env.example</code><code>.gitignore</code></div></details>
+        </article>
       </section>
       <section class="col" data-milestone="M2">
         <div class="col-head">
           <div><span class="badge">M2</span> <strong>Меню и заказ</strong></div>
-          <span class="count">11</span>
+          <span class="count">12</span>
         </div>
         <p class="exit">заказ из гостевого UI доходит до mock-pos, статус возвращается</p>
         
@@ -288,11 +297,20 @@
           <details><summary>приёмка · 3</summary><ul><li>LCP &lt; 2 c на throttled 3G Fast</li><li>JS &lt; 300 КБ gzip на первом экране</li><li>Lighthouse mobile &gt;= 90, проверка в CI</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/guest/**</code><code>.github/workflows/perf.yml</code></div></details>
         </article>
+        <article class="card" data-id="UI-03" data-done="0" data-search="ui-03 тема на всех гостевых страницах, а не только в меню body получает background и color из токенов темы, а не белый по умолчанию checkout и order/[id] визуально совпадают с меню: шрифт, фон, кнопки скриншот-тест трёх страниц в одной теме">
+          <header><span class="id">UI-03</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>Тема на всех гостевых страницах, а не только в меню</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="dep">C-07</span></div>
+          <details><summary>приёмка · 3</summary><ul><li>body получает background и color из токенов темы, а не белый по умолчанию</li><li>checkout и order/[id] визуально совпадают с меню: шрифт, фон, кнопки</li><li>скриншот-тест трёх страниц в одной теме</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>web/guest/app/**</code><code>web/guest/theme/**</code></div></details>
+        </article>
       </section>
       <section class="col" data-milestone="M3">
         <div class="col-head">
           <div><span class="badge">M3</span> <strong>Кабинет и темы</strong></div>
-          <span class="count">9</span>
+          <span class="count">11</span>
         </div>
         <p class="exit">владелец подключает POS, кухня видит заказы, тема публикуется и откатывается</p>
         
@@ -376,6 +394,24 @@
           <div class="deps"><span class="label">зависит:</span> <span class="dep">D-08</span></div>
           <details><summary>приёмка · 3</summary><ul><li>url(), @import, position:fixed, expression отклоняются</li><li>лимит 4 КБ</li><li>применяется внутри @layer tenant</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/tenancy/css_sanitizer*</code><code>backend/tests/test_css_sanitizer*</code></div></details>
+        </article>
+        <article class="card" data-id="UI-02" data-done="0" data-search="ui-02 кабинет: единый ui-кит вместо голого html у кабинета есть общий layout с навигацией и токенами темы все страницы (login, venues, menu, orders, analytics, onboarding, theme) используют одни компоненты: таблица, форма, поле, кнопка visual regression на 6 страниц кабинета">
+          <header><span class="id">UI-02</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>Кабинет: единый UI-кит вместо голого HTML</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="dep">D-01</span></div>
+          <details><summary>приёмка · 3</summary><ul><li>у кабинета есть общий layout с навигацией и токенами темы</li><li>все страницы (login, venues, menu, orders, analytics, onboarding, theme) используют одни компоненты: таблица, форма, поле, кнопка</li><li>visual regression на 6 страниц кабинета</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>web/admin/**</code><code>web/packages/ui/**</code></div></details>
+        </article>
+        <article class="card" data-id="UI-04" data-done="0" data-search="ui-04 доска кухни доступна по маршруту /kitchen открывается и показывает заказы (сейчас 404 при существующем компоненте) sse обновляет доску без перезагрузки принять/отклонить меняет статус заказа">
+          <header><span class="id">UI-04</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>Доска кухни доступна по маршруту</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="dep">D-03</span></div>
+          <details><summary>приёмка · 3</summary><ul><li>/kitchen открывается и показывает заказы (сейчас 404 при существующем компоненте)</li><li>SSE обновляет доску без перезагрузки</li><li>принять/отклонить меняет статус заказа</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>web/admin/app/kitchen/**</code><code>web/admin/kitchen/**</code></div></details>
         </article>
       </section>
       <section class="col" data-milestone="M4">

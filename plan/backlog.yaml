@@ -868,3 +868,53 @@ tasks:
     scope:
       files: ["web/guest/**", "tenants/aurum/**"]
     out_of_scope: ["реальные фото клиента"]
+
+  # ---------- Ревью 29.10.2026: найдено при проверке стенда ----------
+  - id: OPS-01
+    title: "Bootstrap стенда на новой машине"
+    milestone: M1
+    depends_on: []
+    status: done
+    acceptance:
+      - "make env + make up + make migrate + make seed-aurum поднимают стенд с нуля"
+      - "вход в кабинет отвечает 200, а не 503 authentication is not configured"
+      - "README описывает порты и демо-вход"
+    scope:
+      files: ["Makefile", "README.md", ".env.example", ".gitignore"]
+    out_of_scope: ["прод-секреты"]
+
+  - id: UI-03
+    title: "Тема на всех гостевых страницах, а не только в меню"
+    milestone: M2
+    depends_on: [C-07]
+    acceptance:
+      - "body получает background и color из токенов темы, а не белый по умолчанию"
+      - "checkout и order/[id] визуально совпадают с меню: шрифт, фон, кнопки"
+      - "скриншот-тест трёх страниц в одной теме"
+    scope:
+      files: ["web/guest/app/**", "web/guest/theme/**"]
+    out_of_scope: ["редизайн меню"]
+
+  - id: UI-02
+    title: "Кабинет: единый UI-кит вместо голого HTML"
+    milestone: M3
+    depends_on: [D-01]
+    acceptance:
+      - "у кабинета есть общий layout с навигацией и токенами темы"
+      - "все страницы (login, venues, menu, orders, analytics, onboarding, theme) используют одни компоненты: таблица, форма, поле, кнопка"
+      - "visual regression на 6 страниц кабинета"
+    scope:
+      files: ["web/admin/**", "web/packages/ui/**"]
+    out_of_scope: ["гостевое приложение"]
+
+  - id: UI-04
+    title: "Доска кухни доступна по маршруту"
+    milestone: M3
+    depends_on: [D-03]
+    acceptance:
+      - "/kitchen открывается и показывает заказы (сейчас 404 при существующем компоненте)"
+      - "SSE обновляет доску без перезагрузки"
+      - "принять/отклонить меняет статус заказа"
+    scope:
+      files: ["web/admin/app/kitchen/**", "web/admin/kitchen/**"]
+    out_of_scope: ["KDS-железо"]

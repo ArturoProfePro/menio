@@ -1,6 +1,11 @@
 COMPOSE := docker compose -f infra/docker-compose.yml
 
-.PHONY: up down logs ps dev migrate check backend-check web-check test seed board fmt
+.PHONY: env up down logs ps dev dev-guest dev-admin migrate check backend-check web-check test seed board fmt
+
+env: ## .env из примера (dev-секреты, не для прода)
+	@test -f .env || cp .env.example .env
+	@ln -sf ../.env backend/.env
+	@echo ".env готов"
 
 up: ## postgres, redis, minio
 	$(COMPOSE) up -d --wait
@@ -16,6 +21,12 @@ ps:
 
 dev: ## backend с автоперезагрузкой
 	cd backend && uv run uvicorn app.main:app --reload --port 8000 --no-access-log
+
+dev-guest: ## гостевое приложение :3001
+	cd web/guest && npx next dev -p 3001
+
+dev-admin: ## кабинет :3002
+	cd web/admin && npx next dev -p 3002
 
 migrate:
 	cd backend && uv run alembic upgrade head
