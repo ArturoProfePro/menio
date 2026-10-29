@@ -497,7 +497,12 @@ tasks:
       - "стоп-лист, скрытие, цена — из кабинета"
       - "изменение видно гостю < 5 с"
     scope:
-      files: ["web/admin/menu/**", "backend/app/menu/admin*"]
+      files:
+        [
+          "web/admin/menu/**",
+          "backend/app/menu/admin*",
+          "backend/tests/test_menu_admin*",
+        ]
     out_of_scope: ["массовый импорт Excel"]
 
   - id: D-05
