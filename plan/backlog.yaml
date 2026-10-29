@@ -634,6 +634,7 @@ tasks:
     title: "Вебхуки: подпись -> persist -> 200 -> async"
     milestone: M4
     depends_on: [E-02]
+    status: done
     parallel_group: E
     acceptance:
       - "неверная подпись -> 401, ничего не создано"
