@@ -775,6 +775,7 @@ tasks:
     title: "Нагрузочный тест"
     milestone: M5
     depends_on: [F-01]
+    status: done
     parallel_group: F
     acceptance:
       - "200 одновременных гостей, 20 заказов/мин, p95 < 500 мс"
