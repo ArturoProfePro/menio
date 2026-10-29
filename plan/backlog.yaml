@@ -762,6 +762,7 @@ tasks:
     title: "Бэкапы и восстановление"
     milestone: M5
     depends_on: [A-03]
+    status: done
     parallel_group: F
     acceptance:
       - "ежедневный бэкап в S3, retention 30 дней"
