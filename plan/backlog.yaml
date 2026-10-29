@@ -821,5 +821,11 @@ tasks:
       - "апдейт библиотеки ловится до прода"
       - "канарейка 5% тенантов по hash(id), 24 ч"
     scope:
-      files: [".github/workflows/visual.yml", "web/e2e/visual/**"]
+      files:
+        [
+          ".github/workflows/visual.yml",
+          "web/e2e/visual/**",
+          "web/package.json",
+          "web/package-lock.json",
+        ]
     out_of_scope: ["полный обход всех тенантов"]
