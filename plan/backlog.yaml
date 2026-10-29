@@ -389,6 +389,7 @@ tasks:
     title: "Состояния заказа для гостя"
     milestone: M2
     depends_on: [C-06]
+    status: done
     parallel_group: C
     acceptance:
       - "экраны: успех, ошибка, стоп-лист, POS недоступен"
