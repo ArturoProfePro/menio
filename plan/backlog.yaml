@@ -336,6 +336,7 @@ tasks:
     title: "Блоки меню: категории, карточка, модификаторы"
     milestone: M2
     depends_on: [C-03]
+    status: done
     parallel_group: C
     acceptance:
       - "модификаторы и опции считают цену"
