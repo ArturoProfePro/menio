@@ -706,6 +706,7 @@ tasks:
     title: "Возвраты"
     milestone: M4
     depends_on: [E-06]
+    status: done
     parallel_group: E
     acceptance:
       - "возврат — запись в ledger со ссылкой на исходную"
