@@ -458,7 +458,14 @@ tasks:
       - "ключ хранится зашифрованным, в логи не попадает"
       - "ошибка ключа объяснена человеческим текстом"
     scope:
-      files: ["web/admin/onboarding/**", "backend/app/tenancy/onboarding*"]
+      files:
+        [
+          "web/admin/onboarding/**",
+          "backend/app/tenancy/onboarding*",
+          "backend/tests/test_onboarding*",
+          "backend/pyproject.toml",
+          "backend/uv.lock",
+        ]
     out_of_scope: ["биллинг"]
 
   - id: D-03
