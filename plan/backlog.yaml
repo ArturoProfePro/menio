@@ -546,6 +546,7 @@ tasks:
     title: "Аналитика"
     milestone: M3
     depends_on: [D-06]
+    status: done
     parallel_group: D
     acceptance:
       - "заказы, средний чек, топ-10 позиций"
