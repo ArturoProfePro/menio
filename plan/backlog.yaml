@@ -402,6 +402,7 @@ tasks:
     title: "QR-роутинг и генерация кодов"
     milestone: M2
     depends_on: [C-01]
+    status: done
     parallel_group: C
     acceptance:
       - "/v/{venue}/{table} открывает нужный стол"
