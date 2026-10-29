@@ -287,7 +287,7 @@ tasks:
       - "host/slug -> tenant, неизвестный -> 404"
       - "SSR отдаёт меню без клиентского JS"
     scope:
-      files: ["web/guest/**"]
+      files: ["web/guest/**", "web/eslint.config.mjs"]
     out_of_scope: ["стили"]
 
   - id: C-02
