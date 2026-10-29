@@ -473,6 +473,7 @@ tasks:
     title: "Доска кухни realtime"
     milestone: M3
     depends_on: [C-06]
+    status: done
     parallel_group: D
     acceptance:
       - "заказ появляется < 1 с (SSE)"
