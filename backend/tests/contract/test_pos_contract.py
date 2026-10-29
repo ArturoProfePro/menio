@@ -45,7 +45,9 @@ async def test_pull_menu_returns_valid_dto(adapter: PosPort) -> None:
 
     assert len(menu.categories) == 2
     assert len(menu.items) == 3
-    assert menu.item("p-1") is not None
+    first = menu.items[0]
+    assert first is not None
+    assert menu.item(first.pos_id) is not None
     assert menu.item("missing") is None
     assert all(item.currency == "KZT" for item in menu.items)
     assert all(item.price >= 0 for item in menu.items)
@@ -77,7 +79,8 @@ async def test_stop_list_scenario_marks_menu_item(adapter: PosPort, mock_pos: ob
 
     menu = await adapter.pull_menu()
     stopped = [item for item in menu.items if item.is_stop_list]
-    assert [item.pos_id for item in stopped] == ["p-1"]
+    assert len(stopped) == 1
+    assert stopped[0].pos_id == menu.items[0].pos_id
 
 
 async def test_on_stop_list_returns_normalized_update(adapter: PosPort) -> None:

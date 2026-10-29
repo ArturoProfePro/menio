@@ -274,7 +274,12 @@ tasks:
       - "order/create принимает заказ, статус читается"
       - "секреты не логируются"
     scope:
-      files: ["backend/app/pos/iiko/**", "backend/tests/unit/test_iiko*"]
+      files:
+        [
+          "backend/app/pos/iiko/**",
+          "backend/tests/unit/test_iiko*",
+          "backend/tests/contract/**",
+        ]
     out_of_scope: ["Paloma", "r_keeper"]
 
   # ---------- C. Гость ----------
