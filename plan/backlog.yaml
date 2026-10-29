@@ -350,6 +350,7 @@ tasks:
     title: "Корзина с персистом и серверной валидацией"
     milestone: M2
     depends_on: [C-04]
+    status: done
     parallel_group: C
     acceptance:
       - "корзина переживает reload"

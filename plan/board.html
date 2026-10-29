@@ -243,14 +243,14 @@
           <details><summary>приёмка · 3</summary><ul><li>модификаторы и опции считают цену</li><li>стоп-лист визуально отличим и не кликается</li><li>клавиатурная навигация и aria-роли</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/packages/ui/blocks/menu/**</code></div></details>
         </article>
-        <article class="card" data-id="C-05" data-done="0" data-search="c-05 корзина с персистом и серверной валидацией корзина переживает reload цена и доступность перепроверяются на сервере при checkout подмена цены на клиенте не влияет на заказ">
+        <article class="card" data-id="C-05" data-done="1" data-search="c-05 корзина с персистом и серверной валидацией корзина переживает reload цена и доступность перепроверяются на сервере при checkout подмена цены на клиенте не влияет на заказ">
           <header><span class="id">C-05</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
           <h3>Корзина с персистом и серверной валидацией</h3>
           <div class="deps"><span class="label">зависит:</span> <span class="dep">C-04</span></div>
           <details><summary>приёмка · 3</summary><ul><li>корзина переживает reload</li><li>цена и доступность перепроверяются на сервере при checkout</li><li>подмена цены на клиенте не влияет на заказ</li></ul></details>
-          <details><summary>файлы</summary><div class="scope"><code>web/guest/cart/**</code><code>backend/app/ordering/cart*</code></div></details>
+          <details><summary>файлы</summary><div class="scope"><code>web/guest/cart/**</code><code>backend/app/ordering/__init__.py</code><code>backend/app/ordering/cart*</code><code>backend/tests/test_cart*</code></div></details>
         </article>
         <article class="card" data-id="C-06" data-done="0" data-search="c-06 чекаут и создание заказа client_order_id делает двойной тап одним заказом заказ уходит в pos, при сбое — в очередь на повтор гость видит номер заказа и статус">
           <header><span class="id">C-06</span>
