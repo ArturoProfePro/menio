@@ -315,6 +315,7 @@ tasks:
     title: "Реестр блоков + Zod + рендерер"
     milestone: M2
     depends_on: [C-02]
+    status: done
     parallel_group: C
     acceptance:
       - "блоки: hero, category-strip, dish-grid, featured, contacts"
