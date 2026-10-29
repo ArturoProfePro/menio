@@ -492,6 +492,7 @@ tasks:
     title: "Управление меню"
     milestone: M3
     depends_on: [B-05, D-01]
+    status: done
     parallel_group: D
     acceptance:
       - "стоп-лист, скрытие, цена — из кабинета"
