@@ -802,6 +802,7 @@ tasks:
     title: "Документация онбординга"
     milestone: M5
     depends_on: [D-02]
+    status: done
     parallel_group: F
     acceptance:
       - "чек-лист точки: POS, НТИН, фото, QR, оплата, чек"
