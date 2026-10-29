@@ -370,6 +370,7 @@ tasks:
     title: "Чекаут и создание заказа"
     milestone: M2
     depends_on: [C-05, B-04]
+    status: done
     parallel_group: C
     acceptance:
       - "client_order_id делает двойной тап одним заказом"
