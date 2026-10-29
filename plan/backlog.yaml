@@ -154,7 +154,12 @@ tasks:
       - "запись создаётся на каждое изменение меню/заказа/темы"
       - "UPDATE/DELETE по audit_log запрещены на уровне БД"
     scope:
-      files: ["backend/app/core/audit/**", "backend/migrations/**"]
+      files:
+        [
+          "backend/app/core/audit/**",
+          "backend/migrations/**",
+          "backend/tests/test_audit*",
+        ]
     out_of_scope: ["UI"]
 
   - id: A-10
