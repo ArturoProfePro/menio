@@ -1012,9 +1012,10 @@ tasks:
 
   # ---------- По итогам стресс-теста 01.11.2026 ----------
   - id: PERF-01
-    title: "Кэш slug→tenant и меню в Redis (TTL 60 с)"
+    title: "Кэш slug→tenant и меню (TTL 60/15 с)"
     milestone: M5
     depends_on: []
+    status: done
     acceptance:
       - "повторный показ меню не делает запросов к БД"
       - "изменение цены в POS видно гостю не позже 60 с"

@@ -19,6 +19,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from app.core.tenancy.context import tenant_transaction
+from app.menu.cache import MenuCache
 from app.menu.repository import MenuRepository
 from app.pos.dto import PosMenu
 from app.pos.port import PosPort
@@ -45,9 +46,10 @@ class GuestMenuItem:
 
 
 class MenuSyncService:
-    def __init__(self, engine: AsyncEngine) -> None:
+    def __init__(self, engine: AsyncEngine, cache: MenuCache | None = None) -> None:
         self._engine = engine
         self._repo = MenuRepository()
+        self._cache = cache
 
     async def sync(
         self,
@@ -125,6 +127,9 @@ class MenuSyncService:
                         "is_active": item.is_active,
                     },
                 )
+
+        if self._cache is not None:
+            await self._cache.invalidate(tenant_id)
 
         return SyncResult(categories=len(menu.categories), items=len(menu.items))
 

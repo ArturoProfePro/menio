@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 
 from app.core.tenancy.context import tenant_transaction
 from app.menu import MenuSyncService
+from app.menu.cache import MenuCache
 from app.pos.port import PosPort
 
 HUMAN_KEY_ERROR = "Не удалось подключиться к POS. Проверьте ключ и адрес."
@@ -89,10 +90,15 @@ class OnboardingResult(BaseModel):
 
 
 class OnboardingService:
-    def __init__(self, engine: AsyncEngine, secret_box: SecretBox) -> None:
+    def __init__(
+        self,
+        engine: AsyncEngine,
+        secret_box: SecretBox,
+        cache: MenuCache | None = None,
+    ) -> None:
         self._engine = engine
         self._secret_box = secret_box
-        self._menu = MenuSyncService(engine)
+        self._menu = MenuSyncService(engine, cache)
 
     async def connect(
         self,

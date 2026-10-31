@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 
 from app.api.orders import get_order_service
 from app.core.errors import OrderNotFound, TenantNotFound, VenueNotFound
+from app.menu.cache import MenuCache
 from app.menu.catalog import PublicCatalogService
 from app.ordering.cart import CartModifiersNotSupported, CartRequest, CartValidationError
 from app.ordering.schemas import CreateOrderRequest, OrderView
@@ -70,7 +71,10 @@ class PublicOrderRequest(BaseModel):
 
 
 def _catalog(request: Request) -> PublicCatalogService:
-    return PublicCatalogService(request.app.state.engine)
+    return PublicCatalogService(
+        request.app.state.engine,
+        MenuCache(getattr(request.app.state, "redis", None)),
+    )
 
 
 @router.get("/tenants/{slug}", response_model=PublicTenant)

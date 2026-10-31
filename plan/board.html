@@ -654,11 +654,11 @@
           <details><summary>приёмка · 3</summary><ul><li>hero с фото, категории, карточки блюд с фото и ценой</li><li>мобильная и десктопная сетка, sticky-корзина</li><li>12 товаров Aurum с локальными фото и категориями</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/guest/**</code><code>tenants/aurum/**</code></div></details>
         </article>
-        <article class="card" data-id="PERF-01" data-done="0" data-search="perf-01 кэш slug→tenant и меню в redis (ttl 60 с) повторный показ меню не делает запросов к бд изменение цены в pos видно гостю не позже 60 с кэш инвалидируется при синке меню">
+        <article class="card" data-id="PERF-01" data-done="1" data-search="perf-01 кэш slug→tenant и меню (ttl 60/15 с) повторный показ меню не делает запросов к бд изменение цены в pos видно гостю не позже 60 с кэш инвалидируется при синке меню">
           <header><span class="id">PERF-01</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
-          <h3>Кэш slug→tenant и меню в Redis (TTL 60 с)</h3>
+          <h3>Кэш slug→tenant и меню (TTL 60/15 с)</h3>
           <div class="deps"><span class="label">зависит:</span> <span class="muted">—</span></div>
           <details><summary>приёмка · 3</summary><ul><li>повторный показ меню не делает запросов к БД</li><li>изменение цены в POS видно гостю не позже 60 с</li><li>кэш инвалидируется при синке меню</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/menu/**</code><code>backend/app/api/public.py</code></div></details>

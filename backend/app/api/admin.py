@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field, SecretStr
 from app.analytics import AnalyticsFilter, AnalyticsService, AnalyticsSummary
 from app.core.tenancy.settings import get_tenancy_settings
 from app.menu.admin import MenuAdminService, MenuItemNotFound, MenuItemPatch, MenuItemView
+from app.menu.cache import MenuCache
 from app.ordering.export import OrderFilter, OrderHistoryRow, OrderHistoryService
 from app.pos.factory import build_adapter
 from app.tenancy.dependencies import require_staff
@@ -140,6 +141,7 @@ async def onboarding(
         return await OnboardingService(
             request.app.state.engine,
             get_secret_box(),
+            MenuCache(getattr(request.app.state, "redis", None)),
         ).connect(
             principal.tenant_id,
             ConnectRequest(
