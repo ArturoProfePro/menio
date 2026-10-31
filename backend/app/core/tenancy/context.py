@@ -34,7 +34,10 @@ class TenantContext:
 
 
 async def set_tenant_context(conn: AsyncConnection, tenant_id: uuid.UUID) -> None:
-    """Ставит ``app.tenant_id`` на текущую транзакцию.
+    """Ставит роль приложения и ``app.tenant_id`` на текущую транзакцию.
+
+    Оба параметра выставляются одним запросом: это экономит один сетевой
+    roundtrip на каждую транзакцию, а их в горячем пути заказа и меню 2–3.
 
     Вызывать только внутри открытой транзакции (см. ``tenant_transaction``):
     вне транзакции PostgreSQL проигнорирует local-настройку.
@@ -44,8 +47,13 @@ async def set_tenant_context(conn: AsyncConnection, tenant_id: uuid.UUID) -> Non
         raise TypeError("tenant_id должен быть uuid.UUID")
 
     await conn.execute(
-        text(f"select set_config('{TENANT_SETTING}', :tenant_id, true)"),
-        {"tenant_id": str(tenant_id)},
+        text(
+            """
+            select set_config(:setting, :tenant_id, true),
+                   set_config('role', :app_role, true)
+            """
+        ),
+        {"setting": TENANT_SETTING, "tenant_id": str(tenant_id), "app_role": APP_ROLE},
     )
 
 
@@ -61,6 +69,5 @@ async def tenant_transaction(
     """
 
     async with engine.begin() as conn:
-        await conn.execute(text(f"set local role {APP_ROLE}"))
         await set_tenant_context(conn, tenant_id)
         yield conn

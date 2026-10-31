@@ -52,7 +52,13 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     settings = get_settings()
     setup_logging(settings.env)
 
-    engine: AsyncEngine = create_async_engine(settings.database_url, pool_pre_ping=True)
+    engine: AsyncEngine = create_async_engine(
+        settings.database_url,
+        # pre_ping — лишний roundtrip на каждый checkout; в проде его роль
+        # закрывают pool_recycle и healthcheck самой БД.
+        pool_pre_ping=False,
+        pool_recycle=1800,
+    )
     redis: Redis = Redis.from_url(settings.redis_url)
 
     app.state.engine = engine

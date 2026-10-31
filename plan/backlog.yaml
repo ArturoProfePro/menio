@@ -1009,3 +1009,50 @@ tasks:
     scope:
       files: ["backend/app/core/config.py", "backend/app/main.py", "backend/app/fiscal/**", "backend/app/notifications/**"]
     out_of_scope: ["формат логов"]
+
+  # ---------- По итогам стресс-теста 01.11.2026 ----------
+  - id: PERF-01
+    title: "Кэш slug→tenant и меню в Redis (TTL 60 с)"
+    milestone: M5
+    depends_on: []
+    acceptance:
+      - "повторный показ меню не делает запросов к БД"
+      - "изменение цены в POS видно гостю не позже 60 с"
+      - "кэш инвалидируется при синке меню"
+    scope:
+      files: ["backend/app/menu/**", "backend/app/api/public.py"]
+    out_of_scope: ["кэш админки"]
+
+  - id: PERF-02
+    title: "Один checkout на запрос меню"
+    milestone: M5
+    depends_on: []
+    acceptance:
+      - "точка и меню читаются в одной транзакции"
+      - "roundtrip'ов на запрос меню не больше трёх"
+    scope:
+      files: ["backend/app/menu/catalog.py", "backend/app/menu/repository.py"]
+    out_of_scope: ["изменение API"]
+
+  - id: PERF-03
+    title: "Воркеры и PgBouncer в проде"
+    milestone: M5
+    depends_on: []
+    acceptance:
+      - "uvicorn workers = 2 × cores в prod-compose"
+      - "PgBouncer в transaction mode, statement_cache_size=0"
+      - "нагрузочный прогон 100 rps без 5xx"
+    scope:
+      files: ["infra/**", "backend/app/main.py"]
+    out_of_scope: ["k8s"]
+
+  - id: PERF-04
+    title: "Нагрузочный тест в CI на 100 rps"
+    milestone: M5
+    depends_on: [PERF-01]
+    acceptance:
+      - "loadtest/stress.py гоняется в CI на 100 rps"
+      - "падение rps или рост p95 ломает сборку"
+    scope:
+      files: ["loadtest/**", ".github/workflows/**"]
+    out_of_scope: ["прод-нагрузка"]

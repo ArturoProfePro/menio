@@ -50,7 +50,7 @@
 </style></head><body>
 <header class="top">
   <h1>menio · бэклог MVP</h1>
-  <p>menio · 62 задач · сгенерировано из plan/backlog.yaml</p>
+  <p>menio · 66 задач · сгенерировано из plan/backlog.yaml</p>
 </header>
 <div class="toolbar">
   <input id="q" placeholder="поиск по ID, названию, приёмке…" autocomplete="off">
@@ -560,7 +560,7 @@
       <section class="col" data-milestone="M5">
         <div class="col-head">
           <div><span class="badge">M5</span> <strong>Пилот</strong></div>
-          <span class="count">10</span>
+          <span class="count">14</span>
         </div>
         <p class="exit">1 заведение, 100 заказов, 0 потерянных, 0 двойных списаний</p>
         
@@ -653,6 +653,42 @@
           <div class="deps"><span class="label">зависит:</span> <span class="dep">INT-01</span></div>
           <details><summary>приёмка · 3</summary><ul><li>hero с фото, категории, карточки блюд с фото и ценой</li><li>мобильная и десктопная сетка, sticky-корзина</li><li>12 товаров Aurum с локальными фото и категориями</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/guest/**</code><code>tenants/aurum/**</code></div></details>
+        </article>
+        <article class="card" data-id="PERF-01" data-done="0" data-search="perf-01 кэш slug→tenant и меню в redis (ttl 60 с) повторный показ меню не делает запросов к бд изменение цены в pos видно гостю не позже 60 с кэш инвалидируется при синке меню">
+          <header><span class="id">PERF-01</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>Кэш slug→tenant и меню в Redis (TTL 60 с)</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="muted">—</span></div>
+          <details><summary>приёмка · 3</summary><ul><li>повторный показ меню не делает запросов к БД</li><li>изменение цены в POS видно гостю не позже 60 с</li><li>кэш инвалидируется при синке меню</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>backend/app/menu/**</code><code>backend/app/api/public.py</code></div></details>
+        </article>
+        <article class="card" data-id="PERF-02" data-done="0" data-search="perf-02 один checkout на запрос меню точка и меню читаются в одной транзакции roundtrip&#x27;ов на запрос меню не больше трёх">
+          <header><span class="id">PERF-02</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>Один checkout на запрос меню</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="muted">—</span></div>
+          <details><summary>приёмка · 2</summary><ul><li>точка и меню читаются в одной транзакции</li><li>roundtrip&#x27;ов на запрос меню не больше трёх</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>backend/app/menu/catalog.py</code><code>backend/app/menu/repository.py</code></div></details>
+        </article>
+        <article class="card" data-id="PERF-03" data-done="0" data-search="perf-03 воркеры и pgbouncer в проде uvicorn workers = 2 × cores в prod-compose pgbouncer в transaction mode, statement_cache_size=0 нагрузочный прогон 100 rps без 5xx">
+          <header><span class="id">PERF-03</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>Воркеры и PgBouncer в проде</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="muted">—</span></div>
+          <details><summary>приёмка · 3</summary><ul><li>uvicorn workers = 2 × cores в prod-compose</li><li>PgBouncer в transaction mode, statement_cache_size=0</li><li>нагрузочный прогон 100 rps без 5xx</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>infra/**</code><code>backend/app/main.py</code></div></details>
+        </article>
+        <article class="card" data-id="PERF-04" data-done="0" data-search="perf-04 нагрузочный тест в ci на 100 rps loadtest/stress.py гоняется в ci на 100 rps падение rps или рост p95 ломает сборку">
+          <header><span class="id">PERF-04</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>Нагрузочный тест в CI на 100 rps</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="dep">PERF-01</span></div>
+          <details><summary>приёмка · 2</summary><ul><li>loadtest/stress.py гоняется в CI на 100 rps</li><li>падение rps или рост p95 ломает сборку</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>loadtest/**</code><code>.github/workflows/**</code></div></details>
         </article>
       </section></div>
 <script>
