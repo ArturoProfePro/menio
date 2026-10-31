@@ -15,6 +15,7 @@ class CreateOrderRequest(BaseModel):
     client_order_id: str = Field(min_length=1, max_length=64)
     venue_id: uuid.UUID
     table_label: str | None = Field(default=None, max_length=32)
+    customer_name: str | None = Field(default=None, min_length=2, max_length=40)
     cart: CartRequest
 
 
@@ -36,5 +37,6 @@ class OrderView(BaseModel):
     currency: str
     pos_order_id: str | None
     table_label: str | None
+    customer_name: str | None = None
     created_at: datetime
     lines: list[OrderLineView] = Field(default_factory=list)

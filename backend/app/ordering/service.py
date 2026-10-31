@@ -127,6 +127,7 @@ class OrderService:
             currency=str(order["currency"]),
             pos_order_id=order["pos_order_id"],
             table_label=order["table_label"],
+            customer_name=order["customer_name"],
             created_at=order["created_at"],
             lines=order_lines,
         )

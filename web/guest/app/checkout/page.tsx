@@ -19,6 +19,7 @@ export default function CheckoutPage() {
   const { cart, count, subtotalMinor, clear } = useCart();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [customerName, setCustomerName] = useState("");
 
   const tenantSlug = search.get("tenant") ?? "";
   const venueId = search.get("venue") ?? "";
@@ -44,6 +45,7 @@ export default function CheckoutPage() {
       const order = await submitCheckout(api, window.localStorage, {
         venueId,
         tableLabel: table,
+        customerName: customerName.trim() || undefined,
         lines: cart.lines.map((line) => ({
           posId: line.itemId,
           quantity: line.quantity,
@@ -80,6 +82,20 @@ export default function CheckoutPage() {
           ))}
         </ul>
       )}
+
+      <label className={styles.field}>
+        <span className={styles.label}>Как вас зовут?</span>
+        <input
+          className={styles.input}
+          value={customerName}
+          onChange={(event) => setCustomerName(event.target.value)}
+          placeholder="Алия"
+          maxLength={40}
+          autoComplete="given-name"
+          inputMode="text"
+        />
+        <span className={styles.hint}>Имя увидят на кухне и на экране готовности</span>
+      </label>
 
       <div className={styles.summary}>
         <span>Позиций: {count}</span>

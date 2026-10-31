@@ -207,3 +207,21 @@ async def test_stop_list_item_is_rejected(world: World) -> None:
 async def test_get_missing_order_raises(world: World) -> None:
     with pytest.raises(OrderNotFound):
         await world.service.get(TENANT_ID, uuid.uuid4())
+
+
+async def test_customer_name_reaches_order_and_pos(world: World) -> None:
+    """Додо-паттерн: гость представляется, имя видно на кухне и в POS."""
+
+    request = _request("tap-name")
+    request = request.model_copy(update={"customer_name": "Алия"})
+
+    order = await world.service.create(TENANT_ID, request)
+
+    assert order.customer_name == "Алия"
+    assert world.pos.seen[0].customer_name == "Алия"
+
+
+async def test_customer_name_is_optional(world: World) -> None:
+    order = await world.service.create(TENANT_ID, _request("tap-anon"))
+
+    assert order.customer_name is None

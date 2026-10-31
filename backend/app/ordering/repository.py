@@ -42,10 +42,10 @@ class OrderRepository:
                     """
                     insert into orders
                       (tenant_id, venue_id, client_order_id, status, total,
-                       currency, table_label)
+                       currency, table_label, customer_name)
                     values
                       (:tenant_id, :venue_id, :client_order_id, 'created', :total,
-                       :currency, :table_label)
+                       :currency, :table_label, :customer_name)
                     on conflict (tenant_id, client_order_id) do nothing
                     returning id
                     """
@@ -57,6 +57,7 @@ class OrderRepository:
                     "total": cart.total,
                     "currency": cart.currency,
                     "table_label": request.table_label,
+                    "customer_name": request.customer_name,
                 },
             )
         ).first()
@@ -107,7 +108,7 @@ class OrderRepository:
                     text(
                         """
                         select id, client_order_id, status, total, currency,
-                               pos_order_id, table_label, created_at
+                               pos_order_id, table_label, customer_name, created_at
                         from orders
                         where id = :order_id
                         """
@@ -147,7 +148,7 @@ class OrderRepository:
                     text(
                         """
                         select id, client_order_id, status, total, currency,
-                               table_label, venue_id
+                               table_label, customer_name, venue_id
                         from orders
                         where id = :order_id
                         """

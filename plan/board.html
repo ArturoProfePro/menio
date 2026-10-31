@@ -50,7 +50,7 @@
 </style></head><body>
 <header class="top">
   <h1>menio · бэклог MVP</h1>
-  <p>menio · 66 задач · сгенерировано из plan/backlog.yaml</p>
+  <p>menio · 69 задач · сгенерировано из plan/backlog.yaml</p>
 </header>
 <div class="toolbar">
   <input id="q" placeholder="поиск по ID, названию, приёмке…" autocomplete="off">
@@ -257,7 +257,7 @@
       <section class="col" data-milestone="M2">
         <div class="col-head">
           <div><span class="badge">M2</span> <strong>Меню и заказ</strong></div>
-          <span class="count">12</span>
+          <span class="count">13</span>
         </div>
         <p class="exit">заказ из гостевого UI доходит до mock-pos, статус возвращается</p>
         
@@ -369,11 +369,20 @@
           <details><summary>приёмка · 3</summary><ul><li>body получает background и color из токенов темы, а не белый по умолчанию</li><li>checkout и order/[id] визуально совпадают с меню: шрифт, фон, кнопки</li><li>скриншот-тест трёх страниц в одной теме</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/guest/app/**</code><code>web/guest/theme/**</code></div></details>
         </article>
+        <article class="card" data-id="NAME-01" data-done="1" data-search="name-01 имя гостя при заказе (как в додо) в чек-ауте есть поле «как вас зовут?», необязательное имя сохраняется в orders.customer_name и возвращается в api имя уходит в pos и видно в истории кабинета имя из одного символа отклоняется">
+          <header><span class="id">NAME-01</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>Имя гостя при заказе (как в Додо)</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="muted">—</span></div>
+          <details><summary>приёмка · 4</summary><ul><li>в чек-ауте есть поле «Как вас зовут?», необязательное</li><li>имя сохраняется в orders.customer_name и возвращается в API</li><li>имя уходит в POS и видно в истории кабинета</li><li>имя из одного символа отклоняется</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>backend/app/ordering/**</code><code>backend/migrations/**</code><code>web/guest/checkout/**</code></div></details>
+        </article>
       </section>
       <section class="col" data-milestone="M3">
         <div class="col-head">
           <div><span class="badge">M3</span> <strong>Кабинет и темы</strong></div>
-          <span class="count">11</span>
+          <span class="count">13</span>
         </div>
         <p class="exit">владелец подключает POS, кухня видит заказы, тема публикуется и откатывается</p>
         
@@ -475,6 +484,24 @@
           <div class="deps"><span class="label">зависит:</span> <span class="dep">D-03</span></div>
           <details><summary>приёмка · 3</summary><ul><li>/kitchen открывается и показывает заказы (сейчас 404 при существующем компоненте)</li><li>SSE обновляет доску без перезагрузки</li><li>принять/отклонить меняет статус заказа</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/admin/app/kitchen/**</code><code>web/admin/kitchen/**</code></div></details>
+        </article>
+        <article class="card" data-id="TV-01" data-done="1" data-search="tv-01 экран готовности для телевизора страница /screen показывает «готовится» и «готово» крупным шрифтом обновляется сама раз в 3 секунды без перезагрузки при потере сети показывает статус, а не пустой экран">
+          <header><span class="id">TV-01</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>Экран готовности для телевизора</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="dep">NAME-01</span></div>
+          <details><summary>приёмка · 3</summary><ul><li>страница /screen показывает «Готовится» и «Готово» крупным шрифтом</li><li>обновляется сама раз в 3 секунды без перезагрузки</li><li>при потере сети показывает статус, а не пустой экран</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>web/admin/app/screen/**</code></div></details>
+        </article>
+        <article class="card" data-id="TAB-01" data-done="0" data-search="tab-01 планшет официанта: заказ у стола вход по pin сотрудника с ролью waiter выбор стола, меню с поиском, добавление позиций заказ уходит на кухню и в pos как обычный при потере сети заказ не теряется, уходит после восстановления кнопки не меньше 48 px, работает на 10&quot; планшете">
+          <header><span class="id">TAB-01</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>Планшет официанта: заказ у стола</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="dep">UI-02</span><span class="dep">TV-01</span></div>
+          <details><summary>приёмка · 5</summary><ul><li>вход по PIN сотрудника с ролью waiter</li><li>выбор стола, меню с поиском, добавление позиций</li><li>заказ уходит на кухню и в POS как обычный</li><li>при потере сети заказ не теряется, уходит после восстановления</li><li>кнопки не меньше 48 px, работает на 10&quot; планшете</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>web/admin/app/tablet/**</code><code>web/admin/tablet/**</code><code>backend/app/tenancy/**</code></div></details>
         </article>
       </section>
       <section class="col" data-milestone="M4">

@@ -7,6 +7,7 @@ export type CheckoutLineInput = {
 export type CheckoutInput = {
   venueId: string;
   tableLabel?: string;
+  customerName?: string;
   lines: CheckoutLineInput[];
 };
 
@@ -20,6 +21,7 @@ export type CreateOrderPayload = {
   client_order_id: string;
   venue_id: string;
   table_label?: string;
+  customer_name?: string;
   cart: {
     lines: OrderPayloadLine[];
   };
@@ -43,6 +45,7 @@ export type OrderView = {
   currency: string;
   pos_order_id?: string | null;
   table_label?: string | null;
+  customer_name?: string | null;
   created_at: string;
   lines?: OrderLine[];
 };
@@ -74,11 +77,16 @@ export function buildOrderPayload(
   if (!clientOrderId.trim()) throw new Error("client_order_id не может быть пустым");
   if (!input.venueId.trim()) throw new Error("venue_id не может быть пустым");
   if (input.lines.length === 0) throw new Error("корзина пуста");
+  const customerName = input.customerName?.trim();
+  if (customerName !== undefined && customerName.length > 0 && customerName.length < 2) {
+    throw new Error("имя короче двух символов");
+  }
 
   return {
     client_order_id: clientOrderId,
     venue_id: input.venueId,
     ...(input.tableLabel ? { table_label: input.tableLabel } : {}),
+    ...(customerName ? { customer_name: customerName } : {}),
     cart: {
       lines: input.lines.map((line) => {
         if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 99) {
