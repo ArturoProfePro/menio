@@ -41,6 +41,7 @@ class OrderHistoryRow(BaseModel):
     total: Decimal
     currency: str
     table_label: str | None
+    customer_name: str | None = None
     created_at: datetime
     items_count: int
 
@@ -67,7 +68,8 @@ class OrderHistoryService:
                         text(
                             """
                             select o.id, o.client_order_id, o.status, o.total, o.currency,
-                                   o.table_label, o.created_at, count(oi.id) as items_count
+                                   o.table_label, o.customer_name, o.created_at,
+                                   count(oi.id) as items_count
                             from orders o
                             left join order_item oi on oi.order_id = o.id
                             where o.created_at >= cast(:date_from as timestamptz)

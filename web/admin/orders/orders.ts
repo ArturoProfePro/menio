@@ -5,6 +5,7 @@ export type OrderRow = {
   total: string;
   currency: string;
   tableLabel?: string | null;
+  customerName?: string | null;
   createdAt: string;
   itemsCount: number;
 };

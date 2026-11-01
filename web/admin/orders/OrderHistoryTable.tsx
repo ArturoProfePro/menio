@@ -134,6 +134,7 @@ export function OrderHistoryTable({
                   <th>Заказ</th>
                   <th>Дата</th>
                   <th>Стол</th>
+                  <th>Гость</th>
                   <th>Статус</th>
                   <th>Сумма</th>
                   <th>Позиций</th>
@@ -149,6 +150,7 @@ export function OrderHistoryTable({
                     </td>
                     <td data-label="Дата">{formatDateTime(row.createdAt)}</td>
                     <td data-label="Стол">{row.tableLabel ?? "—"}</td>
+                    <td data-label="Гость">{row.customerName ?? "—"}</td>
                     <td data-label="Статус">
                       <StatusBadge status={row.status} />
                     </td>

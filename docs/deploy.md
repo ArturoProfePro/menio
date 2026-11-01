@@ -1,104 +1,90 @@
-# Прод-деплой menio
+# Прод: доступ и деплой
 
-Демо-контур: гость и кабинет на Vercel, backend и Redis на VPS, Postgres в Neon,
-бэкапы в Cloudflare R2. Реальные POS и платежи не подключены: backend работает с
-`mock-pos` в режиме `MENIO_ENV=staging`.
+Единая точка правды: как попасть на сервер и что там делать. Если чего-то не
+хватает — допиши сюда, а не спрашивай в чате заново.
 
-## Адреса
+## Доступ
 
-| Что | URL |
+| Что | Значение |
 |---|---|
-| Гость | https://menio-guest-beta.vercel.app/aurum |
-| QR стола 7 | https://menio-guest-beta.vercel.app/v/aurum/7 |
-| Кабинет | https://menio-admin.vercel.app/login |
-| Backend health | http://91.208.206.210:8000/healthz |
+| Алиас SSH | `menio-prod` (описан в `~/.ssh/config` на рабочей машине) |
+| Пользователь | `deploy` (не `root`) |
+| Ключ | `~/.ssh/menio_prod` (права `600`) |
+| Пароль | не используется, только ключ |
+| Домен | `menio.kz`, гости — `*.menio.kz`, кабинет — `app.menio.kz` |
 
-Демо-вход: тенант `aurum`, `owner@aurum.test` / `demo`.
-
-## Как устроено
-
-- **Vercel → backend без своего домена.** Браузер ходит на `/api/backend/*`
-  (same-origin), а route handler на Vercel проксирует запрос на
-  `MENIO_API_URL=http://91.208.206.210:8000`.
-- **Guest и Admin — отдельные Vercel-проекты.** У каждого свой proxy route и
-  свой `NEXT_PUBLIC_MENIO_API_URL=/api/backend`.
-- **Guest самодостаточен для Vercel.** Общие токены скопированы в
-  `web/guest/packages/ui/tokens`, потому что Vercel собирает только
-  `web/guest`, а не весь `web/`.
-- **Backend** — `infra/docker-compose.prod.yml`: `api`, `redis`, `mock-pos`.
-  Neon подключается по pooled asyncpg URL, Redis живёт на VPS.
-- **Секреты** — только в `infra/.env.prod` на VPS (и локальной копии, которая
-  не коммитится). В репозитории их нет.
-
-## Переменные
-
-Vercel (Production):
-
-```text
-MENIO_API_URL=http://91.208.206.210:8000
-NEXT_PUBLIC_MENIO_API_URL=/api/backend
-```
-
-`infra/.env.prod` (имена, значения не коммитить):
-
-```text
-MENIO_DATABASE_URL=postgresql+asyncpg://...@...neon.tech/neondb?ssl=require
-MENIO_SECRET_KEY=<fernet key>
-MENIO_TENANT_TOKEN_SECRET=<random secret>
-MENIO_S3_ENDPOINT=https://<account>.r2.cloudflarestorage.com
-R2_ACCESS_KEY_ID=<r2 access key>
-R2_SECRET_ACCESS_KEY=<r2 secret key>
-R2_BUCKET=menio-backups
-R2_MEDIA_BUCKET=menio-media
-```
-
-## Обновить backend
+Проверка, что доступ живой:
 
 ```bash
-rsync -az -e "ssh -i ~/.ssh/menio_deploy -o IdentitiesOnly=yes" \
-  --exclude '.git' --exclude '.venv' --exclude 'node_modules' \
-  --exclude '.next' --exclude '.vercel' --exclude '.playwright-mcp' \
-  --exclude 'infra/.env.prod' \
-  ./ user1@91.208.206.210:~/menio/
-
-scp -i ~/.ssh/menio_deploy infra/.env.prod \
-  user1@91.208.206.210:~/menio/infra/.env.prod
-
-ssh -i ~/.ssh/menio_deploy user1@91.208.206.210 \
-  'cd ~/menio && docker compose -f infra/docker-compose.prod.yml up -d --build'
+ssh menio-prod 'hostname && uptime'
 ```
 
-Миграции (когда появились новые):
+Если алиаса нет — его надо один раз создать локально (см. «Настройка машины»).
+
+## Где что лежит на сервере
+
+| Путь | Что |
+|---|---|
+| `/opt/menio` | репозиторий и `docker-compose.prod.yml` |
+| `/etc/menio/menio.env` | секреты и настройки (не в git, права `600`) |
+| `/var/backups/menio` | ночные дампы Postgres (bind-mount в контейнер `backup`) |
+| `/var/log/menio` | логи приложения, если не смотрим через compose |
+
+## Деплой
 
 ```bash
-ssh -i ~/.ssh/menio_deploy user1@91.208.206.210 \
-  'cd ~/menio && docker compose -f infra/docker-compose.prod.yml --profile tools run --rm migrate'
+ssh menio-prod
+cd /opt/menio
+git fetch --all && git checkout <тег-или-коммит>
+docker compose --env-file /etc/menio/menio.env -f infra/docker-compose.prod.yml up -d --build
+docker compose --env-file /etc/menio/menio.env -f infra/docker-compose.prod.yml ps
+curl -fsS localhost:8000/healthz && curl -fsS localhost:8000/readyz
 ```
 
-## Бэкап
-
-`backup` — отдельный контейнер: `pg_dump` идёт на direct endpoint Neon (не через
-pooler), gzip уходит в `s3://menio-backups/<UTC timestamp>.dump.gz` (R2).
-
-Ручной запуск:
+Откат — на предыдущий образ/тег, без пересборки:
 
 ```bash
-ssh -i ~/.ssh/menio_deploy user1@91.208.206.210 \
-  'cd ~/menio && docker compose -f infra/docker-compose.prod.yml --profile tools run --rm backup'
+docker compose --env-file /etc/menio/menio.env -f infra/docker-compose.prod.yml up -d --no-build
 ```
 
-Cron на VPS (уже стоит): каждый день в 03:30 UTC.
+## Проверка после деплоя (обязательно)
 
-```cron
-30 3 * * * cd /home/user1/menio && /usr/bin/docker compose -f infra/docker-compose.prod.yml --profile tools run --rm backup >> /home/user1/menio-backup.log 2>&1
+1. `GET /healthz` → 200, `GET /readyz` → 200 (`db` и `redis` в `ok`).
+2. Гостевое меню открывается, цены и фото на месте.
+3. Логин в кабинет → 200.
+4. В логах нет `500` за последние 5 минут.
+
+Если хоть один пункт красный — откат, потом разбор.
+
+## Жёсткие ограничения
+
+- **Окно деплоя: 03:00–09:00 по `Asia/Almaty`.** В часы работы заведения —
+  только по прямому указанию владельца.
+- **Перед миграциями — бэкап.** `pg_dump` в `/var/backups/menio`, проверить размер.
+- **Секреты не копируются в репозиторий и в чат.** Читаются на сервере из
+  `/etc/menio/menio.env`.
+- **Запрещено:** `docker compose down -v`, `DROP DATABASE/TABLE`, удаление
+  бэкапов, ручная правка `.env` без записи в этом файле, работа от `root`.
+
+## Настройка машины (один раз)
+
+`~/.ssh/config`:
+
+```sshconfig
+Host menio-prod
+    HostName <IP-ИЛИ-ДОМЕН>
+    User deploy
+    IdentityFile ~/.ssh/menio_prod
+    IdentitiesOnly yes
+    ServerAliveInterval 30
 ```
 
-Lifecycle `menio-backups`: удалять объекты через 30 дней.
+Ключ: `ssh-keygen -t ed25519 -C "menio deploy" -f ~/.ssh/menio_prod`,
+публичную часть добавить в `~deploy/.ssh/authorized_keys` на сервере.
 
-## Ограничения демо
+## Что видит другой чат
 
-- Backend слушает `:8000` напрямую; для пилота закрыть firewall-ом или
-  поставить TLS reverse proxy.
-- `MENIO_ENV=staging`, `MENIO_POS_PROVIDER=poster`, `MENIO_POS_BASE_URL` указывает
-  на `mock-pos`. Для продакшена нужен реальный адаптер и ключи клиента.
-- Платежи и фискализация не включены.
+Ничего передавать не нужно: агент читает этот файл и `~/.ssh/config`. Доступ
+привязан к машине и пользователю, а не к чату — поэтому ключ должен быть
+ограничен: отдельный пользователь `deploy`, отдельный ключ, только для этого
+сервера.

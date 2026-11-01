@@ -1078,3 +1078,93 @@ tasks:
     scope:
       files: ["backend/app/core/config.py", "backend/app/main.py", "backend/app/fiscal/**", "backend/app/notifications/**"]
     out_of_scope: ["формат логов"]
+
+  # ---------- По итогам стресс-теста 01.11.2026 ----------
+  - id: PERF-01
+    title: "Кэш slug→tenant и меню (TTL 60/15 с)"
+    milestone: M5
+    depends_on: []
+    status: done
+    acceptance:
+      - "повторный показ меню не делает запросов к БД"
+      - "изменение цены в POS видно гостю не позже 60 с"
+      - "кэш инвалидируется при синке меню"
+    scope:
+      files: ["backend/app/menu/**", "backend/app/api/public.py"]
+    out_of_scope: ["кэш админки"]
+
+  - id: PERF-02
+    title: "Один checkout на запрос меню"
+    milestone: M5
+    depends_on: []
+    acceptance:
+      - "точка и меню читаются в одной транзакции"
+      - "roundtrip'ов на запрос меню не больше трёх"
+    scope:
+      files: ["backend/app/menu/catalog.py", "backend/app/menu/repository.py"]
+    out_of_scope: ["изменение API"]
+
+  - id: PERF-03
+    title: "Воркеры и PgBouncer в проде"
+    milestone: M5
+    depends_on: []
+    acceptance:
+      - "uvicorn workers = 2 × cores в prod-compose"
+      - "PgBouncer в transaction mode, statement_cache_size=0"
+      - "нагрузочный прогон 100 rps без 5xx"
+    scope:
+      files: ["infra/**", "backend/app/main.py"]
+    out_of_scope: ["k8s"]
+
+  - id: PERF-04
+    title: "Нагрузочный тест в CI на 100 rps"
+    milestone: M5
+    depends_on: [PERF-01]
+    acceptance:
+      - "loadtest/stress.py гоняется в CI на 100 rps"
+      - "падение rps или рост p95 ломает сборку"
+    scope:
+      files: ["loadtest/**", ".github/workflows/**"]
+    out_of_scope: ["прод-нагрузка"]
+
+  # ---------- Зал: имя гостя, табло, официант ----------
+  - id: NAME-01
+    title: "Имя гостя при заказе (как в Додо)"
+    milestone: M2
+    depends_on: []
+    status: done
+    acceptance:
+      - "в чек-ауте есть поле «Как вас зовут?», необязательное"
+      - "имя сохраняется в orders.customer_name и возвращается в API"
+      - "имя уходит в POS и видно в истории кабинета"
+      - "имя из одного символа отклоняется"
+    scope:
+      files: ["backend/app/ordering/**", "backend/migrations/**", "web/guest/checkout/**"]
+    out_of_scope: ["телефон гостя"]
+
+  - id: TV-01
+    title: "Экран готовности для телевизора"
+    milestone: M3
+    depends_on: [NAME-01]
+    status: done
+    acceptance:
+      - "страница /screen показывает «Готовится» и «Готово» крупным шрифтом"
+      - "обновляется сама раз в 3 секунды без перезагрузки"
+      - "при потере сети показывает статус, а не пустой экран"
+    scope:
+      files: ["web/admin/app/screen/**"]
+    out_of_scope: ["пароль устройства (pairing)"]
+
+  - id: TAB-01
+    title: "Планшет официанта: заказ у стола"
+    milestone: M3
+    depends_on: [UI-02, TV-01]
+    acceptance:
+      - "вход по PIN сотрудника с ролью waiter"
+      - "выбор стола, меню с поиском, добавление позиций"
+      - "заказ уходит на кухню и в POS как обычный"
+      - "при потере сети заказ не теряется, уходит после восстановления"
+      - "кнопки не меньше 48 px, работает на 10\" планшете"
+    scope:
+      files: ["web/admin/app/tablet/**", "web/admin/tablet/**", "backend/app/tenancy/**"]
+    out_of_scope: ["схема зала с занятостью столов"]

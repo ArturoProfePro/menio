@@ -138,6 +138,7 @@ class PosOrderLine(_Frozen):
 class PosOrder(_Frozen):
     client_order_id: str = Field(min_length=1, max_length=64)
     table_label: str | None = Field(default=None, max_length=32)
+    customer_name: str | None = Field(default=None, max_length=40)
     items: tuple[PosOrderLine, ...]
     total: Decimal = Field(ge=0)
     currency: str = Field(pattern=CURRENCY_PATTERN)

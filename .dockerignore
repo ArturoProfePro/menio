@@ -1,0 +1,24 @@
+# Контекст сборки: только то, что нужно образам.
+.git
+.gitignore
+.env
+.env.*
+!.env.prod.example
+
+**/node_modules
+**/.next
+**/__pycache__
+**/*.pyc
+backend/.venv
+backend/.pytest_cache
+backend/.mypy_cache
+backend/.ruff_cache
+web/tsconfig.tsbuildinfo
+
+plan
+research
+docs
+loadtest
+e2e
+*.md
+!README.md

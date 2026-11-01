@@ -35,6 +35,22 @@ function apiReturning(status: string): OrderApi {
 }
 
 describe("buildOrderPayload", () => {
+  it("передаёт имя гостя и обрезает пробелы", () => {
+    const payload = buildOrderPayload({ ...input, customerName: "  Алия  " }, "client-1");
+
+    expect(payload.customer_name).toBe("Алия");
+  });
+
+  it("без имени не добавляет поле", () => {
+    const payload = buildOrderPayload({ ...input, customerName: "   " }, "client-1");
+
+    expect(payload.customer_name).toBeUndefined();
+  });
+
+  it("отклоняет имя из одного символа", () => {
+    expect(() => buildOrderPayload({ ...input, customerName: "А" }, "c")).toThrow(/имя/);
+  });
+
   it("не отправляет цену клиента, только позиции и модификаторы", () => {
     const payload = buildOrderPayload(input, "client-1");
 

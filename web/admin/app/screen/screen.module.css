@@ -1,0 +1,130 @@
+/* Экран готовности для телевизора: читается с 3–4 метров. */
+
+.board {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  padding: 2.5vh 3vw;
+  background: #0b0a09;
+  color: #f6f1e7;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 2vh;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vh, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.clock {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.5rem, 3vh, 2.5rem);
+  color: #8b8175;
+}
+
+.offline {
+  margin: 0 0 1vh;
+  color: #d9822b;
+  font-size: clamp(1rem, 2vh, 1.5rem);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2vw;
+  flex: 1;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.columnTitle {
+  margin: 0 0 1.5vh;
+  font-size: clamp(1.25rem, 2.4vh, 2rem);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8b8175;
+}
+
+.readyColumn .columnTitle {
+  color: #9fd08a;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2vh;
+  overflow: hidden;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.5vw;
+  padding: 1.6vh 1.6vw;
+  border-radius: 16px;
+  background: #171512;
+  border: 1px solid #2a251f;
+}
+
+.ready {
+  background: #16210f;
+  border-color: #2f4a22;
+}
+
+.table {
+  font-size: clamp(2rem, 5vh, 4rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #c8a96a;
+  min-width: 2ch;
+}
+
+.ready .table {
+  color: #9fd08a;
+}
+
+.name {
+  font-size: clamp(1.5rem, 3.5vh, 2.75rem);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  font-size: clamp(1rem, 2vh, 1.5rem);
+  color: #8b8175;
+}
+
+.empty {
+  margin: 2vh 0 0;
+  font-size: clamp(1.25rem, 2.5vh, 2rem);
+  color: #4a4237;
+}
+
+.gate {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 2rem;
+  background: #0b0a09;
+  color: #8b8175;
+  font-size: 1.5rem;
+  text-align: center;
+}

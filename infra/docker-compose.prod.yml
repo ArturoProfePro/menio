@@ -1,89 +1,138 @@
-name: menio-prod
+name: menio
+
+# Прод-стек: наружу только Caddy (80/443). Всё остальное — во внутренней сети.
+# Секреты и настройки — в файле, путь к нему задаёт MENIO_ENV_FILE.
+
+x-logging: &logging
+  logging:
+    driver: json-file
+    options:
+      max-size: "20m"
+      max-file: "5"
 
 services:
-  api:
-    build:
-      context: ../backend
+  db:
+    image: postgres:16-alpine
     restart: unless-stopped
-    env_file:
-      - .env.prod
     environment:
-      MENIO_ENV: staging
-      MENIO_REDIS_URL: redis://redis:6379/0
-      MENIO_POS_PROVIDER: poster
-      MENIO_POS_BASE_URL: http://mock-pos:8080
-      MENIO_CORS_ORIGINS: https://menio-guest-beta.vercel.app,https://menio-admin.vercel.app
-    ports:
-      - "8000:8000"
-    depends_on:
-      redis:
-        condition: service_healthy
-      mock-pos:
-        condition: service_healthy
+      POSTGRES_USER: ${POSTGRES_USER:-menio}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      POSTGRES_DB: ${POSTGRES_DB:-menio}
     volumes:
-      - ../tenants:/app/tenants:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-menio} -d ${POSTGRES_DB:-menio}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    <<: *logging
 
   redis:
     image: redis:7-alpine
     restart: unless-stopped
-    command: ["redis-server", "--appendonly", "yes"]
+    # AOF: очередь повтора заказов не должна исчезать при рестарте.
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"]
     volumes:
       - redisdata:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
-      interval: 3s
+      interval: 10s
       timeout: 3s
-      retries: 20
+      retries: 10
+    <<: *logging
 
-  mock-pos:
+  api:
     build:
-      context: ../mocks
+      context: ..
+      dockerfile: backend/Dockerfile
     restart: unless-stopped
-    healthcheck:
-      test:
-        [
-          "CMD",
-          "python",
-          "-c",
-          "import urllib.request; urllib.request.urlopen('http://localhost:8080/healthz')",
-        ]
-      interval: 3s
-      timeout: 3s
-      retries: 20
-
-  migrate:
-    build:
-      context: ../backend
-    profiles: ["tools"]
     env_file:
-      - .env.prod
-    command: ["alembic", "upgrade", "head"]
+      - ${MENIO_ENV_FILE:-../.env.prod}
+    environment:
+      MENIO_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-menio}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-menio}
+      MENIO_REDIS_URL: redis://redis:6379/0
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    expose:
+      - "8000"
+    <<: *logging
+
+  guest:
+    build:
+      context: ..
+      dockerfile: web/Dockerfile
+      target: guest
+    restart: unless-stopped
+    environment:
+      MENIO_API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    expose:
+      - "3000"
+    <<: *logging
+
+  admin:
+    build:
+      context: ..
+      dockerfile: web/Dockerfile
+      target: admin
+    restart: unless-stopped
+    environment:
+      MENIO_API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    expose:
+      - "3000"
+    <<: *logging
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    depends_on:
+      - guest
+      - admin
+      - api
+    <<: *logging
 
   backup:
-    build:
-      context: ./backup
-    profiles: ["tools"]
-    env_file:
-      - .env.prod
-
-  seed:
-    build:
-      context: ../backend
-    profiles: ["tools"]
-    env_file:
-      - .env.prod
+    image: postgres:16-alpine
+    restart: unless-stopped
     environment:
-      MENIO_ENV: staging
-    command:
-      [
-        "python",
-        "-m",
-        "app.scripts.seed_tenant",
-        "--file",
-        "/app/tenants/aurum/tenant.json",
-      ]
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER:-menio}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB:-menio}
     volumes:
-      - ../tenants:/app/tenants:ro
+      - /var/backups/menio:/backups
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          stamp=$$(date +%Y%m%d-%H%M)
+          pg_dump -Fc -f "/backups/menio-$$stamp.dump" && echo "backup ok $$stamp"
+          find /backups -name 'menio-*.dump' -mtime +30 -delete
+          sleep 86400
+        done
+    depends_on:
+      db:
+        condition: service_healthy
+    <<: *logging
 
 volumes:
+  pgdata:
   redisdata:
+  caddydata:
+  caddyconfig:

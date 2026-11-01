@@ -84,6 +84,7 @@ class PosDelivery:
         pos_order = PosOrder(
             client_order_id=request.client_order_id,
             table_label=request.table_label,
+            customer_name=request.customer_name,
             items=tuple(
                 PosOrderLine(
                     pos_id=line.pos_id,
@@ -158,6 +159,7 @@ class PosDelivery:
         pos_order = PosOrder(
             client_order_id=str(order["client_order_id"]),
             table_label=order["table_label"],
+            customer_name=order["customer_name"],
             items=tuple(
                 PosOrderLine(
                     pos_id=str(row["pos_id"]),

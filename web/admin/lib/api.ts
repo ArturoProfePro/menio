@@ -109,6 +109,7 @@ type ApiOrderRow = {
   total: string;
   currency: string;
   table_label: string | null;
+  customer_name: string | null;
   created_at: string;
   items_count: number;
 };
@@ -134,6 +135,7 @@ export async function listOrdersApi(
     total: row.total,
     currency: row.currency,
     tableLabel: row.table_label,
+    customerName: row.customer_name,
     createdAt: row.created_at,
     itemsCount: row.items_count,
   }));

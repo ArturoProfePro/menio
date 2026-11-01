@@ -59,6 +59,7 @@ class PosterAdapter(PosPort):
         payload = {
             "client_order_id": order.client_order_id,
             "table": order.table_label,
+            "customer_name": order.customer_name,
             "total": str(order.total),
             "currency": order.currency,
             "items": [

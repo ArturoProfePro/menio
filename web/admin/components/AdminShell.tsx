@@ -19,6 +19,7 @@ import {
   IconPalette,
   IconPlug,
   IconReceipt,
+  IconScreen,
 } from "./AdminIcons";
 
 const NAV = [
@@ -27,6 +28,7 @@ const NAV = [
     items: [
       { href: "/venues", label: "Обзор", icon: IconGrid },
       { href: "/orders", label: "Заказы", icon: IconReceipt },
+      { href: "/screen", label: "Экран готовности", icon: IconScreen },
       { href: "/menu", label: "Меню", icon: IconMenu },
       { href: "/analytics", label: "Аналитика", icon: IconChart },
     ],
@@ -51,14 +53,15 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const session = useSession();
   const [open, setOpen] = useState(false);
+  const bare = pathname.startsWith("/login") || pathname.startsWith("/screen");
 
   useEffect(() => {
-    if (pathname.startsWith("/login") || session !== null) return;
+    if (bare || session !== null) return;
     const timer = window.setTimeout(() => router.replace("/login"), 900);
     return () => window.clearTimeout(timer);
-  }, [pathname, router, session]);
+  }, [bare, router, session]);
 
-  if (pathname.startsWith("/login")) return <>{children}</>;
+  if (bare) return <>{children}</>;
 
   const tenant = prettyTenant(session?.tenantSlug);
   const current = ALL_ITEMS.find((item) => isActive(pathname, item.href));

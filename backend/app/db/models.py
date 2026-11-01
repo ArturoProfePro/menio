@@ -168,6 +168,7 @@ class Order(Base):
     currency: Mapped[str] = mapped_column(String(3), server_default="KZT", nullable=False)
     pos_order_id: Mapped[str | None] = mapped_column(String(64))
     table_label: Mapped[str | None] = mapped_column(String(32))
+    customer_name: Mapped[str | None] = mapped_column(String(40))
     created_at: Mapped[datetime] = created_at()
     updated_at: Mapped[datetime] = updated_at()
 
