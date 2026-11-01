@@ -1,0 +1,17 @@
+# Локальный прогон прод-образа без TLS и Caddy.
+#   docker compose -f infra/docker-compose.prod.yml -f infra/docker-compose.local.yml up -d --build
+# API: http://localhost:18000, гость: :13001, кабинет: :13002
+services:
+  api:
+    ports:
+      - "18000:8000"
+  guest:
+    ports:
+      - "13001:3000"
+  admin:
+    ports:
+      - "13002:3000"
+  caddy:
+    profiles: ["edge"]
+  backup:
+    profiles: ["backup"]
