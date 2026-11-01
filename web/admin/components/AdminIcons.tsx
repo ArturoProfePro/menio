@@ -56,6 +56,16 @@ export function IconChart(props: IconProps) {
   );
 }
 
+export function IconWaiter(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="7.5" r="3.2" />
+      <path d="M5 21c0-4.2 3-6.5 7-6.5s7 2.3 7 6.5" />
+      <path d="M4 14h6" />
+    </Icon>
+  );
+}
+
 export function IconScreen(props: IconProps) {
   return (
     <Icon {...props}>

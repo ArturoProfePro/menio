@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { submitCheckout } from "./checkout";
 import { CLIENT_ORDER_KEY } from "./idempotency";
-import { buildOrderPayload, type CheckoutInput, type CreateOrderPayload, type OrderApi, type OrderView } from "./order";
+import { buildOrderPayload, orderNumber, validateCustomerName, type CheckoutInput, type CreateOrderPayload, type OrderApi, type OrderView } from "./order";
 import { MemoryStorage } from "./testStorage";
 
 const input: CheckoutInput = {
@@ -68,6 +68,21 @@ describe("buildOrderPayload", () => {
     expect(() =>
       buildOrderPayload({ ...input, lines: [{ posId: "p-1", quantity: 0 }] }, "c"),
     ).toThrow(/количество/);
+  });
+});
+
+describe("validateCustomerName", () => {
+  it("требует имя для кухни и ТВ-экрана", () => {
+    expect(validateCustomerName("")).toMatch(/имя/);
+    expect(validateCustomerName(" А ")).toMatch(/имя/);
+    expect(validateCustomerName("Алия")).toBeNull();
+  });
+});
+
+describe("orderNumber", () => {
+  it("сокращает UUID, но не трогает короткий id", () => {
+    expect(orderNumber("88d96775-1d03-4ac4-91a5-cdf1f59583af")).toBe("88D967");
+    expect(orderNumber("order-42")).toBe("order-42");
   });
 });
 

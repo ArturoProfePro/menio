@@ -20,6 +20,7 @@ import {
   IconPlug,
   IconReceipt,
   IconScreen,
+  IconWaiter,
 } from "./AdminIcons";
 
 const NAV = [
@@ -28,6 +29,7 @@ const NAV = [
     items: [
       { href: "/venues", label: "Обзор", icon: IconGrid },
       { href: "/orders", label: "Заказы", icon: IconReceipt },
+      { href: "/waiter", label: "Официант", icon: IconWaiter },
       { href: "/screen", label: "Экран готовности", icon: IconScreen },
       { href: "/menu", label: "Меню", icon: IconMenu },
       { href: "/analytics", label: "Аналитика", icon: IconChart },
@@ -53,7 +55,10 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const session = useSession();
   const [open, setOpen] = useState(false);
-  const bare = pathname.startsWith("/login") || pathname.startsWith("/screen");
+  const bare =
+    pathname.startsWith("/login") ||
+    pathname.startsWith("/screen") ||
+    pathname.startsWith("/waiter");
 
   useEffect(() => {
     if (bare || session !== null) return;

@@ -20,3 +20,8 @@ export function currentMonthRange(now = new Date()): DateRange {
     dateTo: `${year}-${pad(month + 1)}-${pad(lastDay)}`,
   };
 }
+
+export function todayRange(now = new Date()): DateRange {
+  const day = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  return { dateFrom: day, dateTo: day };
+}

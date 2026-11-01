@@ -6,7 +6,7 @@ export {
 } from "./idempotency";
 export type { KeyValueStorage } from "./idempotency";
 export { OrderStatusCard } from "./OrderStatusCard";
-export { buildOrderPayload, orderStatusLabel } from "./order";
+export { buildOrderPayload, orderNumber, orderStatusLabel, validateCustomerName } from "./order";
 export type {
   CheckoutInput,
   CheckoutLineInput,

@@ -50,7 +50,7 @@
 </style></head><body>
 <header class="top">
   <h1>menio · бэклог MVP</h1>
-  <p>menio · 72 задач · сгенерировано из plan/backlog.yaml</p>
+  <p>menio · 74 задач · сгенерировано из plan/backlog.yaml</p>
 </header>
 <div class="toolbar">
   <input id="q" placeholder="поиск по ID, названию, приёмке…" autocomplete="off">
@@ -378,20 +378,20 @@
           <details><summary>приёмка · 4</summary><ul><li>/v/aurum/7 открывается в теме aurum, а не в дефолтной синей</li><li>checkout и order с ?tenant=aurum получают ту же тему</li><li>категории на мобильном не обрезаются</li><li>web-check зелёный</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/guest/middleware.ts</code><code>web/guest/lib/tenantSlug.ts</code><code>web/guest/lib/tenantSlug.test.ts</code><code>web/guest/components/GuestMenuInteractive.tsx</code><code>web/guest/components/GuestMenuInteractive.module.css</code><code>web/guest/app/order/order.module.css</code></div></details>
         </article>
-        <article class="card" data-id="NAME-01" data-done="1" data-search="name-01 имя гостя при заказе (как в додо) в чек-ауте есть поле «как вас зовут?», необязательное имя сохраняется в orders.customer_name и возвращается в api имя уходит в pos и видно в истории кабинета имя из одного символа отклоняется">
+        <article class="card" data-id="NAME-01" data-done="1" data-search="name-01 имя гостя при заказе (как в додо) в чек-ауте есть обязательное поле «как вас зовут?» имя сохраняется в orders.customer_name и возвращается в api имя уходит в pos и видно в истории кабинета имя из одного символа отклоняется">
           <header><span class="id">NAME-01</span>
             <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
           </header>
           <h3>Имя гостя при заказе (как в Додо)</h3>
           <div class="deps"><span class="label">зависит:</span> <span class="muted">—</span></div>
-          <details><summary>приёмка · 4</summary><ul><li>в чек-ауте есть поле «Как вас зовут?», необязательное</li><li>имя сохраняется в orders.customer_name и возвращается в API</li><li>имя уходит в POS и видно в истории кабинета</li><li>имя из одного символа отклоняется</li></ul></details>
+          <details><summary>приёмка · 4</summary><ul><li>в чек-ауте есть обязательное поле «Как вас зовут?»</li><li>имя сохраняется в orders.customer_name и возвращается в API</li><li>имя уходит в POS и видно в истории кабинета</li><li>имя из одного символа отклоняется</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>backend/app/ordering/**</code><code>backend/migrations/**</code><code>web/guest/checkout/**</code></div></details>
         </article>
       </section>
       <section class="col" data-milestone="M3">
         <div class="col-head">
           <div><span class="badge">M3</span> <strong>Кабинет и темы</strong></div>
-          <span class="count">13</span>
+          <span class="count">15</span>
         </div>
         <p class="exit">владелец подключает POS, кухня видит заказы, тема публикуется и откатывается</p>
         
@@ -502,6 +502,24 @@
           <div class="deps"><span class="label">зависит:</span> <span class="dep">NAME-01</span></div>
           <details><summary>приёмка · 3</summary><ul><li>страница /screen показывает «Готовится» и «Готово» крупным шрифтом</li><li>обновляется сама раз в 3 секунды без перезагрузки</li><li>при потере сети показывает статус, а не пустой экран</li></ul></details>
           <details><summary>файлы</summary><div class="scope"><code>web/admin/app/screen/**</code></div></details>
+        </article>
+        <article class="card" data-id="WAITER-01" data-done="1" data-search="waiter-01 приложение официанта: очередь заказов и выдача маршрут /waiter открывается на телефоне и не показывает админский sidebar заказы делятся на «в работе», «к выдаче», «выдано»; видны стол, имя и сумма официант переводит заказ в ready/completed, тв-экран видит изменение состав заказа раскрывается без перезагрузки страницы">
+          <header><span class="id">WAITER-01</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>Приложение официанта: очередь заказов и выдача</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="dep">NAME-01</span><span class="dep">TV-01</span></div>
+          <details><summary>приёмка · 4</summary><ul><li>маршрут /waiter открывается на телефоне и не показывает админский sidebar</li><li>заказы делятся на «В работе», «К выдаче», «Выдано»; видны стол, имя и сумма</li><li>официант переводит заказ в ready/completed, ТВ-экран видит изменение</li><li>состав заказа раскрывается без перезагрузки страницы</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>web/admin/app/waiter/**</code><code>web/admin/waiter/**</code><code>web/admin/lib/api.ts</code><code>web/admin/components/AdminShell.tsx</code><code>web/admin/components/AdminIcons.tsx</code><code>backend/app/api/admin.py</code><code>backend/app/ordering/export.py</code><code>docs/service-apps.md</code><code>README.md</code></div></details>
+        </article>
+        <article class="card" data-id="TV-02" data-done="1" data-search="tv-02 тв-экран: имя гостя, ready-статус и fullscreen в карточке видны стол, имя гостя и короткий номер заказа «готово к выдаче» показывает только ready; completed и cancelled скрыты есть обновление раз в 2,5 секунды, индикатор потери связи и fullscreen имя приходит из orders.customer_name, а не только из ui-заглушки">
+          <header><span class="id">TV-02</span>
+            <button class="done" title="отметить выполненной" aria-pressed="false">✓</button>
+          </header>
+          <h3>ТВ-экран: имя гостя, ready-статус и fullscreen</h3>
+          <div class="deps"><span class="label">зависит:</span> <span class="dep">TV-01</span><span class="dep">NAME-01</span></div>
+          <details><summary>приёмка · 4</summary><ul><li>в карточке видны стол, имя гостя и короткий номер заказа</li><li>«Готово к выдаче» показывает только ready; completed и cancelled скрыты</li><li>есть обновление раз в 2,5 секунды, индикатор потери связи и fullscreen</li><li>имя приходит из orders.customer_name, а не только из UI-заглушки</li></ul></details>
+          <details><summary>файлы</summary><div class="scope"><code>web/admin/app/screen/**</code><code>web/admin/screen/**</code><code>web/admin/lib/api.ts</code><code>backend/app/ordering/export.py</code></div></details>
         </article>
         <article class="card" data-id="TAB-01" data-done="0" data-search="tab-01 планшет официанта: заказ у стола вход по pin сотрудника с ролью waiter выбор стола, меню с поиском, добавление позиций заказ уходит на кухню и в pos как обычный при потере сети заказ не теряется, уходит после восстановления кнопки не меньше 48 px, работает на 10&quot; планшете">
           <header><span class="id">TAB-01</span>

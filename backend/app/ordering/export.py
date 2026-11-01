@@ -105,6 +105,7 @@ class OrderHistoryService:
                 total=Decimal(row["total"]),
                 currency=str(row["currency"]),
                 table_label=row["table_label"],
+                customer_name=row["customer_name"],
                 created_at=row["created_at"],
                 items_count=int(row["items_count"]),
             )

@@ -1,7 +1,12 @@
 const STATUS: Record<string, { label: string; tone: string }> = {
-  accepted: { label: "Принят", tone: "success" },
+  created: { label: "Новый", tone: "neutral" },
+  accepted: { label: "Готовится", tone: "success" },
+  cooking: { label: "Готовится", tone: "success" },
+  ready: { label: "Готов к выдаче", tone: "success" },
+  completed: { label: "Выдан", tone: "neutral" },
   cancelled: { label: "Отменён", tone: "danger" },
   pos_unavailable: { label: "POS недоступен", tone: "warn" },
+  pos_error: { label: "Ошибка POS", tone: "danger" },
   pending: { label: "В обработке", tone: "neutral" },
   published: { label: "Опубликована", tone: "success" },
   draft: { label: "Черновик", tone: "neutral" },

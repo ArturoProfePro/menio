@@ -166,6 +166,8 @@ export default function VenuesPage() {
               </div>
             </div>
             <div className="quick-list">
+              <QuickLink href="/waiter" title="Официант" hint="Заказы зала и выдача" />
+              <QuickLink href="/screen" title="ТВ-экран" hint="Готовность заказов" />
               <QuickLink href="/menu" title="Меню" hint="Цены, стоп-лист и видимость" />
               <QuickLink href="/analytics" title="Аналитика" hint="Выручка и топ позиций" />
               <QuickLink href="/onboarding" title="Подключение POS" hint="Ключи и импорт меню" />

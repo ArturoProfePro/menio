@@ -1134,7 +1134,7 @@ tasks:
     depends_on: []
     status: done
     acceptance:
-      - "в чек-ауте есть поле «Как вас зовут?», необязательное"
+      - "в чек-ауте есть обязательное поле «Как вас зовут?»"
       - "имя сохраняется в orders.customer_name и возвращается в API"
       - "имя уходит в POS и видно в истории кабинета"
       - "имя из одного символа отклоняется"
@@ -1154,6 +1154,51 @@ tasks:
     scope:
       files: ["web/admin/app/screen/**"]
     out_of_scope: ["пароль устройства (pairing)"]
+
+  - id: WAITER-01
+    title: "Приложение официанта: очередь заказов и выдача"
+    milestone: M3
+    depends_on: [NAME-01, TV-01]
+    status: done
+    acceptance:
+      - "маршрут /waiter открывается на телефоне и не показывает админский sidebar"
+      - "заказы делятся на «В работе», «К выдаче», «Выдано»; видны стол, имя и сумма"
+      - "официант переводит заказ в ready/completed, ТВ-экран видит изменение"
+      - "состав заказа раскрывается без перезагрузки страницы"
+    scope:
+      files:
+        [
+          "web/admin/app/waiter/**",
+          "web/admin/waiter/**",
+          "web/admin/lib/api.ts",
+          "web/admin/components/AdminShell.tsx",
+          "web/admin/components/AdminIcons.tsx",
+          "backend/app/api/admin.py",
+          "backend/app/ordering/export.py",
+          "docs/service-apps.md",
+          "README.md",
+        ]
+    out_of_scope: ["создание заказа у стола — это TAB-01", "PIN сотрудника"]
+
+  - id: TV-02
+    title: "ТВ-экран: имя гостя, ready-статус и fullscreen"
+    milestone: M3
+    depends_on: [TV-01, NAME-01]
+    status: done
+    acceptance:
+      - "в карточке видны стол, имя гостя и короткий номер заказа"
+      - "«Готово к выдаче» показывает только ready; completed и cancelled скрыты"
+      - "есть обновление раз в 2,5 секунды, индикатор потери связи и fullscreen"
+      - "имя приходит из orders.customer_name, а не только из UI-заглушки"
+    scope:
+      files:
+        [
+          "web/admin/app/screen/**",
+          "web/admin/screen/**",
+          "web/admin/lib/api.ts",
+          "backend/app/ordering/export.py",
+        ]
+    out_of_scope: ["pairing-код телевизора"]
 
   - id: TAB-01
     title: "Планшет официанта: заказ у стола"

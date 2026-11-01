@@ -13,6 +13,7 @@ const order: OrderView = {
   currency: "KZT",
   pos_order_id: "pos-7",
   table_label: "7",
+  customer_name: "Алия",
   created_at: "2026-10-29T10:00:00+00:00",
 };
 
@@ -21,6 +22,7 @@ describe("OrderStatusCard", () => {
     const html = renderToStaticMarkup(createElement(OrderStatusCard, { order }));
 
     expect(html).toContain("Заказ order-42");
+    expect(html).toContain("Алия");
     expect(html).toContain("Заказ принят");
     expect(html).toContain("5800.00 KZT");
     expect(html).toContain("pos-7");

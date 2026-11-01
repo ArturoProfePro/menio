@@ -88,7 +88,10 @@ export function OrderHistoryTable({
                 onChange={(event) => change("status", event.target.value)}
               >
                 <option value="">Все</option>
-                <option value="accepted">Принят</option>
+                <option value="created">Новый</option>
+                <option value="accepted">Готовится</option>
+                <option value="ready">Готов к выдаче</option>
+                <option value="completed">Выдан</option>
                 <option value="cancelled">Отменён</option>
                 <option value="pos_unavailable">POS недоступен</option>
               </select>

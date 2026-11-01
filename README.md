@@ -17,7 +17,7 @@ SaaS для ресторанов: гость сканирует QR, видит �
 
 Демо-вход: тенант `aurum`, `owner@aurum.test` / `demo`. Сейчас подключён `mock-pos`,
 реальных платежей и POS нет. Демо-контур — `docs/deploy-demo.md`, прод-стек и
-доступ к серверу — `docs/deploy.md`.
+доступ к серверу — `docs/deploy.md`, приложения зала — `docs/service-apps.md`.
 
 ## Быстрый старт
 

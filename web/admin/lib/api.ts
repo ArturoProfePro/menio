@@ -272,3 +272,88 @@ export async function previewThemeApi(accessToken: string, version: number): Pro
   );
   return data.token;
 }
+
+export type KitchenStatus = "accepted" | "cancelled" | "ready" | "completed";
+
+export type StaffOrderLine = {
+  name: string;
+  quantity: number;
+  unitPrice: string;
+  lineTotal: string;
+  currency: string;
+};
+
+export type StaffOrderDetail = {
+  id: string;
+  status: string;
+  total: string;
+  currency: string;
+  tableLabel: string | null;
+  customerName: string | null;
+  posOrderId: string | null;
+  createdAt: string;
+  lines: StaffOrderLine[];
+};
+
+type ApiStaffOrder = {
+  id: string;
+  status: string;
+  total: string;
+  currency: string;
+  table_label: string | null;
+  customer_name: string | null;
+  pos_order_id: string | null;
+  created_at: string;
+  lines: {
+    name: string;
+    quantity: number;
+    unit_price: string;
+    line_total: string;
+    currency: string;
+  }[];
+};
+
+export async function getOrderApi(
+  accessToken: string,
+  orderId: string,
+): Promise<StaffOrderDetail> {
+  const row = await request<ApiStaffOrder>(`/api/v1/tenancy/orders/${encodeURIComponent(orderId)}`, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+  return {
+    id: row.id,
+    status: row.status,
+    total: row.total,
+    currency: row.currency,
+    tableLabel: row.table_label,
+    customerName: row.customer_name,
+    posOrderId: row.pos_order_id,
+    createdAt: row.created_at,
+    lines: row.lines.map((line) => ({
+      name: line.name,
+      quantity: line.quantity,
+      unitPrice: line.unit_price,
+      lineTotal: line.line_total,
+      currency: line.currency,
+    })),
+  };
+}
+
+export async function setOrderStatusApi(
+  accessToken: string,
+  orderId: string,
+  status: KitchenStatus,
+): Promise<void> {
+  const response = await fetch(
+    `${BASE}/api/v1/kitchen/orders/${encodeURIComponent(orderId)}`,
+    {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ status }),
+    },
+  );
+  if (!response.ok) throw new AuthError("не удалось обновить статус заказа");
+}

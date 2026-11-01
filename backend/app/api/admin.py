@@ -10,10 +10,13 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field, SecretStr
 
 from app.analytics import AnalyticsFilter, AnalyticsService, AnalyticsSummary
+from app.api.orders import get_order_service
 from app.core.tenancy.settings import get_tenancy_settings
 from app.menu.admin import MenuAdminService, MenuItemNotFound, MenuItemPatch, MenuItemView
 from app.menu.cache import MenuCache
 from app.ordering.export import OrderFilter, OrderHistoryRow, OrderHistoryService
+from app.ordering.schemas import OrderView
+from app.ordering.service import OrderNotFound, OrderService
 from app.pos.factory import build_adapter
 from app.tenancy.dependencies import require_staff
 from app.tenancy.onboarding import (
@@ -103,6 +106,18 @@ async def export_orders(
         media_type="text/csv; charset=utf-8",
         headers={"Content-Disposition": 'attachment; filename="orders.csv"'},
     )
+
+
+@router.get("/orders/{order_id}", response_model=OrderView)
+async def get_order_detail(
+    order_id: uuid.UUID,
+    principal: Annotated[StaffPrincipal, Depends(require_staff)],
+    service: Annotated[OrderService, Depends(get_order_service)],
+) -> OrderView:
+    try:
+        return await service.get(principal.tenant_id, order_id)
+    except OrderNotFound as exc:
+        raise HTTPException(status_code=404, detail="order not found") from exc
 
 
 @router.get("/analytics", response_model=AnalyticsSummary)

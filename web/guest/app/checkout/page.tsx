@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useCart } from "../../cart";
 import { formatMinor } from "../../cart/money";
 import { submitCheckout } from "../../checkout";
+import { validateCustomerName } from "../../checkout/order";
 import type { OrderApi } from "../../checkout/order";
 import { createPublicOrder, getPublicOrder } from "../../lib/api";
 import styles from "./checkout.module.css";
@@ -34,6 +35,12 @@ export default function CheckoutPage() {
       setError("Корзина пуста.");
       return;
     }
+    const nameError = validateCustomerName(customerName);
+    if (nameError) {
+      setError(nameError);
+      return;
+    }
+    const name = customerName.trim();
 
     setPending(true);
     setError(null);
@@ -45,7 +52,7 @@ export default function CheckoutPage() {
       const order = await submitCheckout(api, window.localStorage, {
         venueId,
         tableLabel: table,
-        customerName: customerName.trim() || undefined,
+        customerName: name,
         lines: cart.lines.map((line) => ({
           posId: line.itemId,
           quantity: line.quantity,
@@ -91,8 +98,10 @@ export default function CheckoutPage() {
           onChange={(event) => setCustomerName(event.target.value)}
           placeholder="Алия"
           maxLength={40}
+          minLength={2}
           autoComplete="given-name"
           inputMode="text"
+          required
         />
         <span className={styles.hint}>Имя увидят на кухне и на экране готовности</span>
       </label>

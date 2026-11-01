@@ -41,20 +41,47 @@ async def _seed(engine: AsyncEngine) -> None:
         )
 
         rows = (
-            (ORDER_1, "c-1", "accepted", "100.00", "1", datetime(2026, 10, 5, 12, tzinfo=UTC), 1),
-            (ORDER_2, "c-2", "cancelled", "200.00", "2", datetime(2026, 10, 15, 12, tzinfo=UTC), 2),
-            (ORDER_3, "c-3", "accepted", "300.00", "1", datetime(2026, 11, 2, 12, tzinfo=UTC), 1),
+            (
+                ORDER_1,
+                "c-1",
+                "accepted",
+                "100.00",
+                "1",
+                datetime(2026, 10, 5, 12, tzinfo=UTC),
+                1,
+                "Алия",
+            ),
+            (
+                ORDER_2,
+                "c-2",
+                "cancelled",
+                "200.00",
+                "2",
+                datetime(2026, 10, 15, 12, tzinfo=UTC),
+                2,
+                None,
+            ),
+            (
+                ORDER_3,
+                "c-3",
+                "accepted",
+                "300.00",
+                "1",
+                datetime(2026, 11, 2, 12, tzinfo=UTC),
+                1,
+                None,
+            ),
         )
-        for order_id, client_id, status, total, table, created, items in rows:
+        for order_id, client_id, status, total, table, created, items, customer_name in rows:
             await conn.execute(
                 text(
                     """
                     insert into orders
                       (id, tenant_id, venue_id, client_order_id, status, total,
-                       currency, table_label, created_at, updated_at)
+                       currency, table_label, customer_name, created_at, updated_at)
                     values
                       (:id, :tenant_id, :venue_id, :client_id, :status, :total,
-                       'KZT', :table, :created, :created)
+                       'KZT', :table, :customer_name, :created, :created)
                     """
                 ),
                 {
@@ -65,6 +92,7 @@ async def _seed(engine: AsyncEngine) -> None:
                     "status": status,
                     "total": total,
                     "table": table,
+                    "customer_name": customer_name,
                     "created": created,
                 },
             )
@@ -103,6 +131,7 @@ async def test_filters_by_date_status_and_table(world: tuple[OrderHistoryService
     all_october = await service.list(TENANT_ID, october)
     assert {row.id for row in all_october} == {ORDER_1, ORDER_2}
     assert next(row for row in all_october if row.id == ORDER_2).items_count == 2
+    assert next(row for row in all_october if row.id == ORDER_1).customer_name == "Алия"
 
     accepted = await service.list(TENANT_ID, october.model_copy(update={"status": "accepted"}))
     assert [row.id for row in accepted] == [ORDER_1]

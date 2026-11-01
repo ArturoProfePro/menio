@@ -70,6 +70,16 @@ export function orderStatusLabel(status: string): string {
   return STATUS_LABELS[status] ?? "Статус обновляется";
 }
 
+/** Короткий номер для экрана гостя; короткие тестовые id не трогаем. */
+export function orderNumber(id: string): string {
+  return id.length > 12 ? id.slice(0, 6).toUpperCase() : id;
+}
+
+/** Имя обязательно: по нему кухня и экран готовности называют заказ. */
+export function validateCustomerName(name: string): string | null {
+  return name.trim().length < 2 ? "Напишите имя — его увидят на кухне." : null;
+}
+
 export function buildOrderPayload(
   input: CheckoutInput,
   clientOrderId: string,
