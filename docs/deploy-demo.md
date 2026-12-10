@@ -11,7 +11,7 @@
 | Гость | https://menio-guest-beta.vercel.app/aurum |
 | QR стола 7 | https://menio-guest-beta.vercel.app/v/aurum/7 |
 | Кабинет | https://menio-admin.vercel.app/login |
-| Backend health | http://91.208.206.210:8000/healthz |
+| Backend health | https://api.example.com/healthz |
 
 Демо-вход: тенант `aurum`, `owner@aurum.test` / `demo`.
 
@@ -19,7 +19,7 @@
 
 - **Vercel → backend без своего домена.** Браузер ходит на `/api/backend/*`
   (same-origin), а route handler на Vercel проксирует запрос на
-  `MENIO_API_URL=http://91.208.206.210:8000`.
+  `MENIO_API_URL=https://api.example.com`.
 - **Guest и Admin — отдельные Vercel-проекты.** У каждого свой proxy route и
   свой `NEXT_PUBLIC_MENIO_API_URL=/api/backend`.
 - **Guest самодостаточен для Vercel.** Общие токены скопированы в
@@ -35,7 +35,7 @@
 Vercel (Production):
 
 ```text
-MENIO_API_URL=http://91.208.206.210:8000
+MENIO_API_URL=https://api.example.com
 NEXT_PUBLIC_MENIO_API_URL=/api/backend
 ```
 
@@ -55,23 +55,23 @@ R2_MEDIA_BUCKET=menio-media
 ## Обновить backend
 
 ```bash
-rsync -az -e "ssh -i ~/.ssh/menio_deploy -o IdentitiesOnly=yes" \
+rsync -az -e "ssh -i ~/.ssh/<deploy-key> -o IdentitiesOnly=yes" \
   --exclude '.git' --exclude '.venv' --exclude 'node_modules' \
   --exclude '.next' --exclude '.vercel' --exclude '.playwright-mcp' \
   --exclude 'infra/.env.prod' \
-  ./ user1@91.208.206.210:~/menio/
+  ./ deploy@your-server:~/menio/
 
-scp -i ~/.ssh/menio_deploy infra/.env.prod \
-  user1@91.208.206.210:~/menio/infra/.env.prod
+scp -i ~/.ssh/<deploy-key> infra/.env.prod \
+  deploy@your-server:~/menio/infra/.env.prod
 
-ssh -i ~/.ssh/menio_deploy user1@91.208.206.210 \
+ssh -i ~/.ssh/<deploy-key> deploy@your-server \
   'cd ~/menio && docker compose -f infra/docker-compose.demo.yml up -d --build'
 ```
 
 Миграции (когда появились новые):
 
 ```bash
-ssh -i ~/.ssh/menio_deploy user1@91.208.206.210 \
+ssh -i ~/.ssh/<deploy-key> deploy@your-server \
   'cd ~/menio && docker compose -f infra/docker-compose.demo.yml --profile tools run --rm migrate'
 ```
 
@@ -83,14 +83,14 @@ pooler), gzip уходит в `s3://menio-backups/<UTC timestamp>.dump.gz` (R2).
 Ручной запуск:
 
 ```bash
-ssh -i ~/.ssh/menio_deploy user1@91.208.206.210 \
+ssh -i ~/.ssh/<deploy-key> deploy@your-server \
   'cd ~/menio && docker compose -f infra/docker-compose.demo.yml --profile tools run --rm backup'
 ```
 
 Cron на VPS (уже стоит): каждый день в 03:30 UTC.
 
 ```cron
-30 3 * * * cd /home/user1/menio && /usr/bin/docker compose -f infra/docker-compose.demo.yml --profile tools run --rm backup >> /home/user1/menio-backup.log 2>&1
+30 3 * * * cd /opt/menio && /usr/bin/docker compose -f infra/docker-compose.demo.yml --profile tools run --rm backup >> /opt/menio-backup.log 2>&1
 ```
 
 Lifecycle `menio-backups`: удалять объекты через 30 дней.

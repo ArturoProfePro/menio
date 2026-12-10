@@ -7,16 +7,16 @@
 
 | Что | Значение |
 |---|---|
-| Алиас SSH | `menio-prod` (описан в `~/.ssh/config` на рабочей машине) |
+| Алиас SSH | `<ssh-alias>` (описан в `~/.ssh/config` на рабочей машине) |
 | Пользователь | `deploy` (не `root`) |
-| Ключ | `~/.ssh/menio_prod` (права `600`) |
+| Ключ | `~/.ssh/<deploy-key>` (права `600`) |
 | Пароль | не используется, только ключ |
 | Домен | `menio.kz`, гости — `*.menio.kz`, кабинет — `app.menio.kz` |
 
 Проверка, что доступ живой:
 
 ```bash
-ssh menio-prod 'hostname && uptime'
+ssh <ssh-alias> 'hostname && uptime'
 ```
 
 Если алиаса нет — его надо один раз создать локально (см. «Настройка машины»).
@@ -33,7 +33,7 @@ ssh menio-prod 'hostname && uptime'
 ## Деплой
 
 ```bash
-ssh menio-prod
+ssh <ssh-alias>
 cd /opt/menio
 git fetch --all && git checkout <тег-или-коммит>
 docker compose --env-file /etc/menio/menio.env -f infra/docker-compose.prod.yml up -d --build
@@ -71,15 +71,15 @@ docker compose --env-file /etc/menio/menio.env -f infra/docker-compose.prod.yml 
 `~/.ssh/config`:
 
 ```sshconfig
-Host menio-prod
+Host <ssh-alias>
     HostName <IP-ИЛИ-ДОМЕН>
     User deploy
-    IdentityFile ~/.ssh/menio_prod
+    IdentityFile ~/.ssh/<deploy-key>
     IdentitiesOnly yes
     ServerAliveInterval 30
 ```
 
-Ключ: `ssh-keygen -t ed25519 -C "menio deploy" -f ~/.ssh/menio_prod`,
+Ключ: `ssh-keygen -t ed25519 -C "menio deploy" -f ~/.ssh/<deploy-key>`,
 публичную часть добавить в `~deploy/.ssh/authorized_keys` на сервере.
 
 ## Что видит другой чат

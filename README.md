@@ -6,18 +6,18 @@ SaaS для ресторанов: гость сканирует QR, видит �
 Документы: `plan/01-mvp-build-plan.md` (план), `plan/02-architecture.md` (архитектура),
 `plan/backlog.yaml` (источник правды по задачам), `docs/onboarding.md` (подключение точки).
 
-## Прод-демо
+## Что внутри
 
-| Что | URL |
-|---|---|
-| Гость | https://menio-guest-beta.vercel.app/aurum |
-| QR стола 7 | https://menio-guest-beta.vercel.app/v/aurum/7 |
-| Кабинет | https://menio-admin.vercel.app/login |
-| Backend | http://91.208.206.210:8000/healthz |
+- мультитенантность на уровне Postgres: `FORCE ROW LEVEL SECURITY`, контекст
+  тенанта через `SET LOCAL`, отдельная роль приложения;
+- гостевое меню, заказ, оплата и фискальный чек как append-only журнал;
+- контрактные тесты POS-адаптеров (Poster, iiko, reference) и mock-pos для
+  сценариев сбоев;
+- кабинет и гостевое приложение на Next.js 16, общие UI-токены;
+- CI: ruff, mypy, pytest на реальном Postgres, eslint, tsc, vitest.
 
-Демо-вход: тенант `aurum`, `owner@aurum.test` / `demo`. Сейчас подключён `mock-pos`,
-реальных платежей и POS нет. Демо-контур — `docs/deploy-demo.md`, прод-стек и
-доступ к серверу — `docs/deploy.md`, приложения зала — `docs/service-apps.md`.
+Хостинговый демо-стенд выключен. Локальный контур поднимается командами ниже и
+работает целиком: гость, кабинет, backend, mock-pos.
 
 ## Быстрый старт
 
