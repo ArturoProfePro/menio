@@ -1,3 +1,4 @@
+import os
 from collections.abc import AsyncIterator
 from pathlib import Path
 
@@ -35,7 +36,10 @@ def _database_available() -> bool:
 @pytest.fixture(scope="session")
 def migrated() -> None:
     if not _database_available():
-        pytest.skip("postgres недоступен — подними окружение: make up")
+        message = "postgres недоступен — подними окружение: make up"
+        if os.environ.get("MENIO_ALLOW_SKIP_DB") == "1":
+            pytest.skip(message)
+        pytest.fail(message + " (или MENIO_ALLOW_SKIP_DB=1 для сбора тестов без БД)")
 
     config = Config(str(BACKEND_DIR / "alembic.ini"))
     config.set_main_option("script_location", str(BACKEND_DIR / "migrations"))
